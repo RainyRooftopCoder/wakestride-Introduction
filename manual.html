@@ -294,7 +294,7 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride 사용 설명서</h1>
-      <p>Windows 버전 기준입니다. 화면 구성과 각 기능을 순서대로 안내합니다.</p>
+      <p>Windows 화면 기준입니다. 화면 구성과 각 기능을 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
       <div class="note-flag">현재 앱 화면을 기준으로 작성했습니다 · 기능이 바뀌면 이 문서도 함께 갱신됩니다</div>
     </div>
 
@@ -335,9 +335,9 @@
       <p>왼쪽(또는 하단) 사이드바의 4개 아이콘으로 화면을 전환합니다.</p>
       <table class="keys">
         <tr><th>화면</th><th>내용</th><th>단축키</th></tr>
-        <tr><td>매트릭스</td><td>중요도·긴급도 4분면으로 할일 정리</td><td><kbd>Ctrl+1</kbd></td></tr>
+        <tr><td>매트릭스</td><td>중요도·긴급도 4분면으로 할일 정리</td><td><kbd>Ctrl+3</kbd></td></tr>
         <tr><td>캘린더</td><td>월간/주간 일정 보기</td><td><kbd>Ctrl+2</kbd></td></tr>
-        <tr><td>노트</td><td>폴더·파일 트리와 메모 편집기</td><td><kbd>Ctrl+3</kbd></td></tr>
+        <tr><td>노트</td><td>폴더·파일 트리와 메모 편집기</td><td><kbd>Ctrl+1</kbd></td></tr>
         <tr><td>대시보드</td><td>통계와 프로젝트 보드(WBS)</td><td><kbd>Ctrl+4</kbd></td></tr>
       </table>
       <p>설정 &gt; 외관에서 화면을 한 번에 하나씩 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">9. 화면 배치</a> 참고.</p>
@@ -365,9 +365,11 @@
       <p class="lead">월간 / 주간 두 가지 보기를 제공합니다.</p>
       <h3>월간 보기</h3>
       <ul>
-        <li>날짜를 클릭하면 옆(또는 아래)에 그날의 일정 목록이 나타나고, 목록 위쪽 <strong>+</strong> 버튼으로 새 일정을 추가합니다.</li>
+        <li>날짜를 클릭하면 옆(또는 아래)에 그날의 일정 목록이 나타나고, 목록 위쪽 <strong>+</strong> 버튼으로 새 일정을 추가합니다. <strong>더블클릭</strong>하면 목록을 거치지 않고 그 날짜로 바로 일정 등록 화면이 열립니다.</li>
+        <li>일정 막대를 <strong>드래그</strong>해서 다른 날짜에 놓으면 날짜가 바로 바뀝니다(여러 날짜짜리 일정은 기간 길이를 유지한 채 통째로 이동). 시간(시:분)은 그대로 유지됩니다.</li>
         <li>일정 막대는 소속 그룹의 색으로 표시되고, 여러 날에 걸친 일정은 하나의 막대로 이어집니다.</li>
         <li>공휴일은 날짜 아래 이름표로 자동 표시됩니다.</li>
+        <li>마우스 휠을 굴리면 월이 앞뒤로 넘어갑니다.</li>
         <li>창이 좁아지면(3분할·커스텀 레이아웃 등) 막대 대신 작은 점으로 자동 전환됩니다.</li>
       </ul>
       <figure class="shot">
@@ -383,7 +385,15 @@
         <img src="images/manual/calendar-week.png" alt="캘린더 주간 보기 — 시간대별 그리드에 일정이 배치된 모습" loading="lazy" />
         <figcaption>주간 보기 — 시간 단위로 일정을 확인합니다.</figcaption>
       </figure>
-      <div class="callout"><strong>참고:</strong> 일정을 드래그로 옮기거나 크기를 조절하는 기능은 없습니다 — 일정을 클릭해서 여는 수정 화면에서 날짜·시간을 바꿉니다.</div>
+      <div class="callout"><strong>참고:</strong> 월간 보기의 드래그 이동은 데스크톱 위젯 안의 캘린더에서는 지원되지 않습니다(위젯 창의 플랫폼 제약) — 위젯에서는 항목을 클릭해 수정 화면에서 날짜를 바꿉니다.</div>
+
+      <h3>반복 일정</h3>
+      <p>일정 등록/수정 화면의 <strong>반복</strong> 항목에서 매일 / 매주 / 매월 / 매년 중 하나를 고르면, 캘린더에 해당 날짜마다 자동으로 나타납니다.</p>
+      <ul>
+        <li><strong>매주</strong> — 반복할 요일을 여러 개 고를 수 있습니다(예: 매주 화·목).</li>
+        <li><strong>매월 / 매년</strong> — 두 가지 방식 중 하나를 고릅니다: <strong>일자 고정</strong>(예: 매월 29일 — 그 날짜가 없는 달은 건너뜀), 또는 <strong>요일 기준</strong>(예: 매월 둘째 토요일 — 다음 달의 실제 둘째 토요일 날짜에 표시).</li>
+      </ul>
+      <div class="callout"><strong>참고:</strong> 반복 일정은 원본 항목 하나로 관리됩니다 — 캘린더에 펼쳐진 항목 중 아무 날짜나 눌러도 항상 같은 원본 수정 화면이 열리고, 여기서 바꾼 내용은 반복 전체에 적용됩니다. "이 날짜만 예외로 바꾸기"는 아직 지원하지 않아, 그런 경우엔 새 항목을 하나 더 만드는 것이 안전합니다.</div>
     </section>
 
     <section class="doc" id="note">
@@ -474,6 +484,7 @@
 
       <h3>③ 움직이지 않고 꾹 누르기 — 새 일정</h3>
       <p>버튼을 누른 채 <strong>0.5초</strong> 이상 방향을 바꾸지 않고 그대로 있으면(드래그 없이) 새 일정 등록 화면이 곧바로 열립니다.</p>
+      <div class="callout">여기서 만드는 항목은 모두 제목만 빠르게 입력하는 용도입니다. 그룹·반복·노트 연결 같은 세부 항목까지 처음부터 채우려면 <kbd>Ctrl+Shift+N</kbd>(할일) / <kbd>Ctrl+Shift+A</kbd>(일정)로 상세 입력 화면을 바로 열 수 있습니다.</div>
     </section>
 
     <section class="doc" id="widget">
@@ -482,7 +493,9 @@
       <ul>
         <li>설정 &gt; 일반 &gt; 데스크톱 위젯에서 <strong>위젯 열기/닫기</strong>를 켭니다.</li>
         <li><strong>표시 내용</strong>을 달력만 / 매트릭스만 / 둘 다 중에 고를 수 있습니다.</li>
+        <li><strong>불투명도</strong>를 20~100% 사이에서 슬라이더로 조절할 수 있습니다.</li>
         <li>위치·크기도 같은 설정 화면의 X/Y/너비/높이 값으로 조절합니다("현재 값 불러오기"로 지금 위치를 채워넣고 조금씩 수정하면 편합니다).</li>
+        <li>캘린더·매트릭스에서 일정/할일을 바꾸면 위젯도 새로고침 없이 바로 반영됩니다.</li>
       </ul>
       <figure class="shot">
         <img src="images/widget-dark.png" alt="바탕화면에 붙어있는 WakeStride 위젯 — 캘린더와 매트릭스" loading="lazy" />
@@ -511,7 +524,7 @@
       </figure>
       <table class="keys">
         <tr><th>탭</th><th>내용</th></tr>
-        <tr><td>일반</td><td>언어, 데스크톱 위젯 켜기/끄기·내용·위치</td></tr>
+        <tr><td>일반</td><td>언어, 시작 화면, 데스크톱 위젯 켜기/끄기·내용·불투명도·위치</td></tr>
         <tr><td>파일&amp;링크</td><td>작업공간(기기별 데이터 묶음), 노트 저장 폴더, 새 노트 기본 확장자, 폴더↔그룹 동기화</td></tr>
         <tr><td>외관</td><td>테마(라이트/다크), 포인트 컬러, 모서리 모양, 화면 배치</td></tr>
         <tr><td>편집기</td><td>글꼴, 배경, 색상 테마, 마크다운 표시 스타일 전반</td></tr>
@@ -533,14 +546,17 @@
 
     <section class="doc" id="shortcuts">
       <h2><span class="num">11</span> 단축키</h2>
+      <div class="callout"><strong>macOS 안내:</strong> 아래 모든 <kbd>Ctrl</kbd> 조합은 macOS에서 <kbd>Cmd</kbd> 키로 동일하게 동작합니다(물리적 Ctrl 키도 그대로 함께 동작).</div>
       <h3>전역</h3>
       <table class="keys">
         <tr><td><kbd>Ctrl+N</kbd></td><td>빠른 입력 열기</td></tr>
         <tr><td><kbd>Ctrl+K</kbd></td><td>검색 열기</td></tr>
         <tr><td><kbd>Ctrl+,</kbd></td><td>설정 열기</td></tr>
-        <tr><td><kbd>Ctrl+1</kbd></td><td>매트릭스로 전환</td></tr>
+        <tr><td><kbd>Ctrl+Shift+N</kbd></td><td>새 할일 상세 입력</td></tr>
+        <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>새 일정 상세 입력</td></tr>
+        <tr><td><kbd>Ctrl+1</kbd></td><td>노트로 전환</td></tr>
         <tr><td><kbd>Ctrl+2</kbd></td><td>캘린더로 전환</td></tr>
-        <tr><td><kbd>Ctrl+3</kbd></td><td>노트로 전환</td></tr>
+        <tr><td><kbd>Ctrl+3</kbd></td><td>매트릭스로 전환</td></tr>
         <tr><td><kbd>Ctrl+4</kbd></td><td>대시보드로 전환</td></tr>
         <tr><td><kbd>Ctrl+5</kbd></td><td>조합 보기로 전환(3분할·커스텀에서만)</td></tr>
       </table>
