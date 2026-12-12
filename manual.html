@@ -303,7 +303,7 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride 사용 설명서</h1>
-      <p>Windows 화면 기준입니다. 화면 구성과 각 기능을 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
+      <p>Windows 화면(v0.5.1) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
       <div class="note-flag">현재 앱 화면을 기준으로 작성했습니다 · 기능이 바뀌면 이 문서도 함께 갱신됩니다</div>
     </div>
 
@@ -311,13 +311,13 @@
       <div class="toc-title">목차</div>
       <ol>
         <li><a href="#start">시작하기</a></li>
-        <li><a href="#overview">화면 한눈에 보기</a></li>
+        <li><a href="#overview">화면 구성</a></li>
+        <li><a href="#quick">빠른 입력</a></li>
         <li><a href="#note">노트</a></li>
         <li><a href="#calendar">캘린더</a></li>
         <li><a href="#matrix">매트릭스</a></li>
         <li><a href="#dashboard">대시보드</a></li>
         <li><a href="#vault">비밀번호 관리</a></li>
-        <li><a href="#quickadd">검색 / 빠른 입력</a></li>
         <li><a href="#widget">데스크톱 위젯</a></li>
         <li><a href="#layout">화면 배치</a></li>
         <li><a href="#settings">설정</a></li>
@@ -331,34 +331,129 @@
       <h2><span class="num">01</span> 시작하기</h2>
       <p class="lead">설치부터 첫 화면까지.</p>
       <h3>설치</h3>
-      <p>내려받은 설치 파일을 실행하면 언어(한국어 / English / 日本語)를 먼저 고르는 화면이 나옵니다. 이후 안내에 따라 설치를 마치면 자동으로 앱이 실행됩니다.</p>
+      <p><a href="download.html" style="color: var(--accent);">다운로드</a> 페이지에서 받은 압축 파일을 풀고 설치 파일을 실행합니다. 설치 언어(한국어 / English / 日本語)를 고른 뒤 안내에 따라 설치를 마치면 앱이 실행됩니다.</p>
       <h3>첫 실행</h3>
       <ol class="steps">
         <li>앱 언어를 선택합니다.</li>
-        <li>일정·할일·노트를 저장할 <strong>폴더</strong>를 지정합니다("나중에 설정할게요"로 건너뛰어도 됩니다 — 설정 &gt; 파일&amp;링크에서 나중에 지정 가능).</li>
+        <li>노트와 데이터를 저장할 <strong>폴더</strong>를 지정합니다. "나중에 설정할게요"로 건너뛰어도 되고, 나중에 설정 &gt; 파일&amp;링크에서 지정할 수 있습니다.</li>
       </ol>
-      <div class="callout">이 폴더를 <strong>구글 드라이브</strong>처럼 여러 기기에서 동기화되는 폴더로 지정하면, 다른 PC에서 같은 폴더를 지정했을 때 일정·할일·노트·폴더 색상까지 자동으로 이어집니다. 자세한 내용은 <a href="#sync" style="color: var(--accent);">13. 여러 기기에서 쓰기</a>를 참고하세요.</div>
+      <div class="callout">이 폴더를 <strong>구글 드라이브</strong>처럼 여러 기기에서 동기화되는 폴더로 지정하면, 다른 PC에서 같은 폴더를 지정했을 때 일정·할일·노트·폴더 색상까지 그대로 이어집니다. 자세한 내용은 <a href="#sync" style="color: var(--accent);">13. 여러 기기에서 쓰기</a>를 참고하세요.</div>
     </section>
 
     <section class="doc" id="overview">
-      <h2><span class="num">02</span> 화면 한눈에 보기</h2>
-      <p>왼쪽(또는 하단) 사이드바의 5개 아이콘으로 화면을 전환합니다.</p>
+      <h2><span class="num">02</span> 화면 구성</h2>
+      <p class="lead">왼쪽 사이드바로 화면을 바꾸고, 창 아래쪽 입력 바로 무엇이든 바로 적습니다.</p>
+      <figure class="shot">
+        <img src="images/manual/matrix.png" alt="WakeStride 전체 화면 — 왼쪽 사이드바, 가운데 매트릭스, 아래쪽 빠른 입력 바" loading="lazy" />
+        <figcaption>왼쪽 사이드바 · 가운데 화면(매트릭스) · 아래쪽 빠른 입력 바</figcaption>
+      </figure>
+      <h3>사이드바</h3>
       <table class="keys">
         <tr><th>화면</th><th>내용</th><th>단축키</th></tr>
-        <tr><td>노트</td><td>폴더·파일 트리와 메모 편집기 — 폴더가 일정·할일의 그룹이 됩니다</td><td><kbd>Ctrl+1</kbd></td></tr>
+        <tr><td>노트</td><td>폴더·파일 트리와 메모 편집기. 폴더가 일정·할일의 그룹이 됩니다</td><td><kbd>Ctrl+1</kbd></td></tr>
         <tr><td>캘린더</td><td>월간/주간 일정 보기</td><td><kbd>Ctrl+2</kbd></td></tr>
         <tr><td>매트릭스</td><td>중요도·긴급도 4분면(또는 체크리스트)으로 할일 정리</td><td><kbd>Ctrl+3</kbd></td></tr>
-        <tr><td>대시보드</td><td>통계와 프로젝트 보드(WBS)</td><td><kbd>Ctrl+4</kbd></td></tr>
+        <tr><td>대시보드</td><td>통계와 프로젝트 보드</td><td><kbd>Ctrl+4</kbd></td></tr>
         <tr><td>비밀번호 관리</td><td>서버·사이트 접속 정보를 암호화해서 보관</td><td>—</td></tr>
       </table>
-      <p>설정 &gt; 외관에서 화면을 한 번에 하나씩 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">10. 화면 배치</a> 참고.</p>
+      <p>사이드바 아래쪽에는 작업공간 전환(작업공간이 2개 이상일 때)과 설정 버튼이 있습니다.</p>
+      <p>설정 &gt; 외관에서 한 번에 한 화면만 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">10. 화면 배치</a> 참고.</p>
+      <h3>빠른 입력 바</h3>
+      <p>어느 화면에 있든 창 맨 아래에 항상 있는 입력 칸입니다. <kbd>Ctrl+K</kbd>를 누르거나 칸을 클릭하면 바로 입력할 수 있고, 할일·일정·노트 등록과 검색을 모두 여기서 합니다. WakeStride에서 가장 자주 쓰게 되는 기능이라 다음 장에서 자세히 설명합니다.</p>
+      <figure class="shot">
+        <img src="images/manual/quick-bar.png" alt="창 아래쪽 빠른 입력 바" loading="lazy" />
+        <figcaption>빠른 입력 바 — 오른쪽의 <kbd>Ctrl+K</kbd> 표시가 단축키입니다</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc" id="quick">
+      <h2><span class="num">03</span> 빠른 입력</h2>
+      <p class="lead">업무 중에 떠오른 일을 마우스 없이 키보드 몇 번으로 기록합니다. 한 줄로 쓰면 날짜·시간·중요도·그룹을 알아서 읽어 할일 또는 일정으로 저장합니다.</p>
+
+      <h3>기본 사용법</h3>
+      <ol class="steps">
+        <li><kbd>Ctrl+K</kbd>로 아래쪽 입력 바에 커서를 옮깁니다.</li>
+        <li>한 줄로 입력합니다. 예: <code>내일 10시 주간 회의 #웹사이트 !</code></li>
+        <li>입력 칸 바로 위에 <strong>할일 / 일정 / 노트</strong> 중 무엇으로 저장될지와 미리보기(<code>+ 새 일정 주간 회의 · 12/14(월) 10:00~11:00 · #웹사이트 · 중요</code>)가 나타납니다.</li>
+        <li><kbd>Enter</kbd>를 누르면 저장되고 입력 칸이 비워집니다.</li>
+      </ol>
+      <figure class="shot">
+        <img src="images/manual/quick-schedule.png" alt="빠른 입력 — 입력 칸 위의 종류 선택과 미리보기, 화면 가운데의 기존 항목 검색 결과" loading="lazy" />
+        <figcaption>입력하는 동안 아래쪽엔 저장될 내용 미리보기, 가운데엔 비슷한 기존 항목이 실시간으로 나타납니다.</figcaption>
+      </figure>
+      <p>입력 칸 위치와 가운데 결과 창의 크기는 결과가 몇 개든 바뀌지 않습니다. <kbd>Esc</kbd>를 누르거나 바깥을 클릭하면 닫히고, 쓰던 글은 남아 있어서 다시 <kbd>Ctrl+K</kbd>를 누르면 이어 쓸 수 있습니다(전체 선택된 상태라 바로 새로 쳐도 됩니다).</p>
+
+      <h3>입력 규칙</h3>
+      <table class="keys">
+        <tr><th>무엇을</th><th>이렇게 씁니다</th></tr>
+        <tr><td>날짜</td><td><code>오늘</code> <code>내일</code> <code>모레</code> <code>글피</code> · <code>금요일</code> <code>다음주 월요일</code> <code>다음주 수</code> · <code>12/20</code> <code>12월 20일</code> <code>2027-01-05</code> · <code>3일 후</code> <code>2주 뒤</code> · <code>20일</code>(이번 달, 이미 지났으면 다음 달)</td></tr>
+        <tr><td>시간</td><td><code>3시</code> <code>오후 2시</code> <code>오전 9시 반</code> <code>14:30</code> · 범위는 <code>10시~11시 30분</code> <code>14:00-16:00</code></td></tr>
+        <tr><td>중요도</td><td><code>!</code> 중요 · <code>!!</code> 긴급 · <code>!!!</code> 중요+긴급 (띄어서 따로 씁니다)</td></tr>
+        <tr><td>그룹</td><td><code>#그룹이름</code> — 이름의 띄어쓰기는 빼고 씁니다(예: <code>#고객사온보딩</code>). <code>#</code>을 치면 자동완성 목록이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다.</td></tr>
+        <tr><td>종류</td><td>날짜나 시간이 있으면 <strong>일정</strong>, 없으면 <strong>할일</strong>이 기본입니다. <kbd>Tab</kbd>을 누를 때마다 할일 → 일정 → 노트로 바뀝니다.</td></tr>
+      </table>
+      <ul>
+        <li>접두어 없이 쓴 <strong>1시~7시는 오후</strong>로 봅니다(<code>3시 회의</code> → 15:00). 새벽이나 아침이면 <code>오전 3시</code>처럼 씁니다.</li>
+        <li>시간만 쓰면 오늘 날짜로, 끝 시간이 없으면 1시간짜리 일정으로 저장됩니다. 날짜만 쓰면 하루 종일 일정이 됩니다.</li>
+        <li>할일·노트로 바꾸면 날짜 표현은 해석하지 않고 제목에 그대로 둡니다(예: <code>금요일까지 보고서</code> 할일).</li>
+        <li>날짜·<code>!</code>·<code>#그룹</code>을 뺀 나머지가 제목이 됩니다. 저장 전에 미리보기로 꼭 확인하세요.</li>
+      </ul>
+      <figure class="shot">
+        <img src="images/manual/quick-group.png" alt="#을 입력하면 뜨는 그룹 자동완성 목록" loading="lazy" />
+        <figcaption><code>#고</code>까지 쳤을 때 — 그룹 자동완성과 "긴급" 표시</figcaption>
+      </figure>
+
+      <h3>기존 항목 찾기와 수정</h3>
+      <p>입력하는 내용과 비슷한 기존 할일·일정·노트·설정이 화면 가운데에 바로 나타납니다. 같은 제목이라도 구분할 수 있게 각 줄에 다음 정보가 붙습니다.</p>
+      <ul>
+        <li>왼쪽: <strong>할일 / 일정 / 노트 / 설정</strong> 구분</li>
+        <li>오른쪽: 중요·긴급 표시, 그룹, 날짜(일정은 <code>12/14(월) 10:00</code>, 할일은 마감일 <code>~12/14(월)</code>). 완료한 할일은 취소선과 "완료"로 표시되고 목록 아래쪽에 나옵니다.</li>
+        <li>노트는 파일 이름 옆에 폴더가 표시됩니다.</li>
+      </ul>
+      <p><kbd>↓</kbd>/<kbd>↑</kbd>로 골라 <kbd>Enter</kbd>를 누르면(클릭해도 됨) 할일·일정은 <strong>수정 창</strong>이 바로 열리고, 노트는 노트 화면에서 열리며, 설정은 해당 탭으로 이동합니다. <code>#그룹</code>을 함께 쓰면 그 그룹의 항목만 보여줍니다.</p>
+      <figure class="shot">
+        <img src="images/manual/quick-search.png" alt="'배포'로 검색 — 할일·일정·노트 결과에 종류, 그룹, 날짜가 함께 표시되고 일정 한 줄이 선택된 모습" loading="lazy" />
+        <figcaption>"배포"로 찾은 결과 — <kbd>↓</kbd>로 일정을 고른 상태에서 <kbd>Enter</kbd>를 누르면 수정 창이 열립니다.</figcaption>
+      </figure>
+
+      <h3>노트 바로 만들기</h3>
+      <p>제목을 쓰고 <kbd>Tab</kbd>으로 <strong>노트</strong>를 고른 뒤 <kbd>Enter</kbd>를 누르면 노트 파일이 만들어지고 곧바로 열려 이어서 쓸 수 있습니다. 저장 위치는 다음 순서로 정해집니다(미리보기에 위치가 표시됩니다).</p>
+      <ol class="steps">
+        <li><code>#폴더이름</code>을 쓴 경우 그 폴더</li>
+        <li>지금 노트 화면에 열려 있는 파일이 있으면 그 파일과 같은 폴더</li>
+        <li>그 밖에는 노트 루트 폴더</li>
+      </ol>
+      <p>같은 이름의 노트가 이미 있으면 덮어쓰지 않고 <code>이름 (2)</code>로 만듭니다.</p>
+
+      <h3>빠른 입력 키 정리</h3>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+K</kbd> / <kbd>Ctrl+N</kbd></td><td>입력 바로 이동</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>저장(기존 항목을 골라 둔 상태면 그 항목 열기)</td></tr>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>저장하고 이어서 입력 — 여러 개를 연달아 적을 때</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트), 그룹 자동완성 선택</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>입력한 내용을 채운 채 상세 입력 창 열기(반복·노트 연결·설명 등을 더 적을 때). 기존 항목을 골라 둔 상태면 그 항목의 수정 창</td></tr>
+        <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>기존 항목 선택</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>자동완성 닫기 → 입력 바 닫기(쓰던 글은 유지)</td></tr>
+      </table>
+
+      <h3>하루 업무 흐름 예시</h3>
+      <table class="keys">
+        <tr><th>상황</th><th>입력</th></tr>
+        <tr><td>아침에 일정 잡기</td><td><kbd>Ctrl+K</kbd> → <code>오늘 4시 고객사 통화 #고객사온보딩</code> → <kbd>Enter</kbd></td></tr>
+        <tr><td>회의 중 할 일 쏟아내기</td><td><code>견적서 회신 !!</code> <kbd>Shift+Enter</kbd> → <code>배너 문구 수정 #웹사이트 !</code> <kbd>Shift+Enter</kbd> → <code>다음주 화 10시 후속 회의</code> <kbd>Enter</kbd></td></tr>
+        <tr><td>회의록 쓰기</td><td><code>주간 회의록 12-14 #웹사이트</code> → <kbd>Tab</kbd> <kbd>Tab</kbd>(노트) → <kbd>Enter</kbd> → 열린 노트에 바로 작성</td></tr>
+        <tr><td>지난 일 다시 찾기</td><td><code>견적</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → 수정 창에서 날짜 변경·완료 처리</td></tr>
+      </table>
+      <p>저장한 항목은 바로 매트릭스(할일은 중요도·긴급도 칸으로), 캘린더(일정), 대시보드 프로젝트 보드(그룹별)에 나타납니다.</p>
+      <div class="callout">처음부터 그룹·반복·노트 연결까지 채우고 싶다면 <kbd>Ctrl+Shift+N</kbd>(할일) / <kbd>Ctrl+Shift+A</kbd>(일정)로 상세 입력 창을 바로 열 수 있습니다. 상세 입력 창을 포함한 모든 창은 <kbd>Esc</kbd>로 닫힙니다.</div>
     </section>
 
     <section class="doc" id="note">
-      <h2><span class="num">03</span> 노트</h2>
-      <p class="lead">왼쪽 파일 트리 + 오른쪽 편집기 구조입니다. 노트 폴더가 WakeStride 전체 구성의 중심이라 가장 먼저 소개합니다.</p>
+      <h2><span class="num">04</span> 노트</h2>
+      <p class="lead">왼쪽 파일 트리 + 오른쪽 편집기 구조입니다. 노트 폴더가 WakeStride 전체 구성의 중심입니다.</p>
       <div class="callout">폴더는 만들어지는 순간 자동으로 매트릭스·캘린더의 <strong>그룹</strong>이 됩니다 — 노트 폴더 구조 그대로 일정/할일을 분류하고, 매트릭스의 색깔 태그·캘린더의 막대 색·대시보드의 프로젝트 보드가 모두 이 그룹을 기준으로 표시됩니다.</div>
       <h3>파일·폴더 만들기</h3>
+      <p>빠른 입력 바에서 제목을 쓰고 <kbd>Tab</kbd>으로 <strong>노트</strong>를 골라도 바로 만들어집니다(<a href="#quick" style="color: var(--accent);">03. 빠른 입력</a> 참고).</p>
       <p>트리 위쪽 "파일"/"폴더" 버튼이나 우클릭 메뉴의 "새 파일"/"새 폴더"를 누르면 트리 안에 바로 이름을 입력하는 칸이 생깁니다. <kbd>Enter</kbd>로 확정, <kbd>Esc</kbd>로 취소합니다. 같은 방식으로 이름 변경도 트리 안에서 바로 합니다.</p>
       <h3>우클릭(길게 누르기) 메뉴</h3>
       <ul>
@@ -381,7 +476,7 @@
       </ul>
       <figure class="shot">
         <img src="images/manual/note.png" alt="노트 화면 — 왼쪽 파일 트리와 오른쪽 마크다운 소스 편집기" loading="lazy" />
-        <figcaption>파일 트리 + 편집기. 위쪽 소스/라이브 버튼으로 보기 방식을 바꿉니다.</figcaption>
+        <figcaption>파일 트리 + 편집기(라이브 모드). 위쪽 소스/라이브 버튼으로 보기 방식을 바꿉니다.</figcaption>
       </figure>
       <h3>문서 비교</h3>
       <p>두 문서에서 무엇이 달라졌는지 좌우로 나란히 놓고 비교합니다. 설정 파일, SQL, 회의록처럼 버전끼리 달라진 부분을 확인할 때 유용합니다.</p>
@@ -411,7 +506,7 @@
     </section>
 
     <section class="doc" id="calendar">
-      <h2><span class="num">04</span> 캘린더</h2>
+      <h2><span class="num">05</span> 캘린더</h2>
       <p class="lead">월간 / 주간 두 가지 보기를 제공합니다.</p>
       <h3>월간 보기</h3>
       <ul>
@@ -447,7 +542,7 @@
     </section>
 
     <section class="doc" id="matrix">
-      <h2><span class="num">05</span> 매트릭스</h2>
+      <h2><span class="num">06</span> 매트릭스</h2>
       <p class="lead">아이젠하워 매트릭스 — 중요도와 긴급도로 할일을 4칸에 나눠 봅니다.</p>
       <figure class="shot">
         <img src="images/manual/matrix.png" alt="매트릭스 화면 — 4개 칸에 할일이 색깔 태그와 함께 정리된 모습" loading="lazy" />
@@ -455,7 +550,7 @@
       </figure>
       <ul>
         <li><strong>중요&amp;긴급</strong> / <strong>중요, 긴급 아님</strong> / <strong>긴급, 중요 아님</strong> / <strong>중요·긴급 아님</strong> 4개 칸이 있습니다.</li>
-        <li>각 칸 오른쪽 위 <strong>+</strong> 버튼으로 그 칸에 맞는 할일을 바로 추가합니다.</li>
+        <li>각 칸 오른쪽 위 <strong>+</strong> 버튼으로 그 칸에 맞는 할일을 바로 추가합니다. 빠른 입력 바에서 <code>!</code>(중요) / <code>!!</code>(긴급) / <code>!!!</code>(둘 다)를 붙여 적어도 해당 칸으로 들어갑니다.</li>
         <li>체크박스를 누르면 완료 처리됩니다. 완료해도 <strong>3초간</strong>은 화면에 남아있다가 사라집니다(취소 여유를 두기 위함) — 사라진 뒤에도 데이터가 없어진 게 아니라, <a href="#dashboard" style="color: var(--accent);">대시보드 &gt; 그룹별 진행도</a>에서 "완료 항목 보기"로 계속 확인할 수 있습니다.</li>
         <li>항목의 제목 앞에 색깔 태그가 붙어 있으면 그 항목이 속한 그룹(보통 노트 폴더)을 뜻합니다.</li>
         <li>항목에 연결된 노트가 있으면 작은 노트 아이콘이 붙고, 클릭하면 바로 그 노트로 이동합니다.</li>
@@ -476,7 +571,7 @@
     </section>
 
     <section class="doc" id="dashboard">
-      <h2><span class="num">06</span> 대시보드</h2>
+      <h2><span class="num">07</span> 대시보드</h2>
       <p class="lead">통계 탭과 프로젝트 보드 탭으로 나뉩니다.</p>
       <h3>통계</h3>
       <ul>
@@ -497,8 +592,8 @@
     </section>
 
     <section class="doc" id="vault">
-      <h2><span class="num">07</span> 비밀번호 관리</h2>
-      <p class="lead">서버·사이트 접속 정보(이름, URL, IP, 포트, ID, 비밀번호, 비고)를 한곳에 모아 관리합니다. 사이드바 맨 아래 열쇠 아이콘으로 들어갑니다.</p>
+      <h2><span class="num">08</span> 비밀번호 관리</h2>
+      <p class="lead">서버·사이트 접속 정보(이름, URL, IP, 포트, ID, 비밀번호, 비고)를 한곳에 모아 관리합니다. 사이드바의 열쇠 아이콘으로 들어갑니다.</p>
       <h3>마스터 비밀번호</h3>
       <ul>
         <li>처음 들어가면 <strong>마스터 비밀번호</strong>를 정합니다(6자 이상, 두 번 입력). 그다음부터는 이 탭에 들어올 때마다 마스터 비밀번호를 입력해야 열립니다.</li>
@@ -537,60 +632,28 @@
       <div class="callout">작성 양식과 내보낸 파일에는 비밀번호가 <strong>암호화되지 않은 상태로</strong> 들어갑니다. 가져오기가 끝난 양식 파일은 지우고, 내보낸 백업 파일은 안전한 곳에 보관하세요.</div>
     </section>
 
-    <section class="doc" id="quickadd">
-      <h2><span class="num">08</span> 검색 / 빠른 입력</h2>
-      <p class="lead">화면 우측 하단에 항상 떠 있는 동그란 버튼(FAB) 하나로 검색과 등록을 전부 처리합니다. 어떻게 누르느냐에 따라 결과가 달라지는, 이 앱에서 가장 손에 익히면 빠른 기능입니다.</p>
-      <figure class="shot shot-tiny">
-        <img src="images/manual/fab-idle.png" alt="빠른 입력 버튼의 평소 모습 — 화면 우측 하단의 보라색 원형 + 버튼" loading="lazy" />
-        <figcaption>평소 모습 — 화면 우측 하단 <kbd>Ctrl+K</kbd> / <kbd>Ctrl+N</kbd>으로도 동일하게 열립니다.</figcaption>
-      </figure>
-
-      <h3>① 짧게 탭 — 검색 / 새로 만들기</h3>
-      <p>버튼을 눌렀다 바로 떼면(또는 <kbd>Ctrl+K</kbd>) 검색창이 열립니다.</p>
-      <ul>
-        <li>글자를 입력하면 할일·일정·노트·설정 검색 결과가 동시에 나타나고, 결과를 클릭하면 해당 화면으로 이동합니다(설정 결과는 해당 탭이 바로 열립니다).</li>
-        <li>같은 창 아래쪽 "새로 만들기"에서 할일/일정/노트 중 하나를 골라 바로 만들 수 있습니다. 할일은 중요/긴급 여부를 한 번 더 물어보고, 일정은 오늘 날짜로 바로 만들어지며, 노트는 입력한 글자를 파일 이름으로 노트 루트에 바로 생성됩니다.</li>
-      </ul>
-      <figure class="shot">
-        <img src="images/manual/quickadd.png" alt="검색/빠른 입력 창 — 검색 결과와 새로 만들기 버튼" loading="lazy" />
-        <figcaption>"배포"로 검색한 예 — 할일·일정·노트 결과가 한 번에 나타납니다.</figcaption>
-      </figure>
-
-      <h3>② 누른 채 드래그 — 방향으로 할일 즉시 등록</h3>
-      <p>버튼을 누르고 있으면 손을 떼기 전이라도 바로 매트릭스와 똑같은 색의 4방향 링이 나타납니다. 손가락(마우스)을 뗀 방향에 따라 그 사분면에 맞는 할일이 <strong>제목만 입력하면 바로 등록되는 화면</strong>으로 열립니다 — 매트릭스 화면에서 항목이 배치되는 위치와 정확히 같은 방향입니다.</p>
-      <figure class="shot shot-tiny">
-        <img src="images/manual/fab-ring.png" alt="빠른 입력 버튼을 누르고 있을 때 나타나는 4방향 색깔 링" loading="lazy" />
-        <figcaption>누르고 있으면 나타나는 4방향 링 — 매트릭스와 같은 배치/색</figcaption>
-      </figure>
-      <table class="keys">
-        <tr><th>드래그 방향</th><th>등록되는 할일</th></tr>
-        <tr><td>왼쪽 위 (↖)</td><td>중요 &amp; 긴급</td></tr>
-        <tr><td>오른쪽 위 (↗)</td><td>중요, 긴급 아님</td></tr>
-        <tr><td>왼쪽 아래 (↙)</td><td>긴급, 중요 아님</td></tr>
-        <tr><td>오른쪽 아래 (↘)</td><td>중요·긴급 아님</td></tr>
-      </table>
-      <p style="font-size: 0.8rem;">누른 직후에는 아직 방향이 정해지지 않아 4칸이 같은 두께로 보이고, 살짝이라도(약 14px) 움직이면 그 방향의 칸이 굵게 강조되며 실시간으로 바뀝니다.</p>
-
-      <h3>③ 움직이지 않고 꾹 누르기 — 새 일정</h3>
-      <p>버튼을 누른 채 <strong>0.5초</strong> 이상 방향을 바꾸지 않고 그대로 있으면(드래그 없이) 새 일정 등록 화면이 곧바로 열립니다.</p>
-      <div class="callout">여기서 만드는 항목은 모두 제목만 빠르게 입력하는 용도입니다. 그룹·반복·노트 연결 같은 세부 항목까지 처음부터 채우려면 <kbd>Ctrl+Shift+N</kbd>(할일) / <kbd>Ctrl+Shift+A</kbd>(일정)로 상세 입력 화면을 바로 열 수 있습니다.</div>
-    </section>
-
     <section class="doc" id="widget">
       <h2><span class="num">09</span> 데스크톱 위젯</h2>
-      <p class="lead">바탕화면 아이콘 사이에 실제로 붙는 위젯입니다 — 항상 맨 뒤에 깔리고, 별도 창처럼 겹쳐 뜨지 않습니다.</p>
+      <p class="lead">바탕화면 아이콘 사이에 실제로 붙는 위젯입니다. 항상 맨 뒤에 깔리고, 다른 창 위로 겹쳐 뜨지 않습니다.</p>
       <ul>
-        <li>설정 &gt; 일반 &gt; 데스크톱 위젯에서 <strong>위젯 열기/닫기</strong>를 켭니다.</li>
-        <li><strong>표시 내용</strong>을 달력만 / 매트릭스만 / 둘 다 중에 고를 수 있습니다.</li>
-        <li><strong>불투명도</strong>를 20~100% 사이에서 슬라이더로 조절할 수 있습니다.</li>
-        <li>위치·크기도 같은 설정 화면의 X/Y/너비/높이 값으로 조절합니다("현재 값 불러오기"로 지금 위치를 채워넣고 조금씩 수정하면 편합니다).</li>
-        <li>캘린더·매트릭스에서 일정/할일을 바꾸면 위젯도 새로고침 없이 바로 반영됩니다.</li>
+        <li>설정 &gt; 일반 &gt; 데스크톱 위젯에서 <strong>위젯 열기/닫기</strong>를 누릅니다.</li>
+        <li><strong>표시 내용</strong>을 달력만 / 매트릭스만 / 둘 다 중에서 고릅니다.</li>
+        <li><strong>불투명도</strong>를 20~100% 사이에서 슬라이더로 조절합니다.</li>
+        <li>위치·크기는 같은 설정 화면의 X/Y/너비/높이 값으로 조절합니다("현재 값 불러오기"로 지금 위치를 채운 뒤 조금씩 고치면 편합니다).</li>
+        <li>캘린더·매트릭스에서 일정/할일을 바꾸면 위젯에도 바로 반영됩니다.</li>
       </ul>
       <figure class="shot">
         <img src="images/widget-dark.png" alt="바탕화면에 붙어있는 WakeStride 위젯 — 캘린더와 매트릭스" loading="lazy" />
-        <figcaption>바탕화면 아이콘 사이에 자연스럽게 자리잡은 위젯</figcaption>
+        <figcaption>바탕화면 아이콘 사이에 자리 잡은 위젯</figcaption>
       </figure>
-      <div class="callout">위젯 창 자체에는 테두리나 닫기 버튼이 없습니다 — 모든 제어는 설정 화면에서 합니다. (데스크톱 전용 기능입니다.)</div>
+      <h3>위젯의 + 버튼</h3>
+      <p>위젯에는 입력 바 대신 오른쪽 아래에 동그란 <strong>+</strong> 버튼이 있습니다.</p>
+      <ul>
+        <li><strong>짧게 클릭</strong> — 빠른 입력 창이 열립니다. 입력 규칙과 키는 <a href="#quick" style="color: var(--accent);">03. 빠른 입력</a>과 같습니다.</li>
+        <li><strong>누른 채 드래그</strong> — 매트릭스와 같은 색의 4방향 링이 나타나고, 손을 뗀 방향의 칸으로 할일 등록 창이 열립니다(↖ 중요&amp;긴급, ↗ 중요, ↙ 긴급, ↘ 해당 없음).</li>
+        <li><strong>움직이지 않고 0.5초 이상 누르기</strong> — 새 일정 등록 창이 열립니다.</li>
+      </ul>
+      <div class="callout">위젯 창에는 테두리나 닫기 버튼이 없습니다. 켜기·끄기와 위치 조절은 모두 설정 화면에서 합니다. (데스크톱 전용 기능입니다.)</div>
     </section>
 
     <section class="doc" id="layout">
@@ -617,7 +680,7 @@
         <tr><td>파일&amp;링크</td><td>작업공간(기기별 데이터 묶음), 노트 저장 폴더, 새 노트 기본 확장자, 폴더↔그룹 동기화</td></tr>
         <tr><td>외관</td><td>테마(라이트/다크), 포인트 컬러, 모서리 모양, 화면 배치</td></tr>
         <tr><td>편집기</td><td>글꼴, 배경, 색상 테마, 마크다운 표시 스타일 전반</td></tr>
-        <tr><td>단축키</td><td>전체 단축키 목록 확인(읽기 전용)</td></tr>
+        <tr><td>단축키</td><td>전체 단축키 목록 확인(읽기 전용) — 빠른 입력 창의 키와 입력 규칙도 여기에 있습니다</td></tr>
         <tr><td>고급</td><td>할일/일정/그룹/전체 데이터 초기화(되돌릴 수 없음, 주의)</td></tr>
         <tr><td>정보</td><td>버전, 업데이트 확인, 기능 안내 다시 보기, 피드백, 오픈소스 라이선스</td></tr>
       </table>
@@ -627,10 +690,14 @@
           <figcaption>외관 탭</figcaption>
         </figure>
         <figure class="shot">
-          <img src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 기능 안내" loading="lazy" />
-          <figcaption>정보 탭</figcaption>
+          <img src="images/manual/settings-shortcuts.png" alt="설정 단축키 탭 — 빠른 입력 창 키 목록" loading="lazy" />
+          <figcaption>단축키 탭 — 빠른 입력 창 항목</figcaption>
         </figure>
       </div>
+      <figure class="shot shot-narrow">
+        <img src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 기능 안내" loading="lazy" />
+        <figcaption>정보 탭 — 버전 확인과 업데이트</figcaption>
+      </figure>
     </section>
 
     <section class="doc" id="shortcuts">
@@ -638,8 +705,7 @@
       <div class="callout"><strong>macOS 안내:</strong> 아래 모든 <kbd>Ctrl</kbd> 조합은 macOS에서 <kbd>Cmd</kbd> 키로 동일하게 동작합니다(물리적 Ctrl 키도 그대로 함께 동작).</div>
       <h3>전역</h3>
       <table class="keys">
-        <tr><td><kbd>Ctrl+N</kbd></td><td>빠른 입력 열기</td></tr>
-        <tr><td><kbd>Ctrl+K</kbd></td><td>검색 열기</td></tr>
+        <tr><td><kbd>Ctrl+K</kbd> / <kbd>Ctrl+N</kbd></td><td>빠른 입력 바로 이동</td></tr>
         <tr><td><kbd>Ctrl+,</kbd></td><td>설정 열기</td></tr>
         <tr><td><kbd>Ctrl+Shift+N</kbd></td><td>새 할일 상세 입력</td></tr>
         <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>새 일정 상세 입력</td></tr>
@@ -648,6 +714,15 @@
         <tr><td><kbd>Ctrl+3</kbd></td><td>매트릭스로 전환</td></tr>
         <tr><td><kbd>Ctrl+4</kbd></td><td>대시보드로 전환</td></tr>
         <tr><td><kbd>Ctrl+5</kbd></td><td>조합 보기로 전환(3분할·커스텀에서만)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>열려 있는 창 닫기(겹쳐 있으면 맨 위 창부터)</td></tr>
+      </table>
+      <h3>빠른 입력 창</h3>
+      <table class="keys">
+        <tr><td><kbd>Enter</kbd></td><td>저장(기존 항목을 골라 둔 상태면 그 항목 열기)</td></tr>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>저장하고 이어서 입력</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트) / 그룹 자동완성 선택</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>상세 입력 창으로 이어서(골라 둔 할일·일정은 수정 창)</td></tr>
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>기존 항목 선택</td></tr>
       </table>
       <h3>노트 화면</h3>
       <table class="keys">
@@ -664,7 +739,7 @@
         <tr><td><kbd>M</kbd></td><td>월간 보기</td></tr>
         <tr><td><kbd>W</kbd></td><td>주간 보기</td></tr>
       </table>
-      <p style="font-size: 0.8rem;">이 표는 앱 내 <strong>설정 &gt; 단축키</strong> 화면과 항상 동일하게 유지됩니다. 노트 편집기 안에서는 이 외에도 일반적인 코드 편집기 단축키(실행 취소/찾기/줄 이동 등)를 그대로 쓸 수 있습니다.</p>
+      <p style="font-size: 0.8rem;">이 표는 앱의 <strong>설정 &gt; 단축키</strong> 화면과 같습니다. 노트 편집기 안에서는 이 밖에도 일반적인 코드 편집기 단축키(실행 취소/찾기/줄 이동 등)를 그대로 쓸 수 있습니다.</p>
     </section>
 
     <section class="doc" id="sync">
