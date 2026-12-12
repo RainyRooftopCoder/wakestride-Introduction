@@ -303,7 +303,7 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride 사용 설명서</h1>
-      <p>Windows 화면(v0.5.1) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
+      <p>Windows 화면(v0.5.2) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
       <div class="note-flag">현재 앱 화면을 기준으로 작성했습니다 · 기능이 바뀌면 이 문서도 함께 갱신됩니다</div>
     </div>
 
@@ -454,12 +454,12 @@
       <div class="callout">폴더는 만들어지는 순간 자동으로 매트릭스·캘린더의 <strong>그룹</strong>이 됩니다 — 노트 폴더 구조 그대로 일정/할일을 분류하고, 매트릭스의 색깔 태그·캘린더의 막대 색·대시보드의 프로젝트 보드가 모두 이 그룹을 기준으로 표시됩니다.</div>
       <h3>파일·폴더 만들기</h3>
       <p>빠른 입력 바에서 제목을 쓰고 <kbd>Tab</kbd>으로 <strong>노트</strong>를 골라도 바로 만들어집니다(<a href="#quick" style="color: var(--accent);">03. 빠른 입력</a> 참고).</p>
-      <p>트리 위쪽 "파일"/"폴더" 버튼이나 우클릭 메뉴의 "새 파일"/"새 폴더"를 누르면 트리 안에 바로 이름을 입력하는 칸이 생깁니다. <kbd>Enter</kbd>로 확정, <kbd>Esc</kbd>로 취소합니다. 같은 방식으로 이름 변경도 트리 안에서 바로 합니다.</p>
+      <p>트리 위쪽 "파일"/"폴더" 버튼이나 우클릭 메뉴의 "새 파일"/"새 폴더"를 누르면 트리 안에 바로 이름을 입력하는 칸이 생깁니다. <kbd>Enter</kbd>로 확정, <kbd>Esc</kbd>로 취소합니다. 같은 방식으로 이름 변경도 트리 안에서 바로 합니다. 파일이나 폴더를 클릭한 뒤 <kbd>F2</kbd>를 눌러도 이름을 바꿀 수 있습니다(파일은 확장자 앞까지만 선택됩니다).</p>
       <h3>우클릭(길게 누르기) 메뉴</h3>
       <ul>
         <li>새 파일 / 새 폴더</li>
         <li>탐색기에서 열기 <em>(Windows 데스크톱만)</em></li>
-        <li>이름 변경</li>
+        <li>이름 변경 (<kbd>F2</kbd>)</li>
         <li>그룹 색상 변경 / 색상 지우기 <em>(폴더만)</em></li>
         <li><strong>일정 등록</strong> / <strong>할일 등록</strong> — 그 폴더(또는 파일의 상위 폴더)를 그룹으로 미리 선택한 채 일정·할일 등록 화면이 열립니다. 파일에서 실행하면 그 파일이 연결된 노트로도 자동 지정됩니다.</li>
         <li>삭제</li>
@@ -471,12 +471,13 @@
       <h3>편집기</h3>
       <ul>
         <li>여러 파일을 탭으로 동시에 열어둘 수 있습니다. <kbd>Ctrl+Tab</kbd>으로 다음 탭, <kbd>Ctrl+W</kbd>로 탭 닫기, <kbd>Ctrl+S</kbd>로 저장.</li>
-        <li>마크다운(.md) 파일은 <strong>소스</strong>(직접 문법 입력) / <strong>라이브</strong>(꾸며진 화면에서 바로 편집) 두 모드를 <kbd>Ctrl+Shift+V</kbd>로 전환할 수 있습니다.</li>
+        <li>마크다운(.md) 파일은 <strong>라이브</strong>(꾸며진 화면에서 바로 편집)로 열리고, 위쪽 <strong>라이브 | 소스</strong> 버튼이나 <kbd>Ctrl+Shift+V</kbd>로 <strong>소스</strong>(직접 문법 입력) 모드와 전환할 수 있습니다.</li>
+        <li>라이브 모드의 코드 블록은 설정 &gt; 편집기의 배경(라이트/다크)에 맞춰 색이 바뀌고, 위쪽에 언어 이름이 표시됩니다(표시 방식은 같은 화면에서 고릅니다).</li>
         <li>입력을 멈추면 2초 뒤(또는 다른 화면으로 이동할 때) 저장하지 않은 모든 탭이 자동으로 백업되고, 저장하지 않고 앱을 껐다 켜도 마지막 작업 내용이 복구됩니다.</li>
       </ul>
       <figure class="shot">
         <img src="images/manual/note.png" alt="노트 화면 — 왼쪽 파일 트리와 오른쪽 마크다운 소스 편집기" loading="lazy" />
-        <figcaption>파일 트리 + 편집기(라이브 모드). 위쪽 소스/라이브 버튼으로 보기 방식을 바꿉니다.</figcaption>
+        <figcaption>파일 트리 + 편집기(라이브 모드). 위쪽 라이브/소스 버튼으로 보기 방식을 바꿉니다.</figcaption>
       </figure>
       <h3>문서 비교</h3>
       <p>두 문서에서 무엇이 달라졌는지 좌우로 나란히 놓고 비교합니다. 설정 파일, SQL, 회의록처럼 버전끼리 달라진 부분을 확인할 때 유용합니다.</p>
@@ -640,7 +641,7 @@
         <li><strong>표시 내용</strong>을 달력만 / 매트릭스만 / 둘 다 중에서 고릅니다.</li>
         <li><strong>불투명도</strong>를 20~100% 사이에서 슬라이더로 조절합니다.</li>
         <li>위치·크기는 같은 설정 화면의 X/Y/너비/높이 값으로 조절합니다("현재 값 불러오기"로 지금 위치를 채운 뒤 조금씩 고치면 편합니다).</li>
-        <li>캘린더·매트릭스에서 일정/할일을 바꾸면 위젯에도 바로 반영됩니다.</li>
+        <li>캘린더·매트릭스에서 일정/할일을 바꾸면 위젯에도 바로 반영됩니다. 설정 &gt; 외관의 테마(라이트/다크)와 포인트 컬러도 위젯에 바로 적용됩니다.</li>
       </ul>
       <figure class="shot">
         <img src="images/widget-dark.png" alt="바탕화면에 붙어있는 WakeStride 위젯 — 캘린더와 매트릭스" loading="lazy" />
@@ -730,7 +731,8 @@
         <tr><td><kbd>Ctrl+W</kbd></td><td>현재 탭 닫기</td></tr>
         <tr><td><kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd></td><td>다음/이전 탭</td></tr>
         <tr><td><kbd>Ctrl+B</kbd></td><td>파일 트리 접기/펼치기</td></tr>
-        <tr><td><kbd>Ctrl+Shift+V</kbd></td><td>소스/라이브 전환(.md만)</td></tr>
+        <tr><td><kbd>Ctrl+Shift+V</kbd></td><td>라이브/소스 전환(.md만)</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>파일 트리에서 선택한 파일·폴더 이름 바꾸기</td></tr>
       </table>
       <h3>캘린더 화면</h3>
       <table class="keys">
