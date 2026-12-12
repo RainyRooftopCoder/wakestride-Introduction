@@ -183,6 +183,15 @@
     padding: 0.08rem 0.4rem;
     color: var(--ink);
   }
+  section.doc code {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    color: var(--ink);
+  }
 
   figure.shot {
     margin: 1rem 0 1.4rem;
@@ -307,6 +316,7 @@
         <li><a href="#calendar">캘린더</a></li>
         <li><a href="#note">노트</a></li>
         <li><a href="#dashboard">대시보드</a></li>
+        <li><a href="#vault">비밀번호 관리</a></li>
         <li><a href="#quickadd">검색 / 빠른 입력</a></li>
         <li><a href="#widget">데스크톱 위젯</a></li>
         <li><a href="#layout">화면 배치</a></li>
@@ -327,20 +337,21 @@
         <li>앱 언어를 선택합니다.</li>
         <li>일정·할일·노트를 저장할 <strong>폴더</strong>를 지정합니다("나중에 설정할게요"로 건너뛰어도 됩니다 — 설정 &gt; 파일&amp;링크에서 나중에 지정 가능).</li>
       </ol>
-      <div class="callout">이 폴더를 <strong>구글 드라이브</strong>처럼 여러 기기에서 동기화되는 폴더로 지정하면, 다른 PC에서 같은 폴더를 지정했을 때 일정·할일·노트·폴더 색상까지 자동으로 이어집니다. 자세한 내용은 <a href="#sync" style="color: var(--accent);">12. 여러 기기에서 쓰기</a>를 참고하세요.</div>
+      <div class="callout">이 폴더를 <strong>구글 드라이브</strong>처럼 여러 기기에서 동기화되는 폴더로 지정하면, 다른 PC에서 같은 폴더를 지정했을 때 일정·할일·노트·폴더 색상까지 자동으로 이어집니다. 자세한 내용은 <a href="#sync" style="color: var(--accent);">13. 여러 기기에서 쓰기</a>를 참고하세요.</div>
     </section>
 
     <section class="doc" id="overview">
       <h2><span class="num">02</span> 화면 한눈에 보기</h2>
-      <p>왼쪽(또는 하단) 사이드바의 4개 아이콘으로 화면을 전환합니다.</p>
+      <p>왼쪽(또는 하단) 사이드바의 5개 아이콘으로 화면을 전환합니다.</p>
       <table class="keys">
         <tr><th>화면</th><th>내용</th><th>단축키</th></tr>
         <tr><td>매트릭스</td><td>중요도·긴급도 4분면으로 할일 정리</td><td><kbd>Ctrl+3</kbd></td></tr>
         <tr><td>캘린더</td><td>월간/주간 일정 보기</td><td><kbd>Ctrl+2</kbd></td></tr>
         <tr><td>노트</td><td>폴더·파일 트리와 메모 편집기</td><td><kbd>Ctrl+1</kbd></td></tr>
         <tr><td>대시보드</td><td>통계와 프로젝트 보드(WBS)</td><td><kbd>Ctrl+4</kbd></td></tr>
+        <tr><td>비밀번호 관리</td><td>서버·사이트 접속 정보를 암호화해서 보관</td><td>—</td></tr>
       </table>
-      <p>설정 &gt; 외관에서 화면을 한 번에 하나씩 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">9. 화면 배치</a> 참고.</p>
+      <p>설정 &gt; 외관에서 화면을 한 번에 하나씩 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">10. 화면 배치</a> 참고.</p>
     </section>
 
     <section class="doc" id="matrix">
@@ -448,8 +459,49 @@
       </figure>
     </section>
 
+    <section class="doc" id="vault">
+      <h2><span class="num">07</span> 비밀번호 관리</h2>
+      <p class="lead">서버·사이트 접속 정보(이름, URL, IP, 포트, ID, 비밀번호, 비고)를 한곳에 모아 관리합니다. 사이드바 맨 아래 열쇠 아이콘으로 들어갑니다.</p>
+      <h3>마스터 비밀번호</h3>
+      <ul>
+        <li>처음 들어가면 <strong>마스터 비밀번호</strong>를 정합니다(6자 이상, 두 번 입력). 그다음부터는 이 탭에 들어올 때마다 마스터 비밀번호를 입력해야 열립니다.</li>
+        <li>다른 화면으로 이동하면 자동으로 다시 잠깁니다. 오른쪽 위 자물쇠 버튼으로 바로 잠글 수도 있습니다.</li>
+        <li>열쇠 버튼으로 마스터 비밀번호를 바꿀 수 있습니다(현재 비밀번호 확인 후 변경).</li>
+        <li>마스터 비밀번호는 작업공간마다 따로 정합니다.</li>
+      </ul>
+      <figure class="shot shot-narrow">
+        <img src="images/manual/vault-lock.png" alt="비밀번호 관리 첫 화면 — 마스터 비밀번호를 정하는 창" loading="lazy" />
+        <figcaption>처음 들어갔을 때 — 마스터 비밀번호 정하기</figcaption>
+      </figure>
+      <div class="callout">저장한 내용은 모두 마스터 비밀번호로 <strong>암호화</strong>되어 저장되므로, 동기화 폴더(구글 드라이브 등)에 있는 데이터 파일을 열어봐도 내용을 알 수 없습니다. 대신 <strong>마스터 비밀번호를 잊으면 저장한 내용을 복구할 방법이 없습니다.</strong> 아래의 엑셀 내보내기로 따로 백업해 두세요.</div>
+      <h3>목록과 상세 화면</h3>
+      <ul>
+        <li>목록에서는 비밀번호가 항상 <code>●●●●●●●●</code>로 가려집니다(비밀번호 길이도 드러나지 않음).</li>
+        <li>ID·비밀번호 옆의 복사 버튼을 누르면 화면에 띄우지 않고 바로 복사됩니다.</li>
+        <li>위쪽 검색창으로 이름·URL·IP·ID·비고에서 찾을 수 있습니다(비밀번호는 검색 대상에서 제외). 목록은 이름순입니다.</li>
+        <li><strong>추가</strong> 버튼으로 새 항목을 만들고, 행을 누르면 상세 화면이 열립니다. 비밀번호는 상세 화면에서만 그대로 보이며, 여기서 수정·삭제할 수 있습니다.</li>
+        <li>IP는 네트워크 설정 화면처럼 점이 미리 찍힌 네 칸으로 입력합니다. 숫자 세 자리를 치거나 점(<kbd>.</kbd>)을 누르면 다음 칸으로 넘어가고, 빈 칸에서 <kbd>Backspace</kbd>를 누르면 앞 칸으로 돌아갑니다. <code>10.0.1.21</code>처럼 IP 전체를 붙여넣으면 네 칸에 나뉘어 들어갑니다.</li>
+      </ul>
+      <figure class="shot">
+        <img src="images/manual/vault-list.png" alt="비밀번호 관리 목록 — 비밀번호가 가려진 표와 엑셀 메뉴" loading="lazy" />
+        <figcaption>목록 화면 — 엑셀 버튼에 마우스를 올리면 메뉴가 열립니다</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/manual/vault-detail.png" alt="비밀번호 상세 화면 — 점이 찍힌 IP 입력 칸과 복사 버튼" loading="lazy" />
+        <figcaption>상세(수정) 화면</figcaption>
+      </figure>
+      <h3>엑셀로 등록·백업하기</h3>
+      <p>오른쪽 위 <strong>엑셀</strong> 버튼에 마우스를 올리면(또는 클릭하면) 메뉴가 열립니다.</p>
+      <ul>
+        <li><strong>작성 양식 받기</strong> — 가져오기용 빈 엑셀 파일을 저장합니다. 첫 번째 시트의 2번째 줄부터 한 줄에 하나씩 적으면 됩니다. 두 번째 시트에 작성 방법과 예시가 있습니다.</li>
+        <li><strong>엑셀 가져오기</strong> — 작성한 파일(<code>.xlsx</code>/<code>.xls</code>)을 불러와 한꺼번에 등록합니다. 추가하기 전에 몇 개를 추가할지 확인 창이 뜨고, 이미 똑같은 항목이 있으면 그 줄은 건너뜁니다.</li>
+        <li><strong>엑셀 내보내기</strong> — 지금 목록 전체를 엑셀 파일로 저장합니다. 백업이나 다른 기기로 옮길 때 쓰세요.</li>
+      </ul>
+      <div class="callout">작성 양식과 내보낸 파일에는 비밀번호가 <strong>암호화되지 않은 상태로</strong> 들어갑니다. 가져오기가 끝난 양식 파일은 지우고, 내보낸 백업 파일은 안전한 곳에 보관하세요.</div>
+    </section>
+
     <section class="doc" id="quickadd">
-      <h2><span class="num">07</span> 검색 / 빠른 입력</h2>
+      <h2><span class="num">08</span> 검색 / 빠른 입력</h2>
       <p class="lead">화면 우측 하단에 항상 떠 있는 동그란 버튼(FAB) 하나로 검색과 등록을 전부 처리합니다. 어떻게 누르느냐에 따라 결과가 달라지는, 이 앱에서 가장 손에 익히면 빠른 기능입니다.</p>
       <figure class="shot shot-tiny">
         <img src="images/manual/fab-idle.png" alt="빠른 입력 버튼의 평소 모습 — 화면 우측 하단의 보라색 원형 + 버튼" loading="lazy" />
@@ -488,7 +540,7 @@
     </section>
 
     <section class="doc" id="widget">
-      <h2><span class="num">08</span> 데스크톱 위젯</h2>
+      <h2><span class="num">09</span> 데스크톱 위젯</h2>
       <p class="lead">바탕화면 아이콘 사이에 실제로 붙는 위젯입니다 — 항상 맨 뒤에 깔리고, 별도 창처럼 겹쳐 뜨지 않습니다.</p>
       <ul>
         <li>설정 &gt; 일반 &gt; 데스크톱 위젯에서 <strong>위젯 열기/닫기</strong>를 켭니다.</li>
@@ -505,7 +557,7 @@
     </section>
 
     <section class="doc" id="layout">
-      <h2><span class="num">09</span> 화면 배치</h2>
+      <h2><span class="num">10</span> 화면 배치</h2>
       <p class="lead">설정 &gt; 외관 &gt; 레이아웃에서 고릅니다.</p>
       <ul>
         <li><strong>단일 화면</strong> — 한 번에 한 화면만 보여줍니다(기본값).</li>
@@ -516,7 +568,7 @@
     </section>
 
     <section class="doc" id="settings">
-      <h2><span class="num">10</span> 설정</h2>
+      <h2><span class="num">11</span> 설정</h2>
       <p class="lead">7개 탭으로 나뉩니다.</p>
       <figure class="shot">
         <img src="images/manual/settings-general.png" alt="설정 화면 — 왼쪽에 7개 탭, 오른쪽에 일반 탭 내용" loading="lazy" />
@@ -545,7 +597,7 @@
     </section>
 
     <section class="doc" id="shortcuts">
-      <h2><span class="num">11</span> 단축키</h2>
+      <h2><span class="num">12</span> 단축키</h2>
       <div class="callout"><strong>macOS 안내:</strong> 아래 모든 <kbd>Ctrl</kbd> 조합은 macOS에서 <kbd>Cmd</kbd> 키로 동일하게 동작합니다(물리적 Ctrl 키도 그대로 함께 동작).</div>
       <h3>전역</h3>
       <table class="keys">
@@ -579,7 +631,7 @@
     </section>
 
     <section class="doc" id="sync">
-      <h2><span class="num">12</span> 여러 기기에서 쓰기</h2>
+      <h2><span class="num">13</span> 여러 기기에서 쓰기</h2>
       <p class="lead">서버 없이도 여러 PC에서 같은 데이터를 이어서 씁니다.</p>
       <ol class="steps">
         <li>각 PC에 WakeStride를 설치합니다.</li>
@@ -591,7 +643,7 @@
     </section>
 
     <section class="doc" id="update">
-      <h2><span class="num">13</span> 업데이트</h2>
+      <h2><span class="num">14</span> 업데이트</h2>
       <p>설정 &gt; 정보에서 <strong>업데이트 확인</strong>을 누르면 새 버전이 있는지 확인합니다. 새 버전이 있으면 버전 번호가 표시되고, <strong>지금 설치</strong>를 누르면 내려받은 뒤 자동으로 앱이 다시 시작되며 적용됩니다. 자동으로(사용자 동작 없이) 확인하지는 않습니다 — 항상 이 버튼을 직접 눌러야 합니다.</p>
     </section>
 
