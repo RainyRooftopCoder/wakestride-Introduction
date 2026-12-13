@@ -249,7 +249,7 @@
        계산되는데 처음엔 20%(너비 기준 ~208px)를 줘서 데스크톱 이미지
        높이(~567px) 대비 실제 필요한 여유(~22%, ~125px)보다 훨씬 크게
        내려와 버렸음. 필요한 높이 여유(px) ÷ 컨테이너 너비로 다시 계산. */
-    padding-bottom: 6%;
+    padding-bottom: 0;
   }
   .hero-stack .device {
     opacity: 0;
@@ -284,7 +284,7 @@
     z-index: 3;
   }
   @media (max-width: 760px) {
-    .hero-stack { padding-bottom: 8%; }
+    .hero-stack { padding-bottom: 0; }
     .device-tablet { width: 60%; top: 33%; }
     .device-mobile { width: 19%; top: 30%; }
   }
@@ -548,6 +548,100 @@
   .platform-card span { font-size: 0.78rem; color: var(--ink-dim); }
   .platform-card.soon { opacity: 0.55; }
 
+  /* ---------- quick input demo ---------- */
+  /* 빠른 입력 섹션(2026-12-13 개편) — 실제 앱 하단 입력 바처럼 생긴 칸에
+     예문이 한 글자씩 입력되고, 앱이 읽어낸 결과(종류·날짜·그룹·중요도)가
+     칩으로 떠오르는 것을 반복 재생. */
+  .quick-demo {
+    max-width: 720px;
+    margin: 0 auto 3rem;
+  }
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .quick-chip {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    color: var(--ink-dim);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .quick-chip.is-on { opacity: 1; transform: translateY(0); }
+  .quick-chip.kind { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .quick-chip.imp { color: #fbbf24; }
+  .quick-chip.urg { color: #f87171; }
+  .quick-chip.grp { color: #f472b6; }
+  .quick-input {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border: 1px solid var(--accent);
+    background: var(--bg-panel);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+    font-size: 1.05rem;
+    text-align: left;
+  }
+  .quick-input svg { flex-shrink: 0; color: var(--ink-dim); }
+  .quick-text { flex: 1; min-height: 1.5em; white-space: nowrap; overflow: hidden; }
+  .quick-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.15em;
+    background: var(--accent);
+    animation: caret-blink 1s steps(1) infinite;
+  }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+  .quick-kbd {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.15rem 0.45rem;
+  }
+  .quick-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 980px;
+    margin: 0 auto 3rem;
+  }
+  .quick-point {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.2rem 1.1rem;
+    background: var(--bg-panel);
+    text-align: left;
+  }
+  .quick-point b { display: block; font-size: 0.95rem; margin-bottom: 0.35rem; }
+  .quick-point span { font-size: 0.85rem; color: var(--ink-dim); }
+  .quick-point code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: #18181c;
+    border-radius: 5px;
+    padding: 0.05rem 0.35rem;
+  }
+  @media (max-width: 760px) {
+    .quick-points { grid-template-columns: 1fr; }
+    .quick-input { font-size: 0.92rem; }
+  }
+
   /* ---------- footer ---------- */
   footer {
     border-top: 1px solid var(--border);
@@ -602,29 +696,50 @@
   <section class="hero wrap">
     <div class="eyebrow">WAKESTRIDE</div>
     <h1>일의 순서를,<br /><span class="accent-text">다시 정의하다.</span></h1>
-    <p>중요한 일과 급한 일을 가려내고,<br />캘린더와 노트가 그 흐름을 그대로 이어갑니다.</p>
+    <p>한 줄로 적으면 일정과 할일이 되고,<br />매트릭스·캘린더·노트가 그 흐름을 그대로 이어갑니다.</p>
     <div class="hero-cta">
       <a class="btn-download" href="download.html">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         다운로드
       </a>
-      <div class="hero-cta-note">무료 · 서버 없음 · 회원가입 없음 · v0.2.1 · <a href="release-notes.html">릴리즈 노트</a></div>
+      <div class="hero-cta-note">무료 · 서버 없음 · 회원가입 없음 · Windows v0.5.2 · <a href="release-notes.html">릴리즈 노트</a></div>
     </div>
     <div class="platform-pills">
-      <span class="pill"><b>Windows</b> 데스크톱</span>
+      <span class="pill"><b>Windows</b> 데스크톱 · 위젯</span>
       <span class="pill"><b>macOS</b> 데스크톱</span>
-      <span class="pill"><b>Android</b> 태블릿 · 폰</span>
-      <span class="pill">iOS · 준비 중</span>
+      <span class="pill">모바일 · 준비 중</span>
     </div>
     <div class="hero-stack" id="hero-stack">
+      <!-- 2026-12-13 개편: 모바일 보류에 맞춰 태블릿/폰 이미지는 빼고
+           데스크톱 조합 화면 하나만 크게. -->
       <div class="device device-desktop shot-frame glow">
-        <img src="images/partiton.png" alt="WakeStride 데스크톱 조합 화면 — 노트, 캘린더, 매트릭스를 한 화면에" />
+        <img src="images/hero.png" alt="WakeStride 데스크톱 조합 화면 — 노트, 캘린더, 매트릭스를 한 화면에" />
       </div>
-      <div class="device device-tablet shot-frame glow">
-        <img src="images/tablet-light.png" alt="WakeStride 태블릿 화면" />
+    </div>
+  </section>
+
+  <section id="quick" class="feature">
+    <div class="wrap">
+      <div class="feature-head reveal reveal-up">
+        <div class="eyebrow">빠른 입력</div>
+        <h2>떠오른 그 순간,<br />한 줄이면 됩니다.</h2>
+        <p>어느 화면에서든 <b>Ctrl+K</b>를 누르고 그냥 적으세요.<br />날짜·시간·중요도·그룹을 알아서 읽어 일정이나 할일로 저장합니다.</p>
       </div>
-      <div class="device device-mobile shot-frame glow">
-        <img src="images/phone-light-matrix-menu.png" alt="WakeStride 모바일 화면" />
+      <div class="quick-demo reveal reveal-up" aria-hidden="true">
+        <div class="quick-chips" id="quick-chips"></div>
+        <div class="quick-input">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="quick-text"><span id="quick-typed"></span><span class="quick-caret"></span></span>
+          <span class="quick-kbd">Enter</span>
+        </div>
+      </div>
+      <div class="quick-points reveal reveal-up">
+        <div class="quick-point"><b>날짜·시간은 말하듯이</b><span><code>내일 3시</code> <code>다음주 화 10시</code> <code>12/20</code>처럼 쓰면 일정, 없으면 할일이 됩니다.</span></div>
+        <div class="quick-point"><b>기호 하나로 정리</b><span><code>!</code> 중요 · <code>!!</code> 긴급 · <code>#그룹</code>을 붙이면 매트릭스 칸과 프로젝트가 바로 정해집니다.</span></div>
+        <div class="quick-point"><b>찾기와 수정도 같은 칸에서</b><span>입력하는 동안 비슷한 기존 항목이 떠서, 골라서 Enter면 바로 수정 창이 열립니다.</span></div>
+      </div>
+      <div class="shot-frame reveal reveal-zoom">
+        <img src="images/quick.png" alt="빠른 입력 — 아래쪽 입력 바와 종류·미리보기, 가운데 기존 항목 검색 결과" />
       </div>
     </div>
   </section>
@@ -658,12 +773,12 @@
   <section id="note" class="feature">
     <div class="wrap split split-reverse">
       <div class="shot-frame reveal reveal-fade">
-        <img src="images/note.png" alt="마크다운 노트 렌더링 화면" />
+        <img src="images/note.png" alt="노트 화면 — 파일 트리와 라이브 마크다운 편집기" />
       </div>
       <div class="feature-head reveal reveal-fade">
         <div class="eyebrow">기록</div>
         <h2>쓰는 것과<br />해내는 것을 잇다.</h2>
-        <p>마크다운으로 기록한 노트가 할 일·일정과 서로 연결됩니다.<br />맥락은 그대로, 흐름은 끊기지 않게.</p>
+        <p>마크다운으로 기록한 노트가 할 일·일정과 서로 연결됩니다.<br />꾸며진 화면에서 바로 편집하고, 두 문서를 나란히 비교할 수도 있습니다.</p>
       </div>
     </div>
   </section>
@@ -698,16 +813,16 @@
       </div>
       <div class="stat-row reveal reveal-up">
         <div class="stat">
-          <div class="stat-num-wrap"><span class="stat-num" data-count="28">0</span>%</div>
+          <div class="stat-num-wrap"><span class="stat-num" data-count="18">0</span>%</div>
           <span class="stat-label">전체 진행률</span>
         </div>
         <div class="stat">
-          <div class="stat-num-wrap"><span class="stat-num" data-count="100">0</span>%</div>
-          <span class="stat-label">이번 주 기한 준수율</span>
+          <div class="stat-num-wrap"><span class="stat-num" data-count="50">0</span>%</div>
+          <span class="stat-label">이번 달 기한 준수율</span>
         </div>
         <div class="stat">
-          <div class="stat-num-wrap"><span class="stat-num" data-count="12">0</span>%</div>
-          <span class="stat-label">이번 달 기한 준수율</span>
+          <div class="stat-num-wrap"><span class="stat-num" data-count="3">0</span></div>
+          <span class="stat-label">진행 중인 프로젝트</span>
         </div>
       </div>
       <div class="shot-frame reveal reveal-blur">
@@ -749,12 +864,25 @@
   </section>
   -->
 
+  <section id="vault" class="feature">
+    <div class="wrap split">
+      <div class="feature-head reveal reveal-left">
+        <div class="eyebrow">비밀번호 관리</div>
+        <h2>업무 접속 정보도,<br />안전하게 한곳에.</h2>
+        <p>서버·사이트의 주소, IP, 계정을 모아 두고 마스터 비밀번호로 잠급니다.<br />저장 내용은 암호화되고, 엑셀로 한 번에 가져오고 백업할 수 있습니다.</p>
+      </div>
+      <div class="shot-frame reveal reveal-right">
+        <img src="images/vault.png" alt="비밀번호 관리 화면 — 비밀번호가 가려진 접속 정보 목록" />
+      </div>
+    </div>
+  </section>
+
   <section id="widget" class="feature">
     <div class="wrap">
       <div class="feature-head reveal reveal-pop">
         <div class="eyebrow">데스크톱 위젯</div>
         <h2>바탕화면에도,<br />그대로.</h2>
-        <p>캘린더와 매트릭스를 바탕화면에 붙박이로 띄워두고,<br />앱을 열지 않아도 오늘 할 일을 바로 확인합니다.</p>
+        <p>캘린더와 매트릭스를 바탕화면에 붙박이로 띄워두고,<br />앱을 열지 않아도 오늘 할 일을 확인하고 + 버튼으로 바로 적습니다.</p>
       </div>
       <div class="widget-shot shot-frame reveal reveal-pop">
         <img src="images/widget-dark.png" alt="데스크톱 위젯 화면" />
@@ -764,23 +892,23 @@
 
   <section class="platforms">
     <div class="wrap">
-      <h2>어디서나 하나의 앱</h2>
-      <p>같은 데이터, 같은 흐름 — 데스크톱에서 시작하고 이동 중엔 휴대폰으로.</p>
+      <h2>데스크톱에서 먼저</h2>
+      <p>같은 동기화 폴더를 지정하면 Windows와 macOS에서 같은 데이터를 이어서 씁니다. 모바일은 준비 중입니다.</p>
       <div class="platform-cards">
         <div class="platform-card">
           <div class="icon">🖥️</div>
           <h3>Windows</h3>
-          <span>데스크톱 · 위젯</span>
+          <span>데스크톱 · 위젯 · v0.5.2</span>
         </div>
         <div class="platform-card">
           <div class="icon">💻</div>
           <h3>macOS</h3>
-          <span>데스크톱</span>
+          <span>데스크톱 · v0.3.2</span>
         </div>
-        <div class="platform-card">
+        <div class="platform-card soon">
           <div class="icon">📱</div>
           <h3>Android</h3>
-          <span>태블릿 · 폰</span>
+          <span>준비 중</span>
         </div>
         <div class="platform-card soon">
           <div class="icon">🍎</div>
@@ -843,6 +971,60 @@
           heroStack.classList.add('is-visible');
         });
       });
+    }
+
+    // 빠른 입력 데모(2026-12-13) — 예문을 한 글자씩 치고, 다 치면 앱이
+    // 읽어낸 결과 칩을 순서대로 띄운 뒤 다음 예문으로. 모션 줄이기 설정이면
+    // 첫 예문을 완성된 상태로 고정.
+    var typedEl = document.getElementById('quick-typed');
+    var chipsEl = document.getElementById('quick-chips');
+    if (typedEl && chipsEl) {
+      var examples = [
+        { text: '내일 10시 주간 회의 #웹사이트 !', chips: [['kind', '일정'], ['', '내일 10:00~11:00'], ['grp', '#웹사이트'], ['imp', '★ 중요']] },
+        { text: '견적서 회신 #고객사온보딩 !!', chips: [['kind', '할일'], ['grp', '#고객사온보딩'], ['urg', '⚡ 긴급']] },
+        { text: '다음주 화 오후 2시~4시 고객사 미팅', chips: [['kind', '일정'], ['', '다음주 화 14:00~16:00']] },
+        { text: '배포 회고 정리', chips: [['', 'Tab ↹'], ['kind', '노트'], ['', '바로 열려서 이어 쓰기']] },
+      ];
+      var renderChips = function (chips, upto) {
+        chipsEl.innerHTML = '';
+        chips.forEach(function (c, i) {
+          var el = document.createElement('span');
+          el.className = 'quick-chip' + (c[0] ? ' ' + c[0] : '') + (i < upto ? ' is-on' : '');
+          el.textContent = c[1];
+          chipsEl.appendChild(el);
+        });
+      };
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        typedEl.textContent = examples[0].text;
+        renderChips(examples[0].chips, examples[0].chips.length);
+      } else {
+        var ex = 0;
+        var play = function () {
+          var cur = examples[ex];
+          var chars = Array.from(cur.text);
+          var i = 0;
+          typedEl.textContent = '';
+          renderChips(cur.chips, 0);
+          var typeNext = function () {
+            if (i < chars.length) {
+              typedEl.textContent += chars[i++];
+              setTimeout(typeNext, 70 + Math.random() * 60);
+              return;
+            }
+            var shown = 0;
+            var showNext = function () {
+              shown++;
+              var all = chipsEl.querySelectorAll('.quick-chip');
+              if (all[shown - 1]) all[shown - 1].classList.add('is-on');
+              if (shown < cur.chips.length) setTimeout(showNext, 260);
+              else setTimeout(function () { ex = (ex + 1) % examples.length; play(); }, 2200);
+            };
+            setTimeout(showNext, 350);
+          };
+          setTimeout(typeNext, 400);
+        };
+        play();
+      }
     }
 
     // 대시보드 통계 칩 전용 — 숫자가 0에서 목표값까지 세어 올라감(다른
