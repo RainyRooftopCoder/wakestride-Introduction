@@ -390,18 +390,28 @@
         <tr><td>시간</td><td><code>3시</code> <code>오후 2시</code> <code>오전 9시 반</code> <code>14:30</code> · 범위는 <code>10시~11시 30분</code> <code>14:00-16:00</code></td></tr>
         <tr><td>중요도</td><td><code>!</code> 중요 · <code>!!</code> 긴급 · <code>!!!</code> 중요+긴급 (띄어서 따로 씁니다)</td></tr>
         <tr><td>그룹</td><td><code>#그룹이름</code> — 이름의 띄어쓰기는 빼고 씁니다(예: <code>#고객사온보딩</code>). <code>#</code>을 치면 자동완성 목록이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다.</td></tr>
+        <tr><td>노트 연결</td><td><code>@노트이름</code> — <code>@</code>를 치면 노트 목록(폴더 함께 표시)이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다. 저장하면 그 노트가 할일·일정에 연결됩니다. 자세한 규칙은 아래 "노트 연결하기"를 보세요.</td></tr>
         <tr><td>종류</td><td>날짜나 시간이 있으면 <strong>일정</strong>, 없으면 <strong>할일</strong>이 기본입니다. <kbd>Tab</kbd>을 누를 때마다 할일 → 일정 → 노트로 바뀝니다.</td></tr>
       </table>
       <ul>
         <li>접두어 없이 쓴 <strong>1시~7시는 오후</strong>로 봅니다(<code>3시 회의</code> → 15:00). 새벽이나 아침이면 <code>오전 3시</code>처럼 씁니다.</li>
         <li>시간만 쓰면 오늘 날짜로, 끝 시간이 없으면 1시간짜리 일정으로 저장됩니다. 날짜만 쓰면 하루 종일 일정이 됩니다.</li>
         <li>할일·노트로 바꾸면 날짜 표현은 해석하지 않고 제목에 그대로 둡니다(예: <code>금요일까지 보고서</code> 할일).</li>
-        <li>날짜·<code>!</code>·<code>#그룹</code>을 뺀 나머지가 제목이 됩니다. 저장 전에 미리보기로 꼭 확인하세요.</li>
+        <li>날짜·<code>!</code>·<code>#그룹</code>·<code>@노트</code>를 뺀 나머지가 제목이 됩니다. 저장 전에 미리보기로 꼭 확인하세요.</li>
       </ul>
       <figure class="shot">
         <img src="images/manual/quick-group.png" alt="#을 입력하면 뜨는 그룹 자동완성 목록" loading="lazy" />
         <figcaption><code>#고</code>까지 쳤을 때 — 그룹 자동완성과 "긴급" 표시</figcaption>
       </figure>
+
+      <h3>노트 연결하기 (<code>@</code>)</h3>
+      <p>할일·일정을 적으면서 관련 노트를 바로 연결할 수 있습니다. 연결한 노트는 수정 창과 프로젝트 보드에서 눌러 바로 열 수 있습니다.</p>
+      <ul>
+        <li><strong><code>@</code>부터 쓰면</strong> 모든 노트가 후보로 뜹니다. 노트를 고르면 그 노트가 들어 있는 폴더의 그룹이 <code>#그룹</code>으로 <strong>자동으로 붙습니다</strong>(폴더 그룹이 아직 없으면 새로 만듭니다). 예: <code>내일 3시 회의 @주간</code> → 고르면 <code>내일 3시 회의 @주간보고 #프로젝트A</code></li>
+        <li><strong><code>#그룹</code>을 먼저 쓰면</strong> <code>@</code>에는 그 그룹 폴더(하위 폴더 포함) 안의 노트만 뜹니다. 노트 폴더가 아닌 일반 그룹이면 노트가 뜨지 않습니다.</li>
+        <li>노트 루트 바로 아래에 있는 노트는 그룹 없이 노트만 연결됩니다.</li>
+        <li>미리보기에 <code>노트 주간보고</code>처럼 연결될 노트가 표시됩니다. <kbd>Ctrl+Enter</kbd>로 상세 입력 창을 열어도 연결은 그대로 넘어갑니다.</li>
+      </ul>
 
       <h3>기존 항목 찾기와 수정</h3>
       <p>입력하는 내용과 비슷한 기존 할일·일정·노트·설정이 화면 가운데에 바로 나타납니다. 같은 제목이라도 구분할 수 있게 각 줄에 다음 정보가 붙습니다.</p>
@@ -409,6 +419,7 @@
         <li>왼쪽: <strong>할일 / 일정 / 노트 / 설정</strong> 구분</li>
         <li>오른쪽: 중요·긴급 표시, 그룹, 날짜(일정은 <code>12/14(월) 10:00</code>, 할일은 마감일 <code>~12/14(월)</code>). 완료한 할일은 취소선과 "완료"로 표시되고 목록 아래쪽에 나옵니다.</li>
         <li>노트는 파일 이름 옆에 폴더가 표시됩니다.</li>
+        <li><strong>노트는 본문도 찾습니다.</strong> 제목에는 없고 본문에만 검색어가 있는 노트도 나오며, 검색어가 들어간 문장이 한 줄로 함께 보입니다(두 글자 이상부터, .md·.txt 같은 텍스트 파일).</li>
       </ul>
       <p><kbd>↓</kbd>/<kbd>↑</kbd>로 골라 <kbd>Enter</kbd>를 누르면(클릭해도 됨) 할일·일정은 <strong>수정 창</strong>이 바로 열리고, 노트는 노트 화면에서 열리며, 설정은 해당 탭으로 이동합니다. <code>#그룹</code>을 함께 쓰면 그 그룹의 항목만 보여줍니다.</p>
       <figure class="shot">
@@ -430,7 +441,7 @@
         <tr><td><kbd>Ctrl+K</kbd> / <kbd>Ctrl+N</kbd></td><td>입력 바로 이동</td></tr>
         <tr><td><kbd>Enter</kbd></td><td>저장(기존 항목을 골라 둔 상태면 그 항목 열기)</td></tr>
         <tr><td><kbd>Shift+Enter</kbd></td><td>저장하고 이어서 입력 — 여러 개를 연달아 적을 때</td></tr>
-        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트), 그룹 자동완성 선택</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트), 그룹·노트 자동완성 선택</td></tr>
         <tr><td><kbd>Ctrl+Enter</kbd></td><td>입력한 내용을 채운 채 상세 입력 창 열기(반복·노트 연결·설명 등을 더 적을 때). 기존 항목을 골라 둔 상태면 그 항목의 수정 창</td></tr>
         <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>기존 항목 선택</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>자동완성 닫기 → 입력 바 닫기(쓰던 글은 유지)</td></tr>
