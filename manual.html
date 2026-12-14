@@ -359,10 +359,10 @@
       <p>사이드바 아래쪽에는 작업공간 전환(작업공간이 2개 이상일 때)과 설정 버튼이 있습니다.</p>
       <p>설정 &gt; 외관에서 한 번에 한 화면만 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">10. 화면 배치</a> 참고.</p>
       <h3>빠른 입력 바</h3>
-      <p>어느 화면에 있든 창 맨 아래에 항상 있는 입력 칸입니다. <kbd>Ctrl+K</kbd>를 누르거나 칸을 클릭하면 바로 입력할 수 있고, 할일·일정·노트 등록과 검색을 모두 여기서 합니다. WakeStride에서 가장 자주 쓰게 되는 기능이라 다음 장에서 자세히 설명합니다.</p>
+      <p>어느 화면에 있든 창 맨 아래에 항상 있는 입력 칸입니다. <kbd>Ctrl+Q</kbd>를 누르거나 칸을 클릭하면 바로 입력할 수 있고, 할일·일정·노트 등록과 검색을 모두 여기서 합니다. WakeStride에서 가장 자주 쓰게 되는 기능이라 다음 장에서 자세히 설명합니다.</p>
       <figure class="shot">
         <img src="images/manual/quick-bar.png" alt="창 아래쪽 빠른 입력 바" loading="lazy" />
-        <figcaption>빠른 입력 바 — 오른쪽의 <kbd>Ctrl+K</kbd> 표시가 단축키입니다</figcaption>
+        <figcaption>빠른 입력 바 — 오른쪽의 <kbd>Ctrl+Q</kbd> 표시가 단축키입니다</figcaption>
       </figure>
     </section>
 
@@ -372,7 +372,7 @@
 
       <h3>기본 사용법</h3>
       <ol class="steps">
-        <li><kbd>Ctrl+K</kbd>로 아래쪽 입력 바에 커서를 옮깁니다.</li>
+        <li><kbd>Ctrl+Q</kbd>로 아래쪽 입력 바에 커서를 옮깁니다.</li>
         <li>한 줄로 입력합니다. 예: <code>내일 10시 주간 회의 #웹사이트 !</code></li>
         <li>입력 칸 바로 위에 <strong>할일 / 일정 / 노트</strong> 중 무엇으로 저장될지와 미리보기(<code>+ 새 일정 주간 회의 · 12/14(월) 10:00~11:00 · #웹사이트 · 중요</code>)가 나타납니다.</li>
         <li><kbd>Enter</kbd>를 누르면 저장되고 입력 칸이 비워집니다.</li>
@@ -381,13 +381,14 @@
         <img src="images/manual/quick-schedule.png" alt="빠른 입력 — 입력 칸 위의 종류 선택과 미리보기, 화면 가운데의 기존 항목 검색 결과" loading="lazy" />
         <figcaption>입력하는 동안 아래쪽엔 저장될 내용 미리보기, 가운데엔 비슷한 기존 항목이 실시간으로 나타납니다.</figcaption>
       </figure>
-      <p>입력 칸 위치와 가운데 결과 창의 크기는 결과가 몇 개든 바뀌지 않습니다. <kbd>Esc</kbd>를 누르거나 바깥을 클릭하면 닫히고, 쓰던 글은 남아 있어서 다시 <kbd>Ctrl+K</kbd>를 누르면 이어 쓸 수 있습니다(전체 선택된 상태라 바로 새로 쳐도 됩니다).</p>
+      <p>입력 칸 위치와 가운데 결과 창의 크기는 결과가 몇 개든 바뀌지 않습니다. <kbd>Esc</kbd>를 누르거나 바깥을 클릭하면 닫히고, 쓰던 글은 남아 있어서 다시 <kbd>Ctrl+Q</kbd>를 누르면 이어 쓸 수 있습니다(전체 선택된 상태라 바로 새로 쳐도 됩니다).</p>
 
       <h3>입력 규칙</h3>
       <table class="keys">
         <tr><th>무엇을</th><th>이렇게 씁니다</th></tr>
         <tr><td>날짜</td><td><code>오늘</code> <code>내일</code> <code>모레</code> <code>글피</code> · <code>금요일</code> <code>다음주 월요일</code> <code>다음주 수</code> · <code>12/20</code> <code>12월 20일</code> <code>2027-01-05</code> · <code>3일 후</code> <code>2주 뒤</code> · <code>20일</code>(이번 달, 이미 지났으면 다음 달)</td></tr>
         <tr><td>시간</td><td><code>3시</code> <code>오후 2시</code> <code>오전 9시 반</code> <code>14:30</code> · 범위는 <code>10시~11시 30분</code> <code>14:00-16:00</code></td></tr>
+        <tr><td>반복</td><td><code>매일</code> · <code>매주</code> <code>매주 월수금</code> <code>화요일마다</code> · <code>평일</code> <code>매주말</code> · <code>매월 25일</code> <code>매달</code> · <code>매년 3월 5일</code> — 반복 일정으로 저장되고 미리보기에 <code>↻ 매주 월·수·금</code>처럼 표시됩니다. 몇째 주 반복(예: 매월 셋째 주 월요일)은 <kbd>Ctrl+Enter</kbd> 상세 입력 창에서 정합니다.</td></tr>
         <tr><td>중요도</td><td><code>!</code> 중요 · <code>!!</code> 긴급 · <code>!!!</code> 중요+긴급 (띄어서 따로 씁니다)</td></tr>
         <tr><td>그룹</td><td><code>#그룹이름</code> — 이름의 띄어쓰기는 빼고 씁니다(예: <code>#고객사온보딩</code>). <code>#</code>을 치면 자동완성 목록이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다.</td></tr>
         <tr><td>노트 연결</td><td><code>@노트이름</code> — <code>@</code>를 치면 노트 목록(폴더 함께 표시)이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다. 저장하면 그 노트가 할일·일정에 연결됩니다. 자세한 규칙은 아래 "노트 연결하기"를 보세요.</td></tr>
@@ -438,7 +439,7 @@
 
       <h3>빠른 입력 키 정리</h3>
       <table class="keys">
-        <tr><td><kbd>Ctrl+K</kbd> / <kbd>Ctrl+N</kbd></td><td>입력 바로 이동</td></tr>
+        <tr><td><kbd>Ctrl+Q</kbd></td><td>입력 바로 이동</td></tr>
         <tr><td><kbd>Enter</kbd></td><td>저장(기존 항목을 골라 둔 상태면 그 항목 열기)</td></tr>
         <tr><td><kbd>Shift+Enter</kbd></td><td>저장하고 이어서 입력 — 여러 개를 연달아 적을 때</td></tr>
         <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트), 그룹·노트 자동완성 선택</td></tr>
@@ -450,7 +451,7 @@
       <h3>하루 업무 흐름 예시</h3>
       <table class="keys">
         <tr><th>상황</th><th>입력</th></tr>
-        <tr><td>아침에 일정 잡기</td><td><kbd>Ctrl+K</kbd> → <code>오늘 4시 고객사 통화 #고객사온보딩</code> → <kbd>Enter</kbd></td></tr>
+        <tr><td>아침에 일정 잡기</td><td><kbd>Ctrl+Q</kbd> → <code>오늘 4시 고객사 통화 #고객사온보딩</code> → <kbd>Enter</kbd></td></tr>
         <tr><td>회의 중 할 일 쏟아내기</td><td><code>견적서 회신 !!</code> <kbd>Shift+Enter</kbd> → <code>배너 문구 수정 #웹사이트 !</code> <kbd>Shift+Enter</kbd> → <code>다음주 화 10시 후속 회의</code> <kbd>Enter</kbd></td></tr>
         <tr><td>회의록 쓰기</td><td><code>주간 회의록 12-14 #웹사이트</code> → <kbd>Tab</kbd> <kbd>Tab</kbd>(노트) → <kbd>Enter</kbd> → 열린 노트에 바로 작성</td></tr>
         <tr><td>지난 일 다시 찾기</td><td><code>견적</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → 수정 창에서 날짜 변경·완료 처리</td></tr>
@@ -482,7 +483,7 @@
       <h3>편집기</h3>
       <ul>
         <li>여러 파일을 탭으로 동시에 열어둘 수 있습니다. <kbd>Ctrl+Tab</kbd>으로 다음 탭, <kbd>Ctrl+W</kbd>로 탭 닫기, <kbd>Ctrl+S</kbd>로 저장.</li>
-        <li>마크다운(.md) 파일은 <strong>라이브</strong>(꾸며진 화면에서 바로 편집)로 열리고, 위쪽 <strong>라이브 | 소스</strong> 버튼이나 <kbd>Ctrl+Shift+V</kbd>로 <strong>소스</strong>(직접 문법 입력) 모드와 전환할 수 있습니다.</li>
+        <li>마크다운(.md) 파일은 <strong>라이브</strong>(꾸며진 화면에서 바로 편집)로 열리고, 위쪽 <strong>라이브 | 소스</strong> 버튼이나 <kbd>Ctrl+E</kbd>로 <strong>소스</strong>(직접 문법 입력) 모드와 전환할 수 있습니다.</li>
         <li>라이브 모드의 코드 블록은 설정 &gt; 편집기의 배경(라이트/다크)에 맞춰 색이 바뀌고, 위쪽에 언어 이름이 표시됩니다(표시 방식은 같은 화면에서 고릅니다).</li>
         <li>입력을 멈추면 2초 뒤(또는 다른 화면으로 이동할 때) 저장하지 않은 모든 탭이 자동으로 백업되고, 저장하지 않고 앱을 껐다 켜도 마지막 작업 내용이 복구됩니다.</li>
       </ul>
@@ -660,7 +661,7 @@
         <figcaption>바탕화면 아이콘 사이에 자리 잡은 위젯 — 아래쪽이 빠른 입력 바</figcaption>
       </figure>
       <h3>위젯에서 바로 입력하기</h3>
-      <p>위젯 아래쪽에도 메인 창과 같은 <strong>빠른 입력 바</strong>가 있습니다. 칸을 클릭하거나, 위젯을 클릭해 둔 상태에서 <kbd>Ctrl+K</kbd>를 누르고 한 줄로 적은 뒤 <kbd>Enter</kbd>로 저장합니다. 입력 규칙과 키는 <a href="#quick" style="color: var(--accent);">03. 빠른 입력</a>과 같습니다.</p>
+      <p>위젯 아래쪽에도 메인 창과 같은 <strong>빠른 입력 바</strong>가 있습니다. 칸을 클릭하거나, 위젯을 클릭해 둔 상태에서 <kbd>Ctrl+Q</kbd>를 누르고 한 줄로 적은 뒤 <kbd>Enter</kbd>로 저장합니다. 입력 규칙과 키는 <a href="#quick" style="color: var(--accent);">03. 빠른 입력</a>과 같습니다.</p>
       <p>위젯에서 만든 노트나 검색 결과로 연 노트는 메인 창에서 열립니다.</p>
       <div class="callout">위젯 창에는 테두리나 닫기 버튼이 없습니다. 켜기·끄기와 위치 조절은 모두 설정 화면에서 합니다. (데스크톱 전용 기능입니다.)</div>
     </section>
@@ -712,10 +713,11 @@
 
     <section class="doc" id="shortcuts">
       <h2><span class="num">12</span> 단축키</h2>
-      <div class="callout"><strong>macOS 안내:</strong> 아래 모든 <kbd>Ctrl</kbd> 조합은 macOS에서 <kbd>Cmd</kbd> 키로 동일하게 동작합니다(물리적 Ctrl 키도 그대로 함께 동작).</div>
+      <div class="callout"><strong>macOS 안내:</strong> 아래 모든 <kbd>Ctrl</kbd> 조합은 macOS에서 <kbd>Cmd</kbd> 키로 동일하게 동작합니다(물리적 Ctrl 키도 그대로 함께 동작). 단, 빠른 입력 <kbd>Ctrl+Q</kbd>는 <kbd>Cmd+Q</kbd>가 앱 종료라서 macOS에서도 <kbd>Control+Q</kbd>로 누릅니다.</div>
       <h3>전역</h3>
       <table class="keys">
-        <tr><td><kbd>Ctrl+K</kbd> / <kbd>Ctrl+N</kbd></td><td>빠른 입력 바로 이동</td></tr>
+        <tr><td><kbd>Ctrl+Q</kbd></td><td>빠른 입력 바로 이동</td></tr>
+        <tr><td><kbd>Ctrl+N</kbd></td><td>새 노트(노트 화면으로 이동해 이름 입력칸을 띄움)</td></tr>
         <tr><td><kbd>Ctrl+,</kbd></td><td>설정 열기</td></tr>
         <tr><td><kbd>Ctrl+Shift+N</kbd></td><td>새 할일 상세 입력</td></tr>
         <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>새 일정 상세 입력</td></tr>
@@ -739,8 +741,9 @@
         <tr><td><kbd>Ctrl+S</kbd></td><td>저장</td></tr>
         <tr><td><kbd>Ctrl+W</kbd></td><td>현재 탭 닫기</td></tr>
         <tr><td><kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd></td><td>다음/이전 탭</td></tr>
-        <tr><td><kbd>Ctrl+B</kbd></td><td>파일 트리 접기/펼치기</td></tr>
-        <tr><td><kbd>Ctrl+Shift+V</kbd></td><td>라이브/소스 전환(.md만)</td></tr>
+        <tr><td><kbd>Ctrl+\</kbd></td><td>파일 트리 접기/펼치기</td></tr>
+        <tr><td><kbd>Ctrl+E</kbd></td><td>라이브/소스 전환(.md만)</td></tr>
+        <tr><td><kbd>Ctrl++</kbd> / <kbd>Ctrl+-</kbd> / <kbd>Ctrl+0</kbd></td><td>글자 크게 / 작게 / 원래대로</td></tr>
         <tr><td><kbd>F2</kbd></td><td>파일 트리에서 선택한 파일·폴더 이름 바꾸기</td></tr>
       </table>
       <h3>캘린더 화면</h3>
@@ -750,7 +753,29 @@
         <tr><td><kbd>M</kbd></td><td>월간 보기</td></tr>
         <tr><td><kbd>W</kbd></td><td>주간 보기</td></tr>
       </table>
-      <p style="font-size: 0.8rem;">이 표는 앱의 <strong>설정 &gt; 단축키</strong> 화면과 같습니다. 노트 편집기 안에서는 이 밖에도 일반적인 코드 편집기 단축키(실행 취소/찾기/줄 이동 등)를 그대로 쓸 수 있습니다.</p>
+      <h3>노트 편집기</h3>
+      <p>글 쓰는 키는 Windows 메모장과 같습니다.</p>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>실행 취소 / 다시 실행</td></tr>
+        <tr><td><kbd>Ctrl+F</kbd> / <kbd>F3</kbd> / <kbd>Shift+F3</kbd></td><td>찾기 / 다음 찾기 / 이전 찾기</td></tr>
+        <tr><td><kbd>Ctrl+H</kbd></td><td>바꾸기</td></tr>
+        <tr><td><kbd>Ctrl+G</kbd></td><td>줄 번호로 이동</td></tr>
+        <tr><td><kbd>F5</kbd></td><td>현재 시간·날짜 넣기</td></tr>
+        <tr><td><kbd>Ctrl+←</kbd> / <kbd>Ctrl+→</kbd></td><td>단어 단위 이동(<kbd>Shift</kbd>를 같이 누르면 선택)</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>들여쓰기 / 내어쓰기</td></tr>
+        <tr><td><kbd>Ctrl+B</kbd> / <kbd>Ctrl+I</kbd></td><td>굵게 / 기울임</td></tr>
+      </table>
+      <p>메모장에 없는 편의 기능:</p>
+      <table class="keys">
+        <tr><td><kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd></td><td>줄 위/아래로 옮기기</td></tr>
+        <tr><td><kbd>Ctrl+Alt+↑</kbd> / <kbd>Ctrl+Alt+↓</kbd></td><td>줄 위/아래로 복사</td></tr>
+        <tr><td><kbd>Ctrl+Shift+K</kbd></td><td>줄 삭제</td></tr>
+        <tr><td><kbd>Ctrl+D</kbd> / <kbd>Ctrl+Shift+L</kbd></td><td>같은 단어 다음 것 / 전부 선택(여러 곳 동시 편집)</td></tr>
+        <tr><td><kbd>Shift+Alt+↑</kbd> / <kbd>Shift+Alt+↓</kbd></td><td>위/아래 줄에 커서 추가 — 선택한 글이 있으면 그 칸을 블록으로 넓힘</td></tr>
+        <tr><td><kbd>Shift+Alt+←</kbd> / <kbd>Shift+Alt+→</kbd></td><td>블록(세로) 선택 폭 넓히기/좁히기 — 여러 줄의 같은 칸만 잡아 한 번에 지우거나 고칠 때</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>여러 커서를 하나로</td></tr>
+      </table>
+      <p style="font-size: 0.8rem;">이 표는 앱의 <strong>설정 &gt; 단축키</strong> 화면과 같습니다.</p>
     </section>
 
     <section class="doc" id="sync">
