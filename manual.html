@@ -472,6 +472,7 @@
         <li>새 파일 / 새 폴더</li>
         <li>탐색기에서 열기 <em>(Windows 데스크톱만)</em></li>
         <li>이름 변경 (<kbd>F2</kbd>)</li>
+        <li>최상위로 이동 <em>(폴더 안에 있는 항목만)</em></li>
         <li>그룹 색상 변경 / 색상 지우기 <em>(폴더만)</em></li>
         <li><strong>일정 등록</strong> / <strong>할일 등록</strong> — 그 폴더(또는 파일의 상위 폴더)를 그룹으로 미리 선택한 채 일정·할일 등록 화면이 열립니다. 파일에서 실행하면 그 파일이 연결된 노트로도 자동 지정됩니다.</li>
         <li>삭제</li>
@@ -480,6 +481,9 @@
         <img src="images/manual/note-context-menu.png" alt="노트 트리 우클릭 메뉴 — 새 파일/새 폴더/일정 등록/할일 등록 등" loading="lazy" />
         <figcaption>폴더/파일 우클릭 메뉴</figcaption>
       </figure>
+      <h3>키보드로 트리 다루기</h3>
+      <p><kbd>Ctrl+\</kbd>를 누르면 트리가 펴지면서 트리로 이동합니다. 방향키로 움직이며 폴더를 펼치고, <kbd>Enter</kbd>로 파일을 엽니다. <kbd>Shift</kbd>+방향키로 여러 개를 선택하면 한 번에 열거나 지울 수 있습니다. <kbd>Esc</kbd>를 누르면 편집기로 돌아가고, <kbd>Ctrl+Shift+\</kbd>는 트리를 접습니다. 전체 키는 <a href="#shortcuts" style="color: var(--accent);">12. 단축키</a>에 있습니다.</p>
+      <p>마우스로도 <kbd>Shift</kbd>+클릭, <kbd>Ctrl</kbd>+클릭으로 여러 개를 선택해 한꺼번에 끌어 옮길 수 있습니다.</p>
       <h3>편집기</h3>
       <ul>
         <li>여러 파일을 탭으로 동시에 열어둘 수 있습니다. <kbd>Ctrl+Tab</kbd>으로 다음 탭, <kbd>Ctrl+W</kbd>로 탭 닫기, <kbd>Ctrl+S</kbd>로 저장.</li>
@@ -718,6 +722,7 @@
       <table class="keys">
         <tr><td><kbd>Ctrl+Q</kbd></td><td>빠른 입력 바로 이동</td></tr>
         <tr><td><kbd>Ctrl+N</kbd></td><td>새 노트(노트 화면으로 이동해 이름 입력칸을 띄움)</td></tr>
+        <tr><td><kbd>Ctrl+\</kbd></td><td>노트 트리 펼치기 / 트리로 이동</td></tr>
         <tr><td><kbd>Ctrl+,</kbd></td><td>설정 열기</td></tr>
         <tr><td><kbd>Ctrl+Shift+N</kbd></td><td>새 할일 상세 입력</td></tr>
         <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>새 일정 상세 입력</td></tr>
@@ -741,10 +746,24 @@
         <tr><td><kbd>Ctrl+S</kbd></td><td>저장</td></tr>
         <tr><td><kbd>Ctrl+W</kbd></td><td>현재 탭 닫기</td></tr>
         <tr><td><kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd></td><td>다음/이전 탭</td></tr>
-        <tr><td><kbd>Ctrl+\</kbd></td><td>파일 트리 접기/펼치기</td></tr>
+        <tr><td><kbd>Ctrl+Shift+\</kbd></td><td>노트 트리 접기</td></tr>
         <tr><td><kbd>Ctrl+E</kbd></td><td>라이브/소스 전환(.md만)</td></tr>
         <tr><td><kbd>Ctrl++</kbd> / <kbd>Ctrl+-</kbd> / <kbd>Ctrl+0</kbd></td><td>글자 크게 / 작게 / 원래대로</td></tr>
-        <tr><td><kbd>F2</kbd></td><td>파일 트리에서 선택한 파일·폴더 이름 바꾸기</td></tr>
+      </table>
+      <h3>노트 트리</h3>
+      <p><kbd>Ctrl+\</kbd>로 트리에 들어간 상태에서 씁니다. 한글 키보드에서는 <kbd>\</kbd>가 <kbd>₩</kbd> 키입니다.</p>
+      <table class="keys">
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>위/아래로 이동</td></tr>
+        <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>폴더 펼치기 / 접기</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>열기(여러 개 선택하면 모두 탭으로 열기)</td></tr>
+        <tr><td><kbd>Shift+↑</kbd> / <kbd>Shift+↓</kbd></td><td>이어서 여러 개 선택</td></tr>
+        <tr><td><kbd>Ctrl+↑</kbd> / <kbd>Ctrl+↓</kbd> 후 <kbd>Ctrl+Space</kbd></td><td>떨어진 항목 골라서 선택</td></tr>
+        <tr><td><kbd>Ctrl+A</kbd></td><td>모두 선택</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>이름 변경</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>삭제(확인 창이 뜹니다)</td></tr>
+        <tr><td><kbd>Ctrl+X</kbd> → <kbd>Ctrl+V</kbd></td><td>잘라내서 다른 폴더로 이동</td></tr>
+        <tr><td><kbd>Shift+F10</kbd></td><td>우클릭 메뉴 열기(방향키로 고르고 <kbd>Enter</kbd>)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>편집기로 돌아가기</td></tr>
       </table>
       <h3>캘린더 화면</h3>
       <table class="keys">

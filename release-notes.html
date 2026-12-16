@@ -225,8 +225,8 @@
     <div class="release">
       <div class="release-head">
         <span class="release-version">v0.5.4</span>
-        <span class="release-tag">비밀번호 관리 추가 항목 · 영어/일본어 화면 · 메모장식 단축키 · 반복 빠른 입력</span>
-        <span class="release-date">2026-12-14</span>
+        <span class="release-tag">비밀번호 관리 추가 항목 · 영어/일본어 화면 · 메모장식 단축키 · 반복 빠른 입력 · 키보드로 노트 트리 조작</span>
+        <span class="release-date">2026-12-17</span>
       </div>
       <ul>
         <li><b>비밀번호 관리에 항목 추가</b> — <span class="dim">기본 항목(이름·URL·IP·포트·ID·PW·비고) 외에 필요한 항목을 직접 만들 수 있습니다. <b>설정 &gt; 비밀번호 관리</b>(또는 비밀번호 관리 화면 오른쪽 위의 항목 설정 버튼)에서 가입 이메일, 휴대폰 번호, 보안 질문 답처럼 원하는 이름으로 추가하고, 이름 바꾸기·순서 바꾸기·삭제도 할 수 있습니다.</span></li>
@@ -236,8 +236,10 @@
         <li><b>위젯도 언어를 바로 따라감</b> — <span class="dim">언어를 바꾸면 바탕화면 위젯도 다시 켤 필요 없이 바로 바뀝니다(예전엔 위젯만 한국어로 남아 있었음).</span></li>
         <li><b>노트 편집기 단축키를 Windows 메모장과 같게</b> — <span class="dim"><kbd>Ctrl+H</kbd> 바꾸기, <kbd>Ctrl+G</kbd> 줄 이동, <kbd>F5</kbd> 현재 시간·날짜 넣기, <kbd>Tab</kbd> 들여쓰기, <kbd>Ctrl+Shift+←/→</kbd> 단어 선택, <kbd>Ctrl+B</kbd>/<kbd>Ctrl+I</kbd> 굵게·기울임, <kbd>Ctrl++</kbd>/<kbd>Ctrl+-</kbd>/<kbd>Ctrl+0</kbd> 글자 크기. 코드 편집기용으로만 쓰던 헷갈리는 키는 정리했습니다.</span></li>
         <li><b>블록 선택이 더 쉬워짐</b> — <span class="dim"><kbd>Shift+Alt+↑/↓</kbd>로 위아래 줄에 커서를 추가하고, 글을 선택한 상태에서 누르면 그 칸이 여러 줄 블록으로 잡힙니다. <kbd>Shift+Alt+←/→</kbd>로 폭을 조절합니다. 줄 복사는 <kbd>Ctrl+Alt+↑/↓</kbd>로 옮겼습니다.</span></li>
-        <li><b>단축키 자리 변경</b> — <span class="dim">빠른 입력 <kbd>Ctrl+K</kbd> → <kbd>Ctrl+Q</kbd>, <kbd>Ctrl+N</kbd>은 이제 <b>새 노트</b>(지금 연 파일의 폴더에 이름 입력칸을 띄우고 "새 노트" 부분이 선택된 채로 시작), 노트 트리 접기 <kbd>Ctrl+B</kbd> → <kbd>Ctrl+\</kbd>, 라이브/소스 전환 <kbd>Ctrl+Shift+V</kbd> → <kbd>Ctrl+E</kbd>. 라이브 모드에서 <kbd>Ctrl+B</kbd>가 굵게와 트리 접기를 동시에 하던 문제도 고쳤습니다.</span></li>
+        <li><b>단축키 자리 변경</b> — <span class="dim">빠른 입력 <kbd>Ctrl+K</kbd> → <kbd>Ctrl+Q</kbd>, <kbd>Ctrl+N</kbd>은 이제 <b>새 노트</b>(지금 연 파일의 폴더에 이름 입력칸을 띄우고 "새 노트" 부분이 선택된 채로 시작), 노트 트리는 <kbd>Ctrl+B</kbd> 대신 <kbd>Ctrl+\</kbd>로 펴고 <kbd>Ctrl+Shift+\</kbd>로 접기, 라이브/소스 전환 <kbd>Ctrl+Shift+V</kbd> → <kbd>Ctrl+E</kbd>. 라이브 모드에서 <kbd>Ctrl+B</kbd>가 굵게와 트리 접기를 동시에 하던 문제도 고쳤습니다.</span></li>
         <li><b>빠른 입력으로 반복 일정</b> — <span class="dim">"매일 9시 스탠드업", "매주 월수금 10시 운동", "평일 9시 출근", "매월 25일 월세", "매년 3월 5일 생일"처럼 적으면 반복 일정으로 저장됩니다. 영어(every mon and wed, weekly, monthly)와 일본어(毎週月水金, 毎月)도 됩니다.</span></li>
+        <li><b>키보드로 노트 트리 조작</b> — <span class="dim"><kbd>Ctrl+\</kbd>로 트리에 들어가 방향키로 이동하고 폴더를 펼치며, <kbd>Enter</kbd>로 엽니다. <kbd>Shift</kbd>+방향키(마우스는 <kbd>Shift</kbd>/<kbd>Ctrl</kbd>+클릭)로 여러 개를 선택해 한 번에 열기·이동·삭제할 수 있고, 이름 변경(<kbd>F2</kbd>), 잘라내서 옮기기(<kbd>Ctrl+X</kbd> → <kbd>Ctrl+V</kbd>), 우클릭 메뉴(<kbd>Shift+F10</kbd>)도 됩니다.</span></li>
+        <li><b>삭제 전 확인 창이 뜨지 않던 문제 수정</b> — <span class="dim">파일·일정·비밀번호 삭제, 데이터 초기화, 저장하지 않은 탭 닫기가 확인 없이 바로 실행되던 문제를 고쳤습니다. <b>이전 버전을 쓰고 있다면 업데이트를 권합니다.</b></span></li>
       </ul>
       <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-dim);">이번 버전은 Windows용입니다. macOS는 v0.5.3이 최신입니다.</p>
     </div>
