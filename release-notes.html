@@ -225,7 +225,7 @@
     <div class="release">
       <div class="release-head">
         <span class="release-version">v0.5.4</span>
-        <span class="release-tag">비밀번호 관리 추가 항목 · 영어/일본어 화면 · 메모장식 단축키 · 반복 빠른 입력 · 키보드로 노트 트리 조작</span>
+        <span class="release-tag">비밀번호 관리 추가 항목 · 영어/일본어 화면 · 메모장식 단축키 · 반복 일정 종료일 · 키보드 조작 · 이미지 파일 보호</span>
         <span class="release-date">2026-12-17</span>
       </div>
       <ul>
@@ -239,6 +239,12 @@
         <li><b>단축키 자리 변경</b> — <span class="dim">빠른 입력 <kbd>Ctrl+K</kbd> → <kbd>Ctrl+Q</kbd>, <kbd>Ctrl+N</kbd>은 이제 <b>새 노트</b>(지금 연 파일의 폴더에 이름 입력칸을 띄우고 "새 노트" 부분이 선택된 채로 시작), 노트 트리는 <kbd>Ctrl+B</kbd> 대신 <kbd>Ctrl+\</kbd>로 펴고 <kbd>Ctrl+Shift+\</kbd>로 접기, 라이브/소스 전환 <kbd>Ctrl+Shift+V</kbd> → <kbd>Ctrl+E</kbd>. 라이브 모드에서 <kbd>Ctrl+B</kbd>가 굵게와 트리 접기를 동시에 하던 문제도 고쳤습니다.</span></li>
         <li><b>빠른 입력으로 반복 일정</b> — <span class="dim">"매일 9시 스탠드업", "매주 월수금 10시 운동", "평일 9시 출근", "매월 25일 월세", "매년 3월 5일 생일"처럼 적으면 반복 일정으로 저장됩니다. 영어(every mon and wed, weekly, monthly)와 일본어(毎週月水金, 毎月)도 됩니다.</span></li>
         <li><b>키보드로 노트 트리 조작</b> — <span class="dim"><kbd>Ctrl+\</kbd>로 트리에 들어가 방향키로 이동하고 폴더를 펼치며, <kbd>Enter</kbd>로 엽니다. <kbd>Shift</kbd>+방향키(마우스는 <kbd>Shift</kbd>/<kbd>Ctrl</kbd>+클릭)로 여러 개를 선택해 한 번에 열기·이동·삭제할 수 있고, 이름 변경(<kbd>F2</kbd>), 잘라내서 옮기기(<kbd>Ctrl+X</kbd> → <kbd>Ctrl+V</kbd>), 우클릭 메뉴(<kbd>Shift+F10</kbd>)도 됩니다.</span></li>
+        <li><b>반복 일정 종료일과 제외한 날짜</b> — <span class="dim">일정 창에서 반복을 언제까지 할지 정하고, 건너뛸 날짜를 여러 개 뺄 수 있습니다. 캘린더에서 반복 일정을 삭제할 때는 <b>이 날짜만</b>, <b>이 날짜부터 끝내기</b>(지난 일정은 남음), <b>모든 날짜</b> 중에 고릅니다.</span></li>
+        <li><b>캘린더·매트릭스·프로젝트 보드·비밀번호 목록도 키보드로</b> — <span class="dim">방향키로 이동하고 <kbd>Enter</kbd>로 열고 <kbd>Delete</kbd>로 삭제합니다. <kbd>N</kbd>은 새로 만들기(프로젝트 보드 제외), <kbd>Space</kbd>는 매트릭스 완료 체크입니다. <b>캘린더의 ←/→는 이제 날짜 이동이고, 달·주 이동은 <kbd>PageUp</kbd>/<kbd>PageDown</kbd>으로 바뀌었습니다.</b></span></li>
+        <li><b>저장하지 않은 노트도 그대로 이어서</b> — <span class="dim">앱을 껐다 켜도 쓰던 내용과 "수정됨" 표시가 함께 남습니다. 저장하지 않은 탭을 닫을 때는 저장 / 저장 안 함 / 취소를 묻고, "저장 안 함"이면 파일은 이전 그대로입니다.</span></li>
+        <li><b>앱 디자인에 맞춘 확인 창</b> — <span class="dim">확인·알림 창이 Windows 기본 창 대신 앱 테마에 맞춘 창으로 나옵니다.</span></li>
+        <li><b>이미지 파일이 깨질 수 있던 문제 수정</b> — <span class="dim">노트에서 이미지 등 글자가 아닌 파일을 열고 저장하면 파일이 손상되던 문제를 고쳤습니다. 이미지는 그림으로 보여주고, 그 밖의 글자가 아닌 파일은 편집과 저장을 막습니다.</span></li>
+        <li><b>그 밖의 수정</b> — <span class="dim">반복 일정이 주간 보기와 하루 일정에 첫 날짜에만 나오던 문제, 종료일을 비운 새 일정의 종료가 오늘로 저장되던 문제, 3분할·커스텀 배치에서 노트 아이콘을 눌러도 노트 화면으로 가지 않던 문제를 고쳤습니다.</span></li>
         <li><b>삭제 전 확인 창이 뜨지 않던 문제 수정</b> — <span class="dim">파일·일정·비밀번호 삭제, 데이터 초기화, 저장하지 않은 탭 닫기가 확인 없이 바로 실행되던 문제를 고쳤습니다. <b>이전 버전을 쓰고 있다면 업데이트를 권합니다.</b></span></li>
       </ul>
       <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-dim);">이번 버전은 Windows용입니다. macOS는 v0.5.3이 최신입니다.</p>
