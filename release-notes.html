@@ -224,6 +224,23 @@
 
     <div class="release">
       <div class="release-head">
+        <span class="release-version">v0.7.0</span>
+        <span class="release-tag">대시보드 돌아보기 · 프로젝트 진행 분석 · 새 프로젝트 보드</span>
+        <span class="release-date">2026-12-18</span>
+      </div>
+      <ul>
+        <li><b>돌아보기</b> — <span class="dim">대시보드 첫 탭이 한 주와 그 주가 속한 달을 돌아보는 화면이 됐습니다. 앱을 쓴 1년치 기록, 그룹별 완료율, 못 끝낸 일, 끝낸 일·기한 지킴·미룬 일, 마감이던 할일이 어떻게 됐는지 보여주는 흐름 그림이 한 화면에 있습니다. 못 끝낸 일은 그 자리에서 체크하거나 다음 주로 옮길 수 있습니다.</span></li>
+        <li><b>회고 노트</b> — <span class="dim">한 주·한 달의 끝낸 일, 미룬 일, 못 끝낸 일이 자동으로 정리되고, 느낀 점만 적어 노트로 저장하면 <code>회고</code> 폴더에 남습니다.</span></li>
+        <li><b>프로젝트 진행 분석</b> — <span class="dim">마감일이 있는 프로젝트는 지금 속도로 언제쯤 끝날지 계산해서 순조로움·조금 늦음·늦어지는 중으로 알려주고, 계획과 실제 그래프와 늦어지게 만든 일을 보여줍니다. 중간점검 노트와 마무리 노트를 바로 만들 수 있습니다. 마감일이 없는 프로젝트는 "계속하는 일"로 끝낸 수와 남은 일만 보여줍니다.</span></li>
+        <li><b>새 프로젝트 보드</b> — <span class="dim">보드가 프로젝트 탭의 각 프로젝트 안으로 들어갔고, 그룹마다 반복되던 날짜 줄 대신 맨 위 날짜 줄 하나에 그룹을 들여쓴 줄로 보여줍니다. 그룹 줄에는 그 그룹의 기간이 얇은 막대로 나옵니다. <b>전체 기간</b>(<kbd>V</kbd>)으로 프로젝트 전체를 한 화면에 볼 수 있습니다.</span></li>
+        <li><b>통계 탭 정리</b> — <span class="dim">예전 통계 탭은 돌아보기로 합쳤습니다. 데이터·노트 용량, 노트 폴더, 설치한 날은 <b>설정 &gt; 정보</b>에서 볼 수 있습니다.</span></li>
+        <li><b>새 노트 기본 확장자 .txt</b> — <span class="dim">처음 쓰는 사람은 새 노트가 .txt로 만들어집니다. 이미 확장자를 정해 둔 사람은 그대로이고, 설정 &gt; 파일&amp;링크에서 바꿀 수 있습니다.</span></li>
+      </ul>
+      <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-dim);">Windows용입니다. 데이터 형식은 v0.6.0과 같아서 macOS v0.6.0과 같은 폴더를 함께 써도 됩니다.</p>
+    </div>
+
+    <div class="release">
+      <div class="release-head">
         <span class="release-version">v0.6.0</span>
         <span class="release-tag">프로젝트 · 폴더 분리와 합치기 · 보드 반복 일정 · 미룬 기록</span>
         <span class="release-date">2026-12-18</span>
@@ -239,7 +256,7 @@
         <li><b>기한 준수율 계산 수정</b> — <span class="dim">늦게 끝낸 할일이 기한 내로 잡히거나, 날짜만 정한 할일을 그날 끝내도 초과로 잡히던 문제를 고쳤습니다. 그래서 숫자가 이전과 달라질 수 있습니다. 반복 할일은 계산에서 뺍니다.</span></li>
         <li><b>그 밖의 수정</b> — <span class="dim">이름이 같은 그룹은 상위 그룹 이름을 함께 보여주고, 다른 화면에 다녀와도 노트 트리에서 펼쳐 둔 폴더가 그대로 유지됩니다.</span></li>
       </ul>
-      <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-dim);">처음 실행할 때 기존 데이터가 첫 프로젝트로 옮겨지고, 바꾸기 전 데이터는 이 PC에 자동으로 백업됩니다. macOS용은 아직 v0.5.4입니다. <strong>Windows와 macOS에서 같은 폴더의 데이터를 함께 쓰고 있다면 macOS용 v0.6.0이 나올 때까지 Windows도 업데이트하지 마세요.</strong> v0.6.0이 바꾼 데이터를 v0.5.4로 열면 연결된 노트가 열리지 않고, 그 항목을 고쳐 저장하면 노트 연결이 사라집니다.</p>
+      <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-dim);">처음 실행할 때 기존 데이터가 첫 프로젝트로 옮겨지고, 바꾸기 전 데이터는 이 PC에 자동으로 백업됩니다. macOS용 v0.6.0은 2026-12-18에 나왔고, Windows에서 쓰던 데이터를 처음 열 때 Windows 노트 폴더 경로 때문에 오류가 나던 문제와 폴더 메뉴의 "Finder에서 보기"도 함께 고쳤습니다. <strong>Windows와 macOS에서 같은 폴더의 데이터를 함께 쓴다면 양쪽 모두 v0.6.0 이상으로 올려 주세요.</strong> v0.6.0이 바꾼 데이터를 v0.5.4로 열면 연결된 노트가 열리지 않고, 그 항목을 고쳐 저장하면 노트 연결이 사라집니다.</p>
     </div>
 
     <div class="release">

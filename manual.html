@@ -353,7 +353,7 @@
         <tr><td>노트</td><td>폴더·파일 트리와 메모 편집기. 폴더가 일정·할일의 그룹이 됩니다</td><td><kbd>Ctrl+1</kbd></td></tr>
         <tr><td>캘린더</td><td>월간/주간 일정 보기</td><td><kbd>Ctrl+2</kbd></td></tr>
         <tr><td>매트릭스</td><td>중요도·긴급도 4분면(또는 체크리스트)으로 할일 정리</td><td><kbd>Ctrl+3</kbd></td></tr>
-        <tr><td>대시보드</td><td>통계와 프로젝트 보드</td><td><kbd>Ctrl+4</kbd></td></tr>
+        <tr><td>대시보드</td><td>한 주·한 달 돌아보기와 프로젝트 진행</td><td><kbd>Ctrl+4</kbd></td></tr>
         <tr><td>비밀번호 관리</td><td>서버·사이트 접속 정보를 암호화해서 보관</td><td>—</td></tr>
       </table>
       <h3 id="projects">프로젝트</h3>
@@ -468,7 +468,7 @@
         <tr><td>회의록 쓰기</td><td><code>주간 회의록 12-14 #웹사이트</code> → <kbd>Tab</kbd> <kbd>Tab</kbd>(노트) → <kbd>Enter</kbd> → 열린 노트에 바로 작성</td></tr>
         <tr><td>지난 일 다시 찾기</td><td><code>견적</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → 수정 창에서 날짜 변경·완료 처리</td></tr>
       </table>
-      <p>저장한 항목은 바로 매트릭스(할일은 중요도·긴급도 칸으로), 캘린더(일정), 대시보드 프로젝트 보드(그룹별)에 나타납니다.</p>
+      <p>저장한 항목은 바로 매트릭스(할일은 중요도·긴급도 칸으로), 캘린더(일정), 대시보드 프로젝트 탭의 보드(그룹별)에 나타납니다.</p>
       <div class="callout">처음부터 그룹·반복·노트 연결까지 채우고 싶다면 <kbd>Ctrl+Shift+N</kbd>(할일) / <kbd>Ctrl+Shift+A</kbd>(일정)로 상세 입력 창을 바로 열 수 있습니다. 상세 입력 창을 포함한 모든 창은 <kbd>Esc</kbd>로 닫힙니다.</div>
     </section>
 
@@ -592,7 +592,7 @@
       <ul>
         <li><strong>중요&amp;긴급</strong> / <strong>중요, 긴급 아님</strong> / <strong>긴급, 중요 아님</strong> / <strong>중요·긴급 아님</strong> 4개 칸이 있습니다.</li>
         <li>각 칸 오른쪽 위 <strong>+</strong> 버튼으로 그 칸에 맞는 할일을 바로 추가합니다. 빠른 입력 바에서 <code>!</code>(중요) / <code>!!</code>(긴급) / <code>!!!</code>(둘 다)를 붙여 적어도 해당 칸으로 들어갑니다.</li>
-        <li>체크박스를 누르면 완료 처리됩니다. 완료해도 <strong>3초간</strong>은 화면에 남아있다가 사라집니다(취소 여유를 두기 위함) — 사라진 뒤에도 데이터가 없어진 게 아니라, <a href="#dashboard" style="color: var(--accent);">대시보드 &gt; 그룹별 진행도</a>에서 "완료 항목 보기"로 계속 확인할 수 있습니다.</li>
+        <li>체크박스를 누르면 완료 처리됩니다. 완료해도 <strong>3초간</strong>은 화면에 남아있다가 사라집니다(취소 여유를 두기 위함) — 사라진 뒤에도 데이터가 없어진 게 아니라, 날짜가 있는 할일은 <a href="#dashboard" style="color: var(--accent);">대시보드 &gt; 프로젝트</a>의 보드에 줄이 그어진 채로 계속 보이고, 그 주·그 달에 끝낸 일은 <strong>돌아보기</strong>의 회고 노트에 그룹별로 모입니다.</li>
         <li>항목의 제목 앞에 색깔 태그가 붙어 있으면 그 항목이 속한 그룹(보통 노트 폴더)을 뜻합니다.</li>
         <li>항목에 연결된 노트가 있으면 작은 노트 아이콘이 붙고, 클릭하면 바로 그 노트로 이동합니다.</li>
         <li>체크박스가 아닌 항목 자체를 클릭하면 수정 화면이 열립니다.</li>
@@ -613,24 +613,33 @@
 
     <section class="doc" id="dashboard">
       <h2><span class="num">07</span> 대시보드</h2>
-      <p class="lead">통계 탭과 프로젝트 보드 탭으로 나뉩니다.</p>
-      <h3>통계</h3>
+      <p class="lead">돌아보기 탭(<kbd>R</kbd>)과 프로젝트 탭(<kbd>P</kbd>)으로 나뉩니다. 사이드바에서 고른 프로젝트만 보거나 <strong>전체</strong>를 함께 볼 수 있습니다.</p>
+      <h3>돌아보기</h3>
+      <p>한 주와 그 주가 속한 달을 한 화면에서 돌아봅니다. 맨 위 화살표(<kbd>PageUp</kbd> / <kbd>PageDown</kbd>)로 지난 주를 볼 수 있고, 주를 넘기면 달도 함께 바뀝니다. 주는 월요일부터 일요일까지입니다.</p>
       <ul>
-        <li>전체 진행률, 이번 주/이번 달 기한 준수율, 설치 후 사용 일수를 카드로 보여줍니다.</li>
-        <li>매트릭스 분포(4분면별 할일 수)와 최근 5주 기한 준수율 그래프.</li>
-        <li><strong>그룹별 진행도</strong> — 그룹마다 진행률 막대가 표시되고, "완료 항목 N개 보기"를 누르면 매트릭스에서 사라진 완료 항목들을 완료일과 함께 다시 볼 수 있습니다.</li>
-        <li><strong>기한 준수율</strong> — 종료 날짜·시간까지 끝낸 할일의 비율입니다. 시간을 정하지 않았으면 그날 안에 끝내면 됩니다. 반복 할일은 계산에서 뺍니다.</li>
+        <li><strong>앱 사용</strong> — 최근 1년 동안 하루에 앱을 쓴 시간을 칸 색으로 보여줍니다. 칸에 마우스를 올리면 그날 쓴 시간과 끝낸 할일 수가 나옵니다. 창이 좁으면 이번 달 사용 일수·하루 평균 같은 숫자는 제목 옆 ⓘ 아이콘 안에 들어갑니다.</li>
+        <li><strong>그룹 균형</strong> — 맨 위 그룹마다 이번 달 완료율(마감이 지난 할일 중 끝낸 비율)을 지난달과 견줘 보여주고, 많이 떨어진 그룹을 알려줍니다.</li>
+        <li><strong>할일</strong> — 왼쪽은 매트릭스 칸별 남은 할일 수(누르면 매트릭스로), 오른쪽은 이번 주까지 마감인데 못 끝낸 일입니다. 바로 체크하거나 <strong>다음 주로</strong>(다음 주 같은 요일)로 옮길 수 있습니다.</li>
+        <li><strong>이번 주 / 이번 달</strong> — 끝낸 일, 기한 지킴, 못 끝낸 일, 미룬 일을 지난주·지난달과 견주고, 요일별·주별 막대로 보여줍니다. 기한 지킴은 종료 날짜·시간까지 끝낸 할일의 비율이며, 반복 할일은 계산에서 뺍니다.</li>
+        <li><strong>흐름</strong> — 그 주(또는 달)에 마감이던 할일이 미뤄졌는지, 결국 기한 안에 끝냈는지·늦게 끝냈는지·아직 남았는지를 한 그림으로 보여줍니다. 선에 마우스를 올리면 해당 할일이 나옵니다.</li>
+        <li><strong>회고 노트</strong> — 끝낸 일·미룬 일·못 끝낸 일이 자동으로 요약되고, <strong>느낀 점</strong>만 적어서 <strong>노트로 저장</strong>하면 노트 폴더(프로젝트를 골랐으면 그 프로젝트 폴더)의 <code>회고</code> 폴더에 주간·월간 노트로 남습니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/dashboard-stats.png" alt="대시보드 통계 화면 — 진행률, 기한 준수율, 그룹별 진행도" loading="lazy" />
-        <figcaption>통계 탭</figcaption>
+        <img src="images/manual/dashboard-review.png" alt="대시보드 돌아보기 — 앱 사용 잔디, 그룹 균형, 할일, 회고 노트" loading="lazy" />
+        <figcaption>돌아보기 탭</figcaption>
       </figure>
-      <h3>프로젝트 보드</h3>
-      <p>그룹(노트 폴더)마다 카드가 하나씩 생기고, 그 달의 일정·할일이 날짜 막대로 표시됩니다. 하위 폴더는 들여쓰기로 이어져 표시됩니다. 일정에 딸린 할일이 있으면 막대를 눌러 목록을 펼쳐볼 수 있고, 그룹에 연결된 노트 파일은 배지를 눌러 바로 열 수 있습니다. 반복 일정은 하는 날마다 칸이 표시됩니다. 그 달에 일정이 없는 폴더는 숨기고, 숨긴 개수를 맨 아래에 알려줍니다.</p>
+      <h3>프로젝트</h3>
+      <p><strong>마감일이 있는 프로젝트</strong>는 카드 머리에 진행 상태가 나옵니다. 막대는 끝낸 할일의 비율이고, 막대 위 세로선은 오늘까지 지난 기간입니다. 지금 속도로 언제쯤 끝날지 계산해서 <strong>순조로움 / 조금 늦음 / 늦어지는 중 / 마감 지남</strong>으로 알려줍니다.</p>
+      <ul>
+        <li>카드를 펼치면 <strong>계획과 실제</strong> 그래프(끝낸 할일 누적, 점선은 계획), <strong>늦어지게 만든 일</strong>(여러 번 미뤘거나 마감이 지난 할일), 그 프로젝트의 보드가 나옵니다.</li>
+        <li><strong>중간점검 노트</strong>는 진행 상황과 남은 일이 채워진 노트를 <code>회고</code> 폴더에 만들어 엽니다. <strong>마무리</strong>는 프로젝트를 완료한 프로젝트로 옮기고 마무리 노트를 엽니다(나중에 <strong>다시 진행</strong>으로 되돌릴 수 있습니다).</li>
+        <li><strong>마감일이 없는 프로젝트</strong>는 "계속하는 일"로 이번 주·이번 달에 끝낸 수와 남은 일만 보여줍니다. <strong>기간 정하기</strong>를 누르면 설정 &gt; 프로젝트가 열립니다.</li>
+      </ul>
+      <p><strong>보드</strong>는 맨 위 날짜 줄 하나에 그룹(노트 폴더)과 하위 그룹이 들여쓴 줄로 이어지고, 그 달의 일정·할일이 날짜 막대로 표시됩니다. 그룹 줄의 얇은 막대는 그 그룹의 일이 언제부터 언제까지인지 보여줘서, 접어 둬도 기간이 보입니다. 일정에 딸린 할일이 있으면 막대를 눌러 목록을 펼쳐볼 수 있고, 반복 일정은 하는 날마다 칸이 표시됩니다. <strong>월 / 전체 기간</strong>(<kbd>V</kbd>)으로 프로젝트 전체를 한 화면에 볼 수도 있습니다.</p>
       <p>할일·일정의 날짜를 뒤로 미뤘다면 수정 창의 날짜 아래에 <strong>날짜를 2번 미뤘습니다</strong>처럼 나오고, 누르면 언제 어느 날짜로 바꿨는지 볼 수 있습니다.</p>
       <figure class="shot">
-        <img src="images/manual/dashboard-board.png" alt="대시보드 프로젝트 보드 — 그룹별 일정·할일이 날짜 막대로 표시된 모습" loading="lazy" />
-        <figcaption>프로젝트 보드 탭 — 그룹별 간트 형태 보기</figcaption>
+        <img src="images/manual/dashboard-projects.png" alt="대시보드 프로젝트 — 진행 상태, 계획과 실제 그래프, 프로젝트 보드" loading="lazy" />
+        <figcaption>프로젝트 탭 — 마감일이 있는 프로젝트의 진행과 보드</figcaption>
       </figure>
     </section>
 
@@ -813,13 +822,16 @@
         <tr><td><kbd>N</kbd></td><td>이 칸에 새 할일</td></tr>
         <tr><td><kbd>Delete</kbd></td><td>삭제</td></tr>
       </table>
-      <h3>프로젝트 보드</h3>
+      <h3>대시보드</h3>
       <table class="keys">
-        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>위/아래로 이동</td></tr>
+        <tr><td><kbd>R</kbd> / <kbd>P</kbd></td><td>돌아보기 / 프로젝트 탭</td></tr>
+        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>돌아보기: 이전 주 / 다음 주</td></tr>
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>보드: 위/아래로 이동</td></tr>
         <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>그룹 펼치기 / 접기</td></tr>
         <tr><td><kbd>Enter</kbd></td><td>열기(그룹은 펼치기 / 접기)</td></tr>
         <tr><td><kbd>Space</kbd></td><td>소속 할일 / 노트 파일 목록 열기</td></tr>
-        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>이전 달 / 다음 달</td></tr>
+        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>보드: 이전 달 / 다음 달</td></tr>
+        <tr><td><kbd>V</kbd></td><td>보드: 월 보기 / 전체 기간 보기</td></tr>
         <tr><td><kbd>Delete</kbd></td><td>삭제</td></tr>
       </table>
       <h3>비밀번호 목록</h3>
