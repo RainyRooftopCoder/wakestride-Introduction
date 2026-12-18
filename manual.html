@@ -303,7 +303,7 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride 사용 설명서</h1>
-      <p>Windows 화면(v0.7.0) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
+      <p>Windows 화면(v0.8.0) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
       <div class="note-flag">현재 앱 화면을 기준으로 작성했습니다 · 기능이 바뀌면 이 문서도 함께 갱신됩니다</div>
     </div>
 
@@ -331,13 +331,13 @@
       <h2><span class="num">01</span> 시작하기</h2>
       <p class="lead">설치부터 첫 화면까지.</p>
       <h3>설치</h3>
-      <p><a href="download.html" style="color: var(--accent);">다운로드</a> 페이지에서 받은 압축 파일을 풀고 설치 파일을 실행합니다. 설치 언어(한국어 / English / 日本語)를 고른 뒤 안내에 따라 설치를 마치면 앱이 실행됩니다.</p>
+      <p><a href="download.html" style="color: var(--accent);">다운로드</a> 페이지에서 받은 압축 파일을 풀고 설치 파일을 실행합니다. 설치 언어(한국어 / English / 日本語)를 고른 뒤 안내에 따라 설치를 마치면 앱이 실행됩니다. 설치나 첫 실행 때 경고 창이 나오면 다운로드 페이지의 설치 안내를 봐 주세요.</p>
       <h3>첫 실행</h3>
       <ol class="steps">
         <li>앱 언어를 선택합니다.</li>
-        <li>노트와 데이터를 저장할 <strong>폴더</strong>를 지정합니다. "나중에 설정할게요"로 건너뛰어도 되고, 나중에 설정 &gt; 파일&amp;링크에서 지정할 수 있습니다.</li>
+        <li>노트를 저장할 <strong>폴더</strong>를 지정합니다. 이 컴퓨터에 새 폴더를 하나 만들어 고르면 됩니다(예: 문서 안의 WakeStride). "나중에 설정할게요"로 건너뛰어도 되고, 나중에 설정 &gt; 파일&amp;링크에서 지정할 수 있습니다.</li>
       </ol>
-      <div class="callout">이 폴더를 <strong>구글 드라이브</strong>처럼 여러 기기에서 동기화되는 폴더로 지정하면, 다른 PC에서 같은 폴더를 지정했을 때 일정·할일·노트·폴더 색상까지 그대로 이어집니다. 자세한 내용은 <a href="#sync" style="color: var(--accent);">13. 여러 기기에서 쓰기</a>를 참고하세요.</div>
+      <div class="callout">여러 PC에서 이어서 쓰고 싶다면 <a href="#sync" style="color: var(--accent);">13. 여러 기기에서 쓰기</a>를 참고하세요.</div>
     </section>
 
     <section class="doc" id="overview">
@@ -482,6 +482,7 @@
       <h3>우클릭(길게 누르기) 메뉴</h3>
       <ul>
         <li>새 파일 / 새 폴더</li>
+        <li><strong>새 그림</strong> — 빈 종이에 그려서 그 폴더에 그림 파일로 저장합니다.</li>
         <li>탐색기에서 열기 <em>(Windows 데스크톱만)</em></li>
         <li>이름 변경 (<kbd>F2</kbd>)</li>
         <li>최상위로 이동 <em>(폴더 안에 있는 항목만)</em></li>
@@ -509,6 +510,14 @@
         <img src="images/manual/note.png" alt="노트 화면 — 왼쪽 파일 트리와 오른쪽 마크다운 소스 편집기" loading="lazy" />
         <figcaption>파일 트리 + 편집기(라이브 모드). 위쪽 라이브/소스 버튼으로 보기 방식을 바꿉니다.</figcaption>
       </figure>
+      <h3 id="drawing">그림 넣기</h3>
+      <ul>
+        <li>편집기 위쪽 <strong>그림</strong> 버튼을 누르면 그리는 창이 열립니다. 도형·화살표·글자·손그림을 그리고 <strong>저장</strong>(<kbd>Ctrl+S</kbd>)하면 커서가 있던 자리에 들어갑니다.</li>
+        <li>라이브 모드에서 그림을 <strong>두 번 누르면</strong> 다시 고칠 수 있습니다. 사진을 두 번 누르면 사진 위에 그릴 수 있고, 원본 사진은 그대로 두고 새 그림으로 저장합니다.</li>
+        <li>캡처한 화면을 라이브 모드에 붙여넣으면 노트 옆에 파일로 저장되고 바로 보입니다.</li>
+        <li>.txt 노트는 그림을 보여줄 수 없어 그림 파일 이름만 들어갑니다. 그림은 노트 트리에서 열어 봅니다.</li>
+      </ul>
+      <div class="callout">그림은 노트와 같은 폴더에 <code>노트이름-그림1.excalidraw.png</code>처럼 저장됩니다. <strong>노트를 다른 폴더로 옮길 때는 그림 파일도 같이 옮겨 주세요.</strong></div>
       <h3>문서 비교</h3>
       <p>두 문서에서 무엇이 달라졌는지 좌우로 나란히 놓고 비교합니다. 설정 파일, SQL, 회의록처럼 버전끼리 달라진 부분을 확인할 때 유용합니다.</p>
       <ol class="steps">
@@ -718,9 +727,9 @@
 
     <section class="doc" id="settings">
       <h2><span class="num">11</span> 설정</h2>
-      <p class="lead">8개 탭으로 나뉩니다.</p>
+      <p class="lead">10개 탭으로 나뉩니다.</p>
       <figure class="shot">
-        <img src="images/manual/settings-general.png" alt="설정 화면 — 왼쪽에 7개 탭, 오른쪽에 일반 탭 내용" loading="lazy" />
+        <img src="images/manual/settings-general.png" alt="설정 화면 — 왼쪽에 탭 목록, 오른쪽에 일반 탭 내용" loading="lazy" />
         <figcaption>설정 &gt; 일반 탭</figcaption>
       </figure>
       <table class="keys">
@@ -732,7 +741,8 @@
         <tr><td>편집기</td><td>글꼴, 배경, 색상 테마, 마크다운 표시 스타일 전반</td></tr>
         <tr><td>단축키</td><td>전체 단축키 목록 확인(읽기 전용) — 빠른 입력 창의 키와 입력 규칙도 여기에 있습니다</td></tr>
         <tr><td>비밀번호 관리</td><td>비밀번호 관리 화면의 추가 항목 만들기·이름 바꾸기·순서·삭제</td></tr>
-        <tr><td>고급</td><td>할일/일정/그룹/전체 데이터 초기화(되돌릴 수 없음, 주의)</td></tr>
+        <tr><td>백업·휴지통</td><td>데이터 자동 백업, 백업 폴더, 되돌리기, 지운 할일·일정 되살리기</td></tr>
+        <tr><td>고급</td><td>할일/일정/그룹/전체 데이터 초기화(지우기 전에 자동으로 백업)</td></tr>
         <tr><td>정보</td><td>버전, 업데이트 확인, 기능 안내 다시 보기, 피드백, 오픈소스 라이선스</td></tr>
       </table>
       <div class="shot-row">
@@ -749,6 +759,16 @@
         <img src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 기능 안내" loading="lazy" />
         <figcaption>정보 탭 — 버전 확인과 업데이트</figcaption>
       </figure>
+      <h3 id="backup">백업과 되돌리기</h3>
+      <ul>
+        <li>할일·일정·그룹·프로젝트·비밀번호·설정이 하루 한 번 자동으로 백업됩니다. 최근 14개와 매달 1개가 남고, <strong>지금 백업</strong>으로 직접 만든 백업은 지울 때까지 남습니다.</li>
+        <li>처음에는 이 PC의 앱 폴더에 저장됩니다. 디스크가 고장 나면 백업도 함께 없어지니, 다른 드라이브나 USB로 <strong>백업 폴더</strong>를 바꿔 두면 더 안전합니다.</li>
+        <li>목록에서 <strong>되돌리기</strong>를 누르면 백업과 지금 데이터의 개수를 비교해 보여주고 확인을 받습니다. 바꾸기 전 상태도 자동으로 백업합니다.</li>
+        <li>새 PC로 옮겼다면 백업 파일을 직접 골라 되돌릴 수 있습니다.</li>
+      </ul>
+      <div class="callout"><strong>노트와 그림은 이 백업에 들어가지 않습니다.</strong> 노트 폴더에 있는 보통 파일이니, 중요한 노트는 폴더를 따로 복사해 두세요.</div>
+      <h3 id="trash">휴지통</h3>
+      <p>지운 할일·일정을 원래 있던 곳으로 되살립니다. 원래 그룹이 없어졌으면 그룹 없이 돌아옵니다. 고급 탭의 초기화로 지운 것은 휴지통에 없으니 백업에서 되돌리세요.</p>
     </section>
 
     <section class="doc" id="shortcuts">
@@ -877,7 +897,7 @@
         <li>설정 &gt; 파일&amp;링크(또는 첫 실행 화면)에서, 모든 기기가 <strong>똑같이 동기화되는 폴더</strong>(예: 구글 드라이브 안의 한 폴더)를 노트 저장 폴더로 지정합니다.</li>
         <li>먼저 데이터를 쌓아둔 기기에서 그 폴더를 지정하면 실제 일정·할일 데이터가 그 폴더 안으로 옮겨지고, 나중에 같은 폴더를 지정하는 다른 기기는 그 데이터를 그대로 이어받습니다(기존 데이터를 덮어쓰지 않습니다).</li>
       </ol>
-      <div class="callout"><strong>v0.5.4 이하에서 올릴 때:</strong> 같은 데이터를 쓰는 <strong>모든 기기를 함께 v0.6.0 이상으로</strong> 올려 주세요(Windows와 macOS 모두 최신은 v0.7.0입니다). v0.6.0이 바꾼 데이터를 v0.5.4로 열면 연결된 노트가 열리지 않고, 그 항목을 고쳐 저장하면 노트 연결이 사라집니다.</div>
+      <div class="callout"><strong>v0.5.4 이하에서 올릴 때:</strong> 같은 데이터를 쓰는 <strong>모든 기기를 함께 v0.6.0 이상으로</strong> 올려 주세요(최신은 Windows v0.8.0, macOS v0.7.0입니다). v0.6.0이 바꾼 데이터를 v0.5.4로 열면 연결된 노트가 열리지 않고, 그 항목을 고쳐 저장하면 노트 연결이 사라집니다.</div>
       <p>노트 파일뿐 아니라 일정·할일 데이터, 폴더별 색상까지 기기와 상관없이 동일하게 보입니다. 실제 폴더 동기화(구글 드라이브 등)는 WakeStride가 아니라 사용자가 설치한 동기화 프로그램이 처리합니다 — WakeStride는 그 폴더를 읽고 쓸 뿐, 클라우드에 직접 접속하지 않습니다.</p>
       <div class="callout">설정 &gt; 파일&amp;링크의 <strong>작업공간</strong> 기능을 쓰면, 완전히 분리된 데이터 묶음(예: "회사용"/"개인용")을 만들어 한 PC 안에서도 전환하며 쓸 수 있습니다. 작업공간 이름 옆 연필 버튼으로 이름을 바꿀 수 있고(<kbd>Enter</kbd> 저장, <kbd>Esc</kbd> 취소), 처음부터 있던 "기본" 작업공간은 삭제할 수 없습니다. 삭제해도 목록에서만 빠지고 데이터 파일은 지워지지 않습니다. 이건 기기 간 동기화와는 별개의 기능입니다.</div>
     </section>

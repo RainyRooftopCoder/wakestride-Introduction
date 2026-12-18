@@ -256,7 +256,7 @@
     <div class="page-head">
       <div class="eyebrow">DOWNLOAD</div>
       <h1>지금 바로<br />시작하세요.</h1>
-      <p>무료, 서버 없음, 회원가입 없음. 현재 Windows와 macOS 모두 v0.7.0이 최신 버전입니다. <a href="release-notes.html" style="color: var(--accent);">릴리즈 노트 보기</a></p>
+      <p>무료, 서버 없음, 회원가입 없음. 최신 버전은 Windows v0.8.0, macOS v0.7.0입니다(macOS v0.8.0은 준비 중). <a href="release-notes.html" style="color: var(--accent);">릴리즈 노트 보기</a></p>
     </div>
 
     <div class="download-grid">
@@ -264,8 +264,8 @@
         <div class="icon">🖥️</div>
         <h2>Windows</h2>
         <p class="req">Windows 10 이상 · 64비트</p>
-        <div class="meta"><span>v0.7.0</span><span>·</span><span>약 8.2MB</span></div>
-        <a class="btn-download" href="downloads/wakestride_0.7.0_x64-setup.zip" download>
+        <div class="meta"><span>v0.8.0</span><span>·</span><span>약 10.1MB</span></div>
+        <a class="btn-download" href="downloads/wakestride_0.8.0_x64-setup.zip" download>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Windows용 다운로드
         </a>
@@ -283,11 +283,21 @@
     </div>
 
     <div class="install-note">
-      <strong>설치 안내</strong> — Windows는 압축(zip)을 풀고 설치 파일을 실행하세요. macOS는 dmg 파일을 열고 WakeStride 앱을 Applications 폴더로 끌어다 놓은 뒤 실행하세요. macOS 첫 실행 시 "확인되지 않은 개발자" 경고가 뜨면 앱을 우클릭 후 "열기"를 선택하세요. 자동 업데이트 기능은 현재 기술적인 이유로 잠시 비활성화되어 있어, 새 버전은 당분간 이 페이지에서 다시 받아야 합니다.
+      <strong>Windows 설치</strong> — 압축(zip)을 풀고 설치 파일을 실행하세요. 아직 유료 서명 인증서를 쓰지 않아서 "Windows의 PC 보호"라는 파란 창이 뜰 수 있습니다. 이 페이지에서 받은 파일이 맞다면 <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르면 설치됩니다.
     </div>
 
     <div class="install-note">
-      <strong>Windows와 macOS를 함께 쓴다면</strong> — v0.6.0과 v0.7.0은 데이터 형식이 같아서 같은 폴더를 함께 써도 됩니다. 다만 <strong>v0.5.4 이하와는 함께 쓰지 마세요.</strong> v0.6.0부터 바뀐 데이터를 v0.5.4로 열면 연결된 노트가 열리지 않고, 그 항목을 고쳐 저장하면 노트 연결이 사라집니다. 여러 PC에서 함께 쓰는 경우에는 모든 PC를 v0.6.0 이상으로 올려 주세요.
+      <strong>macOS 설치</strong> — dmg 파일을 열고 WakeStride를 Applications 폴더로 끌어다 놓은 뒤 실행하세요. Apple의 확인을 받은 앱이 아니라서 처음에는 열리지 않을 수 있습니다. 이 페이지에서 받은 파일이 맞다면 아래처럼 여세요.<br />
+      · "확인할 수 없다"는 경고가 나오면: 경고를 닫고 <strong>시스템 설정 → 개인정보 보호 및 보안</strong>의 아래쪽에서 WakeStride 열기를 허용하세요. 이 항목은 앱을 열어 본 뒤 약 한 시간 동안만 보입니다.<br />
+      · "손상되었다"는 경고가 나오면: 터미널에 <code>xattr -dr com.apple.quarantine /Applications/wakestride.app</code>을 입력한 뒤 다시 실행하세요. 파일이 정말 손상된 것이 아니라, 서명이 없는 앱에 나오는 문구입니다.
+    </div>
+
+    <div class="install-note">
+      <strong>새 버전</strong> — 자동 업데이트는 잠시 꺼져 있습니다. 새 버전은 이 페이지에서 다시 받아 그대로 설치하면 되고, 쓰던 노트와 할일은 남아 있습니다.
+    </div>
+
+    <div class="install-note">
+      <strong>Windows와 macOS를 함께 쓴다면</strong> — v0.6.0부터 v0.8.0까지는 데이터 형식이 같아서 같은 폴더를 함께 써도 됩니다. 다만 <strong>v0.5.4 이하와는 함께 쓰지 마세요.</strong> v0.6.0부터 바뀐 데이터를 v0.5.4로 열면 연결된 노트가 열리지 않고, 그 항목을 고쳐 저장하면 노트 연결이 사라집니다. 여러 PC에서 함께 쓰는 경우에는 모든 PC를 v0.6.0 이상으로 올려 주세요.
     </div>
 
     <div class="soon-section">
