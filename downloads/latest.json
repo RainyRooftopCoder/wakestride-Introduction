@@ -1,6 +1,11 @@
 {
-  "version": "0.9.0",
-  "notes": "지도에 일정·할일 핀과 주요 도로가 나오고 경계가 더 자세해졌고, 설정에 탭 메뉴가 생겼고, 빠른 입력에서 /장소로 장소를 적을 수 있고, 완료한 프로젝트도 펼쳐 볼 수 있습니다.",
-  "pub_date": "2026-12-19T14:20:53Z",
-  "platforms": {}
+  "version": "0.9.1",
+  "notes": "새 버전이 나오면 앱에서 알려 주고, 누르면 설치 창 없이 업데이트됩니다.",
+  "pub_date": "2026-12-19T15:36:21Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNM3pKSkNFdEVHdmRLY1YzVmVFdlVCRThiWmlIb213bGxlRVRWdDEzWlNnL2Z6Wm4veTRvUHJaTWVPSXhDcUhUR1lGQmJzdm0vcmpsczcrYTUzZVYzU2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njk0NTgwCWZpbGU6d2FrZXN0cmlkZV8wLjkuMV94NjQtc2V0dXAuemlwCjdzb3RDaHB1QXppRk51blNjUytIeVU5M0ZlMXQ3UVl2ck1DaS9vTDFxbzZIb2N5YlIwM1JSaXR6Z0YyR3BuY2poRkVTd2hZS08xM3RKd0RWY2IxYkFBPT0K",
+      "url": "https://raw.githubusercontent.com/RainyRooftopCoder/wakestride-Introduction/main/downloads/wakestride_0.9.1_x64-setup.zip"
+    }
+  }
 }
