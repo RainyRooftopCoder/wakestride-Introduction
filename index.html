@@ -344,31 +344,6 @@
     .split .feature-head .eyebrow { justify-content: center; }
   }
 
-  /* 대시보드 — 이미지 하나로 퉁치지 않고 실제 숫자를 큰 통계 칩으로 뽑아냄
-     (2026-08-09, "동적 표현도 같다" — 다른 섹션엔 없는 카운트업 애니메이션). */
-  .stat-row {
-    display: flex;
-    justify-content: center;
-    gap: 2.4rem;
-    flex-wrap: wrap;
-    margin: 0 auto 3rem;
-  }
-  .stat { text-align: center; }
-  .stat-num-wrap {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.4rem, 5vw, 3.4rem);
-    color: var(--accent);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-label {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-
   /* 스크롤 리빌 — 섹션이 화면에 들어오면 이미지가 먼저, 텍스트가 살짝 늦게
      페이드인(2026-08-09, "스크롤 내리면 이미지 서서히 생기다가 설명도
      서서히 생기고"). JS(IntersectionObserver)가 .is-visible을 붙이는
@@ -381,8 +356,7 @@
   }
   .reveal.is-visible { opacity: 1; }
   .feature .reveal.shot-frame,
-  .feature .reveal.switcher,
-  .feature .reveal.stat-row { transition-delay: 0s; }
+  .feature .reveal.switcher { transition-delay: 0s; }
   .feature .reveal.feature-head { transition-delay: 0.28s; }
 
   /* 섹션마다 다른 리빌 방식(2026-08-09, "다 다른방식으로") — 위/아래로
@@ -735,7 +709,7 @@
       </div>
       <div class="quick-points reveal reveal-up">
         <div class="quick-point"><b>날짜·시간은 말하듯이</b><span><code>내일 3시</code> <code>다음주 화 10시</code> <code>12/20</code>처럼 쓰면 일정, 없으면 할일이 됩니다.</span></div>
-        <div class="quick-point"><b>기호 하나로 정리</b><span><code>!</code> 중요 · <code>!!</code> 긴급 · <code>#그룹</code>을 붙이면 매트릭스 칸과 프로젝트가, <code>@노트</code>를 붙이면 관련 노트 연결까지 바로 정해집니다.</span></div>
+        <div class="quick-point"><b>기호 하나로 정리</b><span><code>!</code> 중요 · <code>!!</code> 긴급 · <code>#그룹</code>을 붙이면 매트릭스 칸과 프로젝트가, <code>@노트</code>를 붙이면 관련 노트, <code>/강릉</code>처럼 적으면 장소까지 바로 정해집니다.</span></div>
         <div class="quick-point"><b>찾기와 수정도 같은 칸에서</b><span>입력하는 동안 비슷한 기존 항목과 본문에 그 단어가 든 노트까지 떠서, 골라서 Enter면 바로 열립니다.</span></div>
       </div>
       <div class="shot-frame reveal reveal-zoom">
@@ -762,7 +736,7 @@
       <div class="feature-head reveal reveal-left">
         <div class="eyebrow">일정</div>
         <h2>한 달과 하루를,<br />한 화면에서.</h2>
-        <p>월간 그리드와 하루 일정이 나란히 놓입니다.<br />좌우로 넘기면 다음 달, 클릭 한 번이면 그날의 일정까지.</p>
+        <p>월간 달력과 하루 일정이 나란히 놓입니다.<br />날짜를 드래그하면 그 기간 그대로 일정이 되고, 주간 보기에서는 끌어서 시간을 옮깁니다.</p>
       </div>
       <div class="shot-frame reveal reveal-right">
         <img src="images/calendar.png" alt="월간 캘린더와 하루 일정 패널" />
@@ -778,55 +752,59 @@
       <div class="feature-head reveal reveal-fade">
         <div class="eyebrow">기록</div>
         <h2>쓰는 것과<br />해내는 것을 잇다.</h2>
-        <p>마크다운으로 기록한 노트가 할 일·일정과 서로 연결됩니다.<br />꾸며진 화면에서 바로 편집하고, 두 문서를 나란히 비교할 수도 있습니다.</p>
+        <p>마크다운으로 기록한 노트가 할 일·일정과 서로 연결됩니다.<br />꾸며진 화면에서 바로 편집하고, 그림을 그려 넣고, 두 문서를 나란히 비교합니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- 2026-08-13: 그룹(노트 폴더) > 일정 > 할일 흐름으로 프로젝트(목표)
-       관리가 된다는 걸 보여주는 새 섹션. "WBS"는 전문 용어라 낯설 수 있어서
-       (사용자 논의 후) "프로젝트 보드"로 명명 — 앱 쪽 탭 라벨도 동일하게
-       변경(AppInfoPanel.tsx DASHBOARD_TABS). 프로젝트 보드 화면 자체가 그
-       3단 구조를 간트차트로 시각화한 화면이라, 설명 문구는 여기 붙임. -->
-  <section id="wbs" class="feature">
+  <section id="projects" class="feature">
     <div class="wrap">
       <div class="feature-head reveal reveal-up">
-        <div class="eyebrow">프로젝트 관리</div>
-        <h2>그룹, 일정, 할일—<br />그 흐름 그대로 프로젝트가 됩니다.</h2>
-        <p>노트 폴더가 그룹이 되고, 그룹 아래 일정을 두고, 일정 아래 할일을 쪼갭니다.<br />프로젝트 보드에서 전체 진행 상황이 한눈에 보입니다.</p>
+        <div class="eyebrow">프로젝트</div>
+        <h2>이대로 가면 언제 끝날지,<br />미리 압니다.</h2>
+        <p>노트 폴더가 그룹이 되고, 그 아래 일정과 할일이 모여 프로젝트가 됩니다.<br />계획과 실제를 견줘 끝날 날을 예상하고, 무엇 때문에 늦어지는지 보여 줍니다.</p>
       </div>
       <div class="shot-frame reveal reveal-blur">
-        <img src="images/wbs.png" alt="프로젝트 보드 — 그룹별 일정과 할일이 간트 차트로 정리된 화면" />
+        <img src="images/projects.png" alt="프로젝트 화면 — 계획과 실제 그래프, 늦어지게 만든 일, 날짜별 보드" />
       </div>
     </div>
   </section>
 
-  <!-- 2026-08-13 사용자 요청으로 잠시 주석 처리했다가("대시보드 통계화면은
-       지금은 주석 처리해줘"), 같은 날 재요청으로 다시 복원함
-       ("통계 주석한거 다시 풀어서 적용"). -->
-  <section id="dashboard" class="feature">
+  <section id="review" class="feature">
     <div class="wrap">
       <div class="feature-head reveal reveal-up">
-        <div class="eyebrow">통계</div>
-        <h2>얼마나 해냈는지,<br />숫자로 확인.</h2>
-        <p>그룹별 진행률과 기한 준수율, 최근 사용량까지.<br />오늘의 성과를 한눈에 확인합니다.</p>
+        <div class="eyebrow">돌아보기</div>
+        <h2>한 주를 돌아보면,<br />다음 주가 가벼워집니다.</h2>
+        <p>끝낸 일, 미룬 일, 못 끝낸 일이 자동으로 정리됩니다.<br />느낀 점만 덧붙이면 회고 노트가 되고, 남은 일은 한 번에 다음 주로 넘깁니다.</p>
       </div>
-      <div class="stat-row reveal reveal-up">
-        <div class="stat">
-          <div class="stat-num-wrap"><span class="stat-num" data-count="18">0</span>%</div>
-          <span class="stat-label">전체 진행률</span>
-        </div>
-        <div class="stat">
-          <div class="stat-num-wrap"><span class="stat-num" data-count="50">0</span>%</div>
-          <span class="stat-label">이번 달 기한 준수율</span>
-        </div>
-        <div class="stat">
-          <div class="stat-num-wrap"><span class="stat-num" data-count="3">0</span></div>
-          <span class="stat-label">진행 중인 프로젝트</span>
-        </div>
+      <div class="shot-frame reveal reveal-zoom">
+        <img src="images/review.png" alt="돌아보기 화면 — 1년치 사용 기록, 그룹 균형, 남은 할일과 회고 노트" />
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="feature">
+    <div class="wrap">
+      <div class="feature-head reveal reveal-up">
+        <div class="eyebrow">지도</div>
+        <h2>어디서 할 일인지도,<br />한눈에.</h2>
+        <p>장소를 정한 일정과 할일이 지도에 핀으로 나옵니다.<br />세계 전체부터 시·군·구까지, 인터넷 없이 봅니다.</p>
       </div>
       <div class="shot-frame reveal reveal-blur">
-        <img src="images/dashboard.png" alt="대시보드 통계 화면" />
+        <img src="images/map.png" alt="지도 화면 — 일정과 할일 핀, 오른쪽 목록" />
+      </div>
+    </div>
+  </section>
+
+  <section id="standby" class="feature">
+    <div class="wrap split split-reverse">
+      <div class="shot-frame reveal reveal-fade">
+        <img src="images/manual/standby.png" alt="대기 화면 — 지금 낮과 밤이 보이는 세계지도와 시계" />
+      </div>
+      <div class="feature-head reveal reveal-fade">
+        <div class="eyebrow">대기 화면</div>
+        <h2>쉬는 모니터에는,<br />지금의 지구를.</h2>
+        <p>낮과 밤, 도시의 불빛이 실시간으로 움직이는 세계지도 시계입니다.<br />창 안에서 크게, 또는 모니터 전체로 띄워 둡니다.</p>
       </div>
     </div>
   </section>
@@ -890,6 +868,21 @@
     </div>
   </section>
 
+  <section id="safe" class="feature">
+    <div class="wrap">
+      <div class="feature-head reveal reveal-up">
+        <div class="eyebrow">데이터</div>
+        <h2>내 데이터는,<br />내 컴퓨터에.</h2>
+        <p>서버로 보내지 않고 내 폴더에 저장합니다.</p>
+      </div>
+      <div class="quick-points reveal reveal-up">
+        <div class="quick-point"><b>하루 한 번 자동 백업</b><span>할일·일정·설정을 매일 백업하고, 고른 날짜로 되돌립니다. 지운 항목은 휴지통에서 되살립니다.</span></div>
+        <div class="quick-point"><b>저장 안 한 노트도 그대로</b><span>쓰다 만 노트는 앱을 껐다 켜도 남아 있습니다.</span></div>
+        <div class="quick-point"><b>업데이트는 클릭 한 번</b><span>새 버전이 나오면 알려 주고, 누르면 데이터를 백업한 뒤 저절로 바뀝니다(Windows).</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="platforms">
     <div class="wrap">
       <h2>데스크톱에서 먼저</h2>
@@ -903,7 +896,7 @@
         <div class="platform-card">
           <div class="icon">💻</div>
           <h3>macOS</h3>
-          <span>데스크톱 · v0.8.0</span>
+          <span>데스크톱 · v0.9.0</span>
         </div>
         <div class="platform-card soon">
           <div class="icon">📱</div>
@@ -1027,23 +1020,6 @@
       }
     }
 
-    // 대시보드 통계 칩 전용 — 숫자가 0에서 목표값까지 세어 올라감(다른
-    // 섹션엔 없는 효과, 2026-08-09 "동적 표현도 같다" 피드백으로 추가).
-    function animateCount(el) {
-      var target = parseInt(el.dataset.count, 10);
-      if (!target) return;
-      var start = null;
-      var duration = 900;
-      function tick(now) {
-        if (start === null) start = now;
-        var p = Math.min(1, (now - start) / duration);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased);
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
     // 스크롤 리빌 — 섹션이 뷰포트에 들어오면 .reveal 요소에 is-visible을
     // 붙임(2026-08-09). 한 번 보인 뒤에는 다시 스크롤을 올려도 그대로 —
     // 매번 사라졌다 나타나는 건 부산스러워서 1회성으로.
@@ -1054,15 +1030,6 @@
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-              if (entry.target.classList.contains('stat-row')) {
-                try {
-                  entry.target.querySelectorAll('.stat-num').forEach(animateCount);
-                } catch (e) {
-                  // 카운트업이 실패해도 나머지 .reveal 요소들(같은 forEach
-                  // 배치 안의 다음 entry)이 계속 처리되게 — 숫자 애니메이션
-                  // 하나 때문에 다른 섹션 리빌 전체가 막히면 안 됨.
-                }
-              }
               io.unobserve(entry.target);
             }
           });
@@ -1075,9 +1042,6 @@
     } else {
       revealEls.forEach(function (el) {
         el.classList.add('is-visible');
-      });
-      document.querySelectorAll('.stat-num').forEach(function (el) {
-        el.textContent = el.dataset.count;
       });
     }
   })();
