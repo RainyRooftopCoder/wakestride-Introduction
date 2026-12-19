@@ -387,8 +387,8 @@
       <h3>기본 사용법</h3>
       <ol class="steps">
         <li><kbd>Ctrl+Q</kbd>로 아래쪽 입력 바에 커서를 옮깁니다.</li>
-        <li>한 줄로 입력합니다. 예: <code>내일 10시 주간 회의 #웹사이트 !</code></li>
-        <li>입력 칸 바로 위에 <strong>할일 / 일정 / 노트</strong> 중 무엇으로 저장될지와 미리보기(<code>+ 새 일정 주간 회의 · 12/14(월) 10:00~11:00 · #웹사이트 · 중요</code>)가 나타납니다.</li>
+        <li>한 줄로 입력합니다. 예: <code>내일 10시 주간 회의 #주간보고 !</code></li>
+        <li>입력 칸 바로 위에 <strong>할일 / 일정 / 노트</strong> 중 무엇으로 저장될지와 미리보기(<code>+ 새 일정 주간 회의 · 12/20(일) 10:00~11:00 · #주간보고 · 중요</code>)가 나타납니다.</li>
         <li><kbd>Enter</kbd>를 누르면 저장되고 입력 칸이 비워집니다.</li>
       </ol>
       <figure class="shot">
@@ -417,7 +417,11 @@
       </ul>
       <figure class="shot">
         <img src="images/manual/quick-group.png" alt="#을 입력하면 뜨는 그룹 자동완성 목록" loading="lazy" />
-        <figcaption><code>#고</code>까지 쳤을 때 — 그룹 자동완성과 "긴급" 표시</figcaption>
+        <figcaption><code>#테</code>까지 쳤을 때 — 그룹 자동완성과 "긴급" 표시</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/manual/quick-place.png" alt="/중구를 입력하면 뜨는 장소 목록 — 인천, 대전, 울산, 서울, 대구, 부산의 중구" loading="lazy" />
+        <figcaption><code>/중구</code>까지 쳤을 때 — 같은 이름이 여러 곳이면 목록에서 고릅니다</figcaption>
       </figure>
 
       <h3>노트 연결하기 (<code>@</code>)</h3>
@@ -439,8 +443,8 @@
       </ul>
       <p><kbd>↓</kbd>/<kbd>↑</kbd>로 골라 <kbd>Enter</kbd>를 누르면(클릭해도 됨) 할일·일정은 <strong>수정 창</strong>이 바로 열리고, 노트는 노트 화면에서 열리며, 설정은 해당 탭으로 이동합니다. <code>#그룹</code>을 함께 쓰면 그 그룹의 항목만 보여줍니다.</p>
       <figure class="shot">
-        <img src="images/manual/quick-search.png" alt="'배포'로 검색 — 할일·일정·노트 결과에 종류, 그룹, 날짜가 함께 표시되고 일정 한 줄이 선택된 모습" loading="lazy" />
-        <figcaption>"배포"로 찾은 결과 — <kbd>↓</kbd>로 일정을 고른 상태에서 <kbd>Enter</kbd>를 누르면 수정 창이 열립니다.</figcaption>
+        <img src="images/manual/quick-search.png" alt="'회의'로 검색 — 할일·일정·노트 결과에 종류, 그룹, 날짜가 함께 표시되고 일정 한 줄이 선택된 모습" loading="lazy" />
+        <figcaption>"회의"로 찾은 결과 — <kbd>↓</kbd>로 일정을 고른 상태에서 <kbd>Enter</kbd>를 누르면 수정 창이 열립니다.</figcaption>
       </figure>
 
       <h3>노트 바로 만들기</h3>
@@ -490,11 +494,12 @@
         <li>이름 변경 (<kbd>F2</kbd>)</li>
         <li>최상위로 이동 <em>(폴더 안에 있는 항목만)</em></li>
         <li>그룹 색상 변경 / 색상 지우기 <em>(폴더만)</em></li>
+        <li><strong>프로젝트로 분리</strong> <em>(폴더만)</em> — 그 폴더와 안에 있는 노트·할일·일정을 따로 프로젝트로 나눕니다.</li>
         <li><strong>일정 등록</strong> / <strong>할일 등록</strong> — 그 폴더(또는 파일의 상위 폴더)를 그룹으로 미리 선택한 채 일정·할일 등록 화면이 열립니다. 파일에서 실행하면 그 파일이 연결된 노트로도 자동 지정됩니다.</li>
         <li>삭제</li>
       </ul>
       <figure class="shot shot-narrow">
-        <img src="images/manual/note-context-menu.png" alt="노트 트리 우클릭 메뉴 — 새 파일/새 폴더/일정 등록/할일 등록 등" loading="lazy" />
+        <img src="images/manual/note-context-menu.png" alt="노트 트리 우클릭 메뉴 — 새 파일/새 폴더/새 그림/이름 변경/일정 등록/할일 등록 등" loading="lazy" />
         <figcaption>폴더/파일 우클릭 메뉴</figcaption>
       </figure>
       <h3>키보드로 트리 다루기</h3>
@@ -755,21 +760,29 @@
         <tr><td>고급</td><td>할일/일정/그룹/전체 데이터 초기화(지우기 전에 자동으로 백업)</td></tr>
         <tr><td>정보</td><td>버전, 업데이트 확인, 기능 안내 다시 보기, 피드백, 오픈소스 라이선스</td></tr>
       </table>
+      <figure class="shot">
+        <img src="images/manual/settings-tabs.png" alt="설정 탭 메뉴 — 지도와 비밀번호 관리를 사용으로 켠 모습, 아래로 지도에 표시할 것과 대기 화면 설정" loading="lazy" />
+        <figcaption>탭 메뉴 — 쓸 화면을 켜면 그 화면의 자세한 설정이 바로 아래에 나옵니다</figcaption>
+      </figure>
       <div class="shot-row">
         <figure class="shot">
-          <img src="images/manual/settings-appearance.png" alt="설정 외관 탭 — 테마, 포인트 컬러, 모서리, 레이아웃" loading="lazy" />
+          <img src="images/manual/settings-appearance.png" alt="설정 외관 탭 — 테마, 포인트 컬러, 모서리" loading="lazy" />
           <figcaption>외관 탭</figcaption>
         </figure>
         <figure class="shot">
-          <img src="images/manual/settings-shortcuts.png" alt="설정 단축키 탭 — 빠른 입력 창 키 목록" loading="lazy" />
-          <figcaption>단축키 탭 — 빠른 입력 창 항목</figcaption>
+          <img src="images/manual/settings-shortcuts.png" alt="설정 단축키 탭 — 전역 단축키와 빠른 입력 창 키 목록" loading="lazy" />
+          <figcaption>단축키 탭</figcaption>
         </figure>
       </div>
       <figure class="shot shot-narrow">
-        <img src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 기능 안내" loading="lazy" />
-        <figcaption>정보 탭 — 버전 확인과 업데이트</figcaption>
+        <img src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 저장 공간, 기능 안내" loading="lazy" />
+        <figcaption>정보 탭 — 버전과 저장 공간</figcaption>
       </figure>
       <h3 id="backup">백업과 되돌리기</h3>
+      <figure class="shot">
+        <img src="images/manual/settings-backup.png" alt="설정 백업·휴지통 탭 — 자동 백업, 백업 폴더, 되돌리기 목록, 휴지통" loading="lazy" />
+        <figcaption>백업·휴지통 탭</figcaption>
+      </figure>
       <ul>
         <li>할일·일정·그룹·프로젝트·비밀번호·설정이 하루 한 번 자동으로 백업됩니다. 최근 14개와 매달 1개가 남고, <strong>지금 백업</strong>으로 직접 만든 백업은 지울 때까지 남습니다.</li>
         <li>처음에는 이 PC의 앱 폴더에 저장됩니다. 디스크가 고장 나면 백업도 함께 없어지니, 다른 드라이브나 USB로 <strong>백업 폴더</strong>를 바꿔 두면 더 안전합니다.</li>
@@ -905,7 +918,7 @@
       <h3>지도 켜기</h3>
       <p>처음에는 꺼져 있습니다. <strong>설정 &gt; 탭 메뉴</strong>에서 지도를 <strong>사용</strong>으로 바꾸면 사이드바에 지도 아이콘이 생깁니다.</p>
       <figure class="shot">
-        <img src="images/manual/map.png" alt="세계지도에 지금의 낮과 밤, 도시 불빛을 켠 모습 — 왼쪽 위 검색 칸, 오른쪽 확대·낮밤·불빛·크게 보기 버튼" loading="lazy" />
+        <img src="images/manual/map.png" alt="세계지도에 지금의 낮과 밤, 도시 불빛을 켠 모습 — 왼쪽 위 검색 칸, 확대·낮밤·불빛·도로·크게 보기 버튼, 오른쪽 일정·할일 목록" loading="lazy" />
         <figcaption>세계 전체 보기 — 낮과 밤, 도시 불빛을 켠 모습</figcaption>
       </figure>
       <ul>
@@ -928,6 +941,10 @@
       <h3>일정·할일에 장소 넣기</h3>
       <p>일정이나 할일 등록 화면의 <strong>장소</strong> 칸에 적습니다. 지역 이름을 치면 나오는 목록에서 고를 수 있고, "본사 3층 회의실"처럼 마음대로 적어도 됩니다. 적은 장소는 캘린더와 매트릭스에 함께 나옵니다.</p>
       <h3>지도에서 일정·할일 보기</h3>
+      <figure class="shot">
+        <img src="images/manual/map-pins.png" alt="확대한 우리나라 지도 — 주요 도로, 일정·할일 핀과 묶음 개수, 오른쪽 일정·할일 목록" loading="lazy" />
+        <figcaption>확대한 지도 — 숫자가 있는 핀은 여러 개가 묶인 것입니다</figcaption>
+      </figure>
       <ul>
         <li>지도에 있는 지역으로 정한 장소는 <strong>핀</strong>으로 나옵니다. 가까운 핀은 하나로 묶여 개수가 나오고, 누르면 확대되며 나뉩니다.</li>
         <li>오른쪽 목록에서 <strong>기간</strong>(처음에는 "앞으로")과 <strong>일정 / 할일</strong>을 골라 봅니다.</li>
@@ -951,7 +968,12 @@
 
     <section class="doc" id="update">
       <h2><span class="num">15</span> 업데이트</h2>
-      <p>설정 &gt; 정보에서 <strong>업데이트 확인</strong>을 누르면 새 버전이 있는지 확인합니다. 새 버전이 있으면 버전 번호가 표시되고, <strong>지금 설치</strong>를 누르면 내려받은 뒤 자동으로 앱이 다시 시작되며 적용됩니다. 자동으로(사용자 동작 없이) 확인하지는 않습니다 — 항상 이 버튼을 직접 눌러야 합니다.</p>
+      <p>앱 안에서 업데이트하는 기능은 잠시 꺼져 있습니다. 새 버전은 직접 받아서 설치합니다.</p>
+      <ol>
+        <li>설정 &gt; 정보에서 지금 쓰는 버전을 확인합니다.</li>
+        <li><a href="download.html" style="color: var(--accent);">다운로드 페이지</a>에서 새 버전을 받습니다. 바뀐 내용은 <a href="release-notes.html" style="color: var(--accent);">릴리즈 노트</a>에 있습니다.</li>
+        <li>WakeStride를 닫고 그대로 설치합니다. 지우고 다시 설치할 필요는 없고, 쓰던 노트와 할일은 남아 있습니다.</li>
+      </ol>
     </section>
 
   </div>
