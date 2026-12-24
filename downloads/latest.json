@@ -6,6 +6,10 @@
     "windows-x86_64": {
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzdQMnFycDF0M1UwdGRsVG1IRnR1NXhJOEN2M1JtMmhjdWw0b2FtWXg3cUFMUisyN3Y2bmRXVDR1cnJkWVlrWUU2cE9icGNCTlIzYjNQZ0hsSHZ6QkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE1ODc0CWZpbGU6d2FrZXN0cmlkZV8xLjAuMF94NjQtc2V0dXAuZXhlCnc5ZGpicEVzaFpnb3JjK0diK0ZmUG01MlR4VWd1MnIydW11eW1IUncva1ZWSzBRcGRxVXp2Unl2dVVuWkpTYnpwY2E4cGZoS3Y3Sng4T0dYZ3B1U0FRPT0K",
       "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.0.0/WakeStride_1.0.0_x64-setup.exe"
+    },
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMythLzZ4ZkRDQno2TXYxdmtvTHg0bnU1VUdEYUk1a09KYjBFNHduKzQ3Um9RekVBdERXVUZJRk1jNWtEcEl6RW9NdCtncXlaVUUyNTlNdEJ3a0FZMnd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE2MzM5CWZpbGU6d2FrZXN0cmlkZV8xLjAuMF9hYXJjaDY0LmFwcC50YXIuZ3oKcjFPWmNPa2pydjJ6akl3LzhBWXV0NjNLWFpaUHRaRUNMSGRHNlN6WTdSV2tLMTJrd2p6eHppRGphSGdDSFpNNTVzMTFmcEpOeWhZbW9vREc5dkRvQlE9PQo=",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.0.0/WakeStride_1.0.0_aarch64.app.tar.gz"
     }
   }
 }
