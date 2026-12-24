@@ -969,24 +969,25 @@
       <h2><span class="num">14</span> 여러 기기에서 쓰기</h2>
       <p class="lead">서버나 클라우드 없이, 같은 네트워크에 있는 내 PC끼리 직접 맞춥니다. (v0.9.2부터, 시험 기능)</p>
       <ol class="steps">
-        <li>두 PC 모두 <strong>설정 &gt; 기기 동기화</strong>에서 <strong>이 PC에서 켜기</strong>를 누릅니다. 처음 켤 때 방화벽 창(macOS는 들어오는 연결 허용 창)이 뜨면 <strong>허용</strong>을 누르세요.</li>
-        <li>한쪽 PC에서 <strong>코드 만들기</strong>를 누르면 12자 코드가 나옵니다(5분 동안 한 번만 쓸 수 있음).</li>
-        <li>다른 PC에서 그 코드를 입력하고 <strong>짝 맺기</strong>를 누릅니다. 자동으로 못 찾으면 상대 화면의 "이 PC" 옆 주소를 직접 적습니다.</li>
-        <li>할일·일정은 바로 합쳐집니다(그 전에 자동 백업). 노트는 비교 결과를 보고 <strong>양쪽 합치기</strong> / <strong>이 PC → 상대로 보내기</strong> / <strong>상대 → 이 PC로 가져오기</strong> 중에서 고릅니다.</li>
+        <li>두 PC 모두 <strong>설정 &gt; 기기 동기화</strong>에서 맨 위 <strong>기기 동기화</strong> 스위치를 켭니다. 처음 켤 때 방화벽 창(macOS는 들어오는 연결 허용 창)이 뜨면 <strong>허용</strong>을 누르세요.</li>
+        <li>짝 맺은 기기가 없으면 <strong>새 기기와 짝 맺기</strong> 칸이 바로 아래에 나옵니다(이미 짝이 있으면 <strong>+ 새 기기와 짝 맺기</strong>를 누릅니다). 한쪽 PC에서 <strong>① 코드 만들기</strong>를 누르면 12자 코드가 나옵니다(5분 동안 한 번만 쓸 수 있음).</li>
+        <li>다른 PC의 <strong>② 코드 입력</strong> 칸에 그 코드를 넣고 <strong>짝 맺기</strong>를 누릅니다. 자동으로 못 찾으면 <strong>자동으로 못 찾을 때: 상대 주소 직접 입력</strong>을 열고, 상대 화면의 <strong>이 PC 이름·주소</strong>에 보이는 주소를 적습니다.</li>
+        <li>할일·일정은 바로 합쳐집니다(그 전에 자동 백업). 노트는 비교 결과를 보고 <strong>양쪽 합치기</strong> / <strong>이 PC → 상대로 보내기</strong> / <strong>상대 → 이 PC로 가져오기</strong> 중에서 고릅니다. 고르기 전에는 노트를 건드리지 않고, 짝 맺은 기기 카드에 <strong>노트: 처음 한 번 맞추기 필요</strong>라고 나옵니다.</li>
       </ol>
       <p>그 뒤로는 두 PC가 함께 켜져 있으면 저장할 때마다 몇 초 안에 넘어갑니다. 바로 맞추고 싶으면 <strong>지금 동기화</strong>를 누릅니다.</p>
       <ul>
-        <li><strong>맞추는 것</strong> — 할일, 일정, 그룹, 프로젝트, 프로젝트 폴더의 노트 파일, 비밀번호 보관함(따로 켰을 때만, 아래 참고)</li>
+        <li><strong>맞추는 것</strong> — 켜면 할일, 일정, 노트(프로젝트 폴더의 파일), 그룹, 프로젝트를 항상 맞춥니다. 비밀번호 보관함은 따로 켰을 때만 맞춥니다(아래 참고).</li>
         <li><strong>맞추지 않는 것</strong> — 설정, 저장하지 않은 노트</li>
         <li><strong>양쪽에서 같은 것을 고치면</strong> — 할일·일정은 나중에 고친 것이 남습니다. 노트는 나중 것이 남고 다른 쪽은 "이름 (충돌 사본 …).md"로 남습니다.</li>
         <li><strong>바뀌거나 지워진 노트</strong>는 프로젝트 폴더의 <code>.wakeup/sync-trash</code>에 30일 동안 보관됩니다.</li>
-        <li>맞출 파일·폴더는 PC마다 고를 수 있습니다.</li>
+        <li>맞추고 싶지 않은 노트는 <strong>맞출 것 &gt; 맞추지 않을 노트 고르기</strong>에서 PC마다 뺄 수 있습니다.</li>
+        <li>짝 맺은 기기 카드의 점은 상태를 나타냅니다. 초록은 맞춰짐, 회색은 연결 안 됨(상대 PC가 꺼져 있거나 다른 네트워크), 빨강은 문제 있음입니다.</li>
         <li>짝은 <strong>작업공간끼리</strong> 맺습니다. 그 작업공간이 양쪽에 열려 있을 때만 맞춥니다.</li>
         <li>두 PC의 버전이 다르면 맞추지 않고 업데이트하라고 알려 줍니다. 시계가 2분 넘게 달라도 맞추지 않습니다.</li>
       </ul>
       <h3 id="sync-vault">비밀번호 보관함 맞추기 (v0.9.3부터)</h3>
       <ul>
-        <li>기기 동기화를 켜면 아래에 <strong>비밀번호 보관함도 맞추기</strong>가 나옵니다. 처음에는 꺼져 있고, <strong>두 PC 모두</strong> 켜야 맞춥니다.</li>
+        <li><strong>맞출 것</strong> 칸의 <strong>비밀번호 보관함</strong> 스위치를 켭니다. 처음에는 꺼져 있고, <strong>두 PC 모두</strong> 켜야 맞춥니다.</li>
         <li>보관함은 잠긴(암호화된) 채로 주고받습니다. 그래서 보관함이 잠겨 있어도 맞춰지고, 마스터 비밀번호는 어디에도 보내지 않습니다.</li>
         <li>한쪽 PC에만 보관함이 있으면 다른 PC가 그대로 받습니다. 받은 PC에서도 같은 마스터 비밀번호로 엽니다.</li>
         <li>두 PC에 보관함이 따로 있으면 비밀번호 관리 화면 위에 <strong>하나로 합치기</strong>가 나옵니다. 상대 보관함의 마스터 비밀번호를 넣으면 양쪽 항목이 모두 남은 채 하나가 되고, 이 PC의 마스터 비밀번호도 그 비밀번호로 바뀝니다. 합치기 전에 자동으로 백업합니다.</li>
@@ -998,7 +999,7 @@
 
     <section class="doc" id="update">
       <h2><span class="num">15</span> 업데이트</h2>
-      <p>Windows v0.9.1부터는 앱을 켤 때 새 버전이 있는지 확인하고, 있을 때만 오른쪽 아래에 알려 줍니다.</p>
+      <p>Windows v0.9.1, macOS v0.9.2부터는 앱을 켤 때 새 버전이 있는지 확인하고, 있을 때만 오른쪽 아래에 알려 줍니다.</p>
       <figure class="shot">
         <img src="images/manual/update-notice.png" alt="새 버전 알림 — 바뀐 내용, 나중에, 지금 업데이트 버튼" loading="lazy" />
       </figure>
@@ -1009,7 +1010,7 @@
         <li>확인을 원하지 않으면 설정 &gt; 정보에서 <strong>켤 때 새 버전 확인</strong>을 끄세요. 끄더라도 <strong>업데이트 확인</strong> 버튼은 쓸 수 있습니다.</li>
         <li>업데이트 직전의 데이터는 설정 &gt; 백업·휴지통 목록에 최근 5개까지 남습니다.</li>
       </ul>
-      <p>v0.9.0 이하와 macOS에서는 직접 받아서 설치합니다.</p>
+      <p>그 전 버전에서는 직접 받아서 설치합니다.</p>
       <ol>
         <li>설정 &gt; 정보에서 지금 쓰는 버전을 확인합니다.</li>
         <li><a href="download.html" style="color: var(--accent);">다운로드 페이지</a>에서 새 버전을 받습니다. 바뀐 내용은 <a href="release-notes.html" style="color: var(--accent);">릴리즈 노트</a>에 있습니다.</li>
