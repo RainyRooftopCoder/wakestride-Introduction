@@ -122,6 +122,12 @@
       overflow-x: auto;
     }
     .side-nav { flex-direction: row; gap: 0.2rem; }
+    .side-nav a { white-space: nowrap; padding-left: 0.6rem; padding-right: 0.6rem; }
+    .brand { white-space: nowrap; flex-shrink: 0; }
+  }
+  @media (max-width: 440px) {
+    .brand { font-size: 0; gap: 0; }
+    .sidebar { gap: 0.6rem; }
     .side-nav a.active::before {
       left: 0.2rem;
       right: 0.2rem;
