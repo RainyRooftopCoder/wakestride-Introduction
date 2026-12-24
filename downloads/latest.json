@@ -1,15 +1,11 @@
 {
-  "version": "0.9.3",
-  "notes": "비밀번호 보관함도 기기끼리 맞출 수 있습니다(설정 > 기기 동기화에서 두 PC 모두 켜기). 처음 열 때 보관함이 새 방식으로 바뀌고, 그 전에 자동으로 백업합니다. 동기화 화면 버그를 고치고 시작 로고 시간을 줄였습니다. 모든 PC를 0.9.3으로 올려야 서로 맞춥니다.",
-  "pub_date": "2026-12-24T04:43:17Z",
+  "version": "1.0.0",
+  "notes": "기기 동기화 화면을 정리했습니다(스위치 하나로 켜기, 기기별 상태 표시, 노트는 항상 맞춤). 영어·일본어로 남아 있던 문구를 번역했습니다. 데이터 형식은 그대로이고, macOS v0.9.3과도 동기화됩니다.",
+  "pub_date": "2026-12-24T12:38:51Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzhoU0hPNlRGenowWWRsTkZMUVFhSXJ6K0dDdERGQ2g4dW1PWlpLWTNJbFRaelZXSjcyckhwU1lHcnNhM1Z1dm9TQ3NweVMwTU1FampGejNLejdDbFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDg3Mzk3CWZpbGU6d2FrZXN0cmlkZV8wLjkuM194NjQtc2V0dXAuemlwCm05bC9nYmlHeVRJM28ySHdRQVRjZkJYUXpNMEZKd3BHMGJ0V3gvTXJGSUczWWNzWHBGM0d0RkdLZEJzOVUrUng0d1g0U2ptc1ZHSisyMER0SU9VQUJRPT0K",
-      "url": "https://raw.githubusercontent.com/RainyRooftopCoder/wakestride-Introduction/main/downloads/wakestride_0.9.3_x64-setup.zip"
-    },
-    "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNM3dxeWNUbEJKNmhhY1FwMll6VnlBTWNvdVNxOEZlYVBYRGJWZzkrVW9raUNHYTdVVzdMNkZPN0ovNm5TaEczSDdicmhpSmR5K3FOcXk5M1dKMEhUUHcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDkxOTE3CWZpbGU6d2FrZXN0cmlkZV8wLjkuM19hYXJjaDY0LmFwcC50YXIuZ3oKRHNydStoT2FMemxTaW5Ia0NHckhYSFRzZGxjSDh6bDZhWVhTb1VXTktGbzdSaStobVVDUGlRS0pXSmt5UTlkNGptUnJ3dkU3S3BFUm1TdkNGWHZGRGc9PQo=",
-      "url": "https://raw.githubusercontent.com/RainyRooftopCoder/wakestride-Introduction/main/downloads/wakestride_0.9.3_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzdQMnFycDF0M1UwdGRsVG1IRnR1NXhJOEN2M1JtMmhjdWw0b2FtWXg3cUFMUisyN3Y2bmRXVDR1cnJkWVlrWUU2cE9icGNCTlIzYjNQZ0hsSHZ6QkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE1ODc0CWZpbGU6d2FrZXN0cmlkZV8xLjAuMF94NjQtc2V0dXAuZXhlCnc5ZGpicEVzaFpnb3JjK0diK0ZmUG01MlR4VWd1MnIydW11eW1IUncva1ZWSzBRcGRxVXp2Unl2dVVuWkpTYnpwY2E4cGZoS3Y3Sng4T0dYZ3B1U0FRPT0K",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.0.0/WakeStride_1.0.0_x64-setup.exe"
     }
   }
 }
