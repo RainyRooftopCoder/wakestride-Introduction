@@ -168,16 +168,17 @@ def head_links(page):
 
 def decorate(src, page, lang):
     """언어 바꾸기 + hreflang. 이미 있으면 바꿔 끼움(한국어 원본에도 씀)."""
-    src = re.sub(r'\n?<link rel="alternate" hreflang[^\n]*', '', src)
-    src = re.sub(r'<style>\.lang-switch.*?</style>', '', src, flags=re.S)
-    src = re.sub(r'<nav class="lang-switch".*?</nav>', '', src, flags=re.S)
-    src = src.replace('</head>', head_links(page) + '\n' + SWITCH_CSS + '\n</head>', 1)
+    # 몇 번을 돌려도 같은 결과가 나오게, 넣었던 것과 그 앞뒤 공백을 지우고 같은 모양으로 다시 넣음
+    src = re.sub(r'\s*<link rel="alternate" hreflang[^\n]*', '', src)
+    src = re.sub(r'\s*<style>\.lang-switch.*?</style>', '', src, flags=re.S)
+    src = re.sub(r'\s*<nav class="lang-switch".*?</nav>\s*', '\n', src, flags=re.S)
+    src = src.replace('</head>', '\n' + head_links(page) + '\n' + SWITCH_CSS + '\n</head>', 1)
     i = src.find('</aside>')
     if i < 0:
         i = src.find('<a class="back-link"')  # 개인정보·약관: 머리줄의 돌아가기 링크 앞
     if i < 0:
         raise SystemExit(f'{page}: 언어 바꾸기를 넣을 곳이 없음')
-    return src[:i] + lang_switch(page, lang) + '\n    ' + src[i:]
+    return src[:i] + '  ' + lang_switch(page, lang) + '\n  ' + src[i:]
 
 
 def build():
