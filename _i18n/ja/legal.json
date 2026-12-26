@@ -68,5 +68,14 @@
  "<b>그래프 탭</b> — <span class=\"dim\">프로젝트·노트·할일·일정이 어떻게 이어져 있는지 점과 선으로 보여 주는 화면입니다. 2D와 3D로 볼 수 있고, 색 기준과 시간 막대로 골라 볼 수 있습니다. 설정 &gt; 탭 메뉴에서 켭니다(처음에는 꺼져 있음).</span>": "<b>グラフタブ</b> — <span class=\"dim\">プロジェクト・ノート・ToDo・予定のつながりを点と線で表示する画面です。2Dと3Dで見られ、色の基準とタイムバーで絞り込めます。設定 &gt; タブメニューでオンにします（最初はオフ）。</span>",
  "<b>한국 지도 2026년 행정구역</b> — <span class=\"dim\">시·도와 시·군·구를 2026년 기준으로 바꿨습니다(전남광주통합특별시, 인천의 새 구, 고양시 일산동구처럼 시 아래의 구 포함). 크게 확대하면 읍·면·동 경계와 이름이 보이고, \"역삼동\"처럼 동 이름으로도 찾을 수 있습니다. 휴전선 근처의 빈틈도 메웠습니다.</span>": "<b>韓国の地図を2026年の行政区画に</b> — <span class=\"dim\">道・市・郡・区を2026年の区画に更新しました（全南光州統合特別市、仁川の新しい区、高陽市一山東区のような市の中の区を含む）。大きく拡大すると邑・面・洞の境界と名前が表示され、「ヨクサム洞」のように洞の名前でも検索できます。休戦ライン付近のすき間も埋めました。</span>",
  "<b>업데이트 알림</b> — <span class=\"dim\">새 버전 알림의 바뀐 내용을 영어·일본어 화면에서도 그 언어로 보여 줍니다.</span>": "<b>アップデート通知</b> — <span class=\"dim\">新しいバージョンの通知の変更内容が、英語・日本語の画面でもその言語で表示されます。</span>",
- "v1.0.0과 그대로 동기화됩니다. 데이터 형식은 바뀌지 않았습니다.": "v1.0.0とそのまま同期できます。データ形式は変わっていません。"
+ "v1.0.0과 그대로 동기화됩니다. 데이터 형식은 바뀌지 않았습니다.": "v1.0.0とそのまま同期できます。データ形式は変わっていません。",
+ "<span class=\"release-version\">v1.1.1</span> <span class=\"release-tag\">고침</span> <span class=\"release-date\">2026-12-27</span>": "<span class=\"release-version\">v1.1.1</span> <span class=\"release-tag\">修正</span> <span class=\"release-date\">2026-12-27</span>",
+ "<b>비밀번호 관리 엑셀</b> — <span class=\"dim\">엑셀 메뉴가 누르면 바로 닫히던 것, \"암호\" 열을 비밀번호로 알아보지 못하던 것, 007처럼 앞자리 0이 사라지던 것, 맥 Numbers에서 만든 파일을 가져오지 못하던 것을 고쳤습니다.</span>": "<b>パスワード管理のExcel</b> — <span class=\"dim\">Excelメニューを押すとすぐ閉じる問題、「暗証番号」などの列をパスワードとして認識しない問題、007のような先頭の0が消える問題、MacのNumbersで作ったファイルを取り込めない問題を修正しました。</span>",
+ "Windows와 macOS 모두 나왔습니다. macOS는 v1.1.0을 건너뛰고 v1.0.0에서 바로 v1.1.1로 올라가며, v1.1.0의 새 기능(그래프 탭, 한국 지도 2026년 행정구역)도 함께 들어 있습니다.": "WindowsとmacOSの両方で公開しました。macOSはv1.1.0を飛ばしてv1.0.0から直接v1.1.1に更新され、v1.1.0の新機能（グラフタブ、韓国の2026年行政区画）も含まれます。",
+ "<span class=\"release-version\">v1.1.0</span> <span class=\"release-tag\">기능 추가 · Windows</span> <span class=\"release-date\">2026-12-27</span>": "<span class=\"release-version\">v1.1.0</span> <span class=\"release-tag\">機能追加 · Windows</span> <span class=\"release-date\">2026-12-27</span>",
+ "무료 · 서버 없음 · 회원가입 없음 · Windows · macOS v1.1.1 · <a href=\"release-notes.html\">릴리즈 노트</a>": "無料 · サーバーなし · 会員登録なし · Windows · macOS v1.1.1 · <a href=\"release-notes.html\">リリースノート</a>",
+ "<span>데스크톱 · 위젯 · v1.1.1</span>": "<span>デスクトップ · ウィジェット · v1.1.1</span>",
+ "<span>데스크톱 · v1.1.1</span>": "<span>デスクトップ · v1.1.1</span>",
+ "WakeStride v1.1.1 무료 다운로드. Windows(exe)와 macOS(dmg, Apple Silicon). 회원가입 없이 바로 씁니다.": "WakeStride v1.1.1 を無料でダウンロード。Windows(exe)とmacOS(dmg、Apple Silicon)。会員登録なしですぐ使えます。",
+ "무료 · 서버 없음 · 회원가입 없음 · v1.1.1 <a href=\"release-notes.html\" style=\"color: var(--accent);\">릴리즈 노트 보기</a>": "無料 · サーバーなし · 会員登録なし · v1.1.1 <a href=\"release-notes.html\" style=\"color: var(--accent);\">リリースノートを見る</a>"
 }
