@@ -1,15 +1,19 @@
 {
-  "version": "1.1.0",
-  "notes": "그래프 탭이 새로 생겼습니다(설정 > 탭 메뉴에서 켬). 한국 지도가 2026년 행정구역으로 바뀌고, 크게 확대하면 읍·면·동 경계와 이름이 보이며 동 이름으로도 검색됩니다. 업데이트 알림의 바뀐 내용을 영어·일본어로도 보여 줍니다.",
+  "version": "1.1.1",
+  "notes": "비밀번호 관리의 엑셀 기능을 고쳤습니다. 엑셀 메뉴가 누르면 바로 닫히던 것, \"암호\" 열을 비밀번호로 알아보지 못하던 것, 007처럼 앞자리 0이 사라지던 것, 맥 Numbers에서 만든 파일을 가져오지 못하던 것을 고쳤습니다.",
   "notes_i18n": {
-    "en": "New Graph tab (turn it on in Settings > Tabs). The Korea map now uses 2026 districts; zoom in to see neighborhood (eup·myeon·dong) borders and names, and search by neighborhood. The update notice now shows what's new in English and Japanese too.",
-    "ja": "グラフタブを追加しました（設定 > タブメニューでオン）。韓国の地図が2026年の行政区画になり、大きく拡大すると邑・面・洞の境界と名前が表示され、洞の名前でも検索できます。アップデート通知の変更内容が英語・日本語でも表示されるようになりました。"
+    "en": "Fixed the Excel features in Passwords: the Excel menu closing right after a click, \"암호\" (password) columns not being recognized, leading zeros such as 007 disappearing, and files saved from Mac Numbers failing to import.",
+    "ja": "パスワード管理のExcel機能を修正しました。Excelメニューを押すとすぐ閉じてしまう問題、「暗証番号」などの列をパスワードとして認識しない問題、007のような先頭の0が消える問題、MacのNumbersで作ったファイルを取り込めない問題を修正しました。"
   },
-  "pub_date": "2026-12-26T15:14:53Z",
+  "pub_date": "2026-12-26T15:59:17Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzJxaVM5RXpGT3Awa25tQktNa0hIVms5dEVmbkJXbFVtSk1UL0EvMjd3bUpURW5VWkFtSmF3KzF5c0w1dHNvSUVuT3Z3SjZOcHJWbUpNTTJPR2NuQUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjk4MDYyCWZpbGU6d2FrZXN0cmlkZV8xLjEuMF94NjQtc2V0dXAuZXhlCjhpUGpzUlJuakNsWGN1NjVReWhEMUJROExkbmE4YlFrK1ZIVDhkYzEzTFhXU2l5N2hHcElDRHhhMjFhVnlBQ0JhektrdVUwZWc3THRIdWZPYmhtc0RnPT0K",
-      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.1.0/WakeStride_1.1.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzhOSWJab3hjbG5aV21aNmgwM0FyV3VuTVNNUFRjenNvc05id055NW9JZkkyUmRjRWV0dURxZGMzV3ZKWXJaNGd2d2RwMnEzTnB5OHVtb2lNZnlOcEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzAwMDc0CWZpbGU6d2FrZXN0cmlkZV8xLjEuMV94NjQtc2V0dXAuZXhlCjd5YWo0ck1VRjdmMjJ5aUVQK2I3S0lFY3RieWpOdVRYTmh2VncwY3BTZ29teUNGMU9XWlg2RUJaeUNCOERYS3M4YUNrMGh3WGoyU3lJOWNOZEFFVUNRPT0K",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.1.1/WakeStride_1.1.1_x64-setup.exe"
+    },
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzhJTm0xNVFIZjViLzdxSUFrS1JvMzdNSmQrQmYwTnFpbmphaC9FMmovVFJmZXlIaG0rLzlJeDVTSGVKcHN4SkJ4NUxuMmI4c3hGenhQS1JkMTBsUWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzAwNjk3CWZpbGU6V2FrZVN0cmlkZV8xLjEuMV9hYXJjaDY0LmFwcC50YXIuZ3oKZkJyMXJwWmwwdm9EdDh1a1JQQ1pNWS9BUHBMdm5EeURZL1l2dXMvbkZWMld0WnV2eHpHWjhQKzdKM0xyd3NiT3g3RlYwOGNLOTdRQ3I3QkVtRGdFQ3c9PQo=",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.1.1/WakeStride_1.1.1_aarch64.app.tar.gz"
     }
   }
 }
