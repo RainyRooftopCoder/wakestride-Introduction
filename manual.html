@@ -321,7 +321,7 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride 사용 설명서</h1>
-      <p>Windows 화면(v0.9.1) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
+      <p>Windows 화면(v1.0.0) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
       <div class="note-flag">현재 앱 화면을 기준으로 작성했습니다 · 기능이 바뀌면 이 문서도 함께 갱신됩니다</div>
     </div>
 
@@ -985,14 +985,26 @@
 
     <section class="doc" id="sync">
       <h2><span class="num">14</span> 여러 기기에서 쓰기</h2>
-      <p class="lead">서버나 클라우드 없이, 같은 네트워크에 있는 내 PC끼리 직접 맞춥니다. (v0.9.2부터, 시험 기능)</p>
+      <p class="lead">서버나 클라우드 없이, 같은 네트워크에 있는 내 PC끼리 직접 맞춥니다. (v0.9.2부터)</p>
       <ol class="steps">
         <li>두 PC 모두 <strong>설정 &gt; 기기 동기화</strong>에서 맨 위 <strong>기기 동기화</strong> 스위치를 켭니다. 처음 켤 때 방화벽 창(macOS는 들어오는 연결 허용 창)이 뜨면 <strong>허용</strong>을 누르세요.</li>
         <li>짝 맺은 기기가 없으면 <strong>새 기기와 짝 맺기</strong> 칸이 바로 아래에 나옵니다(이미 짝이 있으면 <strong>+ 새 기기와 짝 맺기</strong>를 누릅니다). 한쪽 PC에서 <strong>① 코드 만들기</strong>를 누르면 12자 코드가 나옵니다(5분 동안 한 번만 쓸 수 있음).</li>
         <li>다른 PC의 <strong>② 코드 입력</strong> 칸에 그 코드를 넣고 <strong>짝 맺기</strong>를 누릅니다. 자동으로 못 찾으면 <strong>자동으로 못 찾을 때: 상대 주소 직접 입력</strong>을 열고, 상대 화면의 <strong>이 PC 이름·주소</strong>에 보이는 주소를 적습니다.</li>
         <li>할일·일정은 바로 합쳐집니다(그 전에 자동 백업). 노트는 비교 결과를 보고 <strong>양쪽 합치기</strong> / <strong>이 PC → 상대로 보내기</strong> / <strong>상대 → 이 PC로 가져오기</strong> 중에서 고릅니다. 고르기 전에는 노트를 건드리지 않고, 짝 맺은 기기 카드에 <strong>노트: 처음 한 번 맞추기 필요</strong>라고 나옵니다.</li>
       </ol>
+      <figure class="shot">
+        <img src="images/manual/sync-pair.png" alt="새 기기와 짝 맺기 — 한쪽 PC에서 만든 코드와 다른 PC에서 입력하는 칸" loading="lazy" />
+        <figcaption>① 한쪽 PC에서 코드를 만들고, ② 다른 PC에 입력합니다</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/manual/sync-notes.png" alt="노트 옮기기 — 양쪽 합치기, 가져오기, 보내기 중에서 고르기" loading="lazy" />
+        <figcaption>처음 한 번, 노트를 어떻게 맞출지 고릅니다</figcaption>
+      </figure>
       <p>그 뒤로는 두 PC가 함께 켜져 있으면 저장할 때마다 몇 초 안에 넘어갑니다. 바로 맞추고 싶으면 <strong>지금 동기화</strong>를 누릅니다.</p>
+      <figure class="shot">
+        <img src="images/manual/sync-paired.png" alt="짝 맺은 기기 카드 — 상태 점, 맞추는 것 표시, 지금 동기화 버튼" loading="lazy" />
+        <figcaption>짝 맺은 뒤 — 초록 점이면 맞춰진 상태입니다</figcaption>
+      </figure>
       <ul>
         <li><strong>맞추는 것</strong> — 켜면 할일, 일정, 노트(프로젝트 폴더의 파일), 그룹, 프로젝트를 항상 맞춥니다. 비밀번호 보관함은 따로 켰을 때만 맞춥니다(아래 참고).</li>
         <li><strong>맞추지 않는 것</strong> — 설정, 저장하지 않은 노트</li>
