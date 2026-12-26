@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WakeStride — 利用規約 / ライセンス</title>
+<link rel="icon" type="image/png" href="../images/app-icon.png" />
+<meta name="description" content="WakeStrideの利用規約とオープンソースライセンス。" />
+<link rel="canonical" href="https://www.wakestride.com/ja/license.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="WakeStride" />
+<meta property="og:title" content="WakeStride — 利用規約 / ライセンス" />
+<meta property="og:description" content="WakeStrideの利用規約とオープンソースライセンス。" />
+<meta property="og:url" content="https://www.wakestride.com/ja/license.html" />
+<meta property="og:image" content="https://www.wakestride.com/images/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #000000;
+    --bg-panel: #0d0d10;
+    --ink: #f5f5f7;
+    --ink-dim: #a1a1a6;
+    --border: #1d1d20;
+    --accent: #6366f1;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.75rem; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo-mark {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 22%;
+    flex-shrink: 0;
+    display: block;
+    object-fit: cover;
+  }
+  .back-link { font-size: 0.78rem; color: var(--ink-dim); text-decoration: none; }
+  .back-link:hover { color: var(--ink); }
+
+  main { padding: 3.5rem 0 5rem; }
+  .page-head { margin-bottom: 2.5rem; }
+  .eyebrow {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.7rem;
+  }
+  .page-head p { color: var(--ink-dim); font-size: 0.9rem; margin: 0.2rem 0 0; }
+
+  .draft-flag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+  }
+
+  section.doc { margin-bottom: 2.2rem; }
+  section.doc h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.8rem;
+    color: var(--ink);
+  }
+  section.doc p { color: var(--ink-dim); font-size: 0.88rem; margin: 0 0 0.7rem; }
+  section.doc ul { margin: 0 0 0.7rem; padding-left: 1.2rem; color: var(--ink-dim); font-size: 0.88rem; }
+  section.doc li { margin-bottom: 0.4rem; }
+  section.doc strong { color: var(--ink); font-weight: 600; }
+  .meta { font-size: 0.78rem; color: var(--ink-dim); border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: 2.5rem; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0 3rem;
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+  }
+  footer a { color: var(--ink-dim); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+</style>
+
+
+
+
+<link rel="alternate" hreflang="ko" href="https://www.wakestride.com/license.html" />
+<link rel="alternate" hreflang="en" href="https://www.wakestride.com/en/license.html" />
+<link rel="alternate" hreflang="ja" href="https://www.wakestride.com/ja/license.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.wakestride.com/license.html" />
+<style>.lang-switch{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.78rem}.lang-switch a,.lang-switch .ls-on{padding:.2rem .5rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:inherit;opacity:.7;text-decoration:none;white-space:nowrap}.lang-switch .ls-on{opacity:1;border-color:currentColor}.lang-switch a:hover{opacity:1}.lang-switch .ls-short{display:none}.header-inner .lang-switch{margin:0 .9rem 0 auto}@media (max-width:760px){.lang-switch{margin-top:0;margin-left:auto;font-size:.68rem;flex-wrap:nowrap;gap:.2rem;flex-shrink:0}.lang-switch a,.lang-switch .ls-on{padding:.15rem .4rem}.lang-switch .ls-full{display:none}.lang-switch .ls-short{display:inline}.header-inner .lang-switch{margin-right:.5rem}}@media (max-width:560px){.sidebar{flex-wrap:wrap;row-gap:.35rem}.sidebar .lang-switch{order:9;width:100%;justify-content:flex-end}}</style>
+<style>:root{--font:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo','Segoe UI',sans-serif}</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img class="logo-mark" src="../images/app-icon.png" alt="" />
+      WakeStride
+    </a>
+    
+    
+    
+    
+    <nav class="lang-switch" aria-label="Language"><a href="../license.html" hreflang="ko" lang="ko" title="한국어"><span class="ls-full">한국어</span><span class="ls-short">KO</span></a><a href="../en/license.html" hreflang="en" lang="en" title="English"><span class="ls-full">English</span><span class="ls-short">EN</span></a><span class="ls-on" aria-current="true" lang="ja"><span class="ls-full">日本語</span><span class="ls-short">JA</span></span></nav>
+    <a class="back-link" href="index.html#top">← 紹介ページへ</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">TERMS &amp; LICENSE</div>
+      <h1>利用規約 &amp; ライセンス</h1>
+      <p>WakeStrideをインストール・使用する前にご確認ください。</p>
+      <div class="draft-flag">⚠ 草案 — 法的な確認前の下書きです。これは翻訳で、韓国語版が優先されます。</div>
+    </div>
+
+    <section class="doc">
+      <h2>1. ソフトウェアの提供</h2>
+      <p>WakeStride(以下「アプリ」)は、rooftop(以下「開発者」)が作成・配布する個人向け生産性ソフトウェアです。Windows版とmacOS版は現在無料で提供しており、アカウント登録や支払いなしでインストールして使えます。</p>
+    </section>
+
+    <section class="doc">
+      <h2>2. 利用範囲</h2>
+      <ul>
+        <li>個人的な用途はもちろん、仕事などの商業的な環境でも自由にインストール・使用できます。</li>
+        <li>アプリをリバースエンジニアリングしたりソースコードを勝手に抽出したりして、別の競合製品として再配布・再販売することは禁止します。</li>
+        <li>アプリ自体(実行ファイル、インストーラー、ロゴなど)を開発者の許可なく別の名前で再配布しないでください。アプリをそのまま紹介・おすすめするリンクの共有は問題ありません。</li>
+      </ul>
+    </section>
+
+    <section class="doc">
+      <h2>3. オープンソースの構成要素</h2>
+      <p>アプリはTauri、React、rusqlite、CodeMirror、Excalidrawなど多くのオープンソースライブラリで作られています。ライブラリとライセンスの一覧は、アプリの<strong>設定 &gt; 情報 &gt; オープンソースライセンス</strong>で確認できます。地図の境界データと地名の出典も同じ場所にあります。</p>
+    </section>
+
+    <section class="doc">
+      <h2>4. データと責任</h2>
+      <ul>
+        <li>利用者が作るすべてのデータ(予定・タスク・ノート・パスワード)は、利用者のPCと利用者が指定したフォルダー、そして利用者がデバイス同期でペアリングした自分のPCにだけ保存されます。そのデータの保管・バックアップの責任は利用者にあります。</li>
+        <li>デバイス同期は試験的な機能です。オンにする前にバックアップすることをおすすめします。</li>
+        <li>パスワード管理のマスターパスワードを忘れると、開発者でも内容を復元できません。</li>
+        <li>アプリは「現状のまま(AS-IS)」提供され、特定の目的への適合性やエラーのない動作を保証しません。</li>
+        <li>アプリの使用中に起こりうるデータの損失や業務への支障などについて、開発者は法律で許される範囲で責任を負いません。重要なデータは定期的に別途バックアップすることをおすすめします。</li>
+      </ul>
+    </section>
+
+    <section class="doc">
+      <h2>5. アップデートと今後の変更</h2>
+      <p>Windowsアプリは新しいバージョンが出るとお知らせし、利用者が押すとアップデートします。Windows版・macOS版は今後も無料のままにする予定ですが、モバイル(Android/iOS)版など一部のプラットフォームには将来、別の有料ポリシーを導入する可能性があります。ポリシーが変わる場合は、このページとリリースノートでお知らせします。</p>
+    </section>
+
+    <section class="doc">
+      <h2>6. お問い合わせ</h2>
+      <p>この規約についてご質問があれば、<strong>rr108sh@gmail.com</strong> までご連絡ください。</p>
+    </section>
+
+    <div class="meta">作成日: 2026-08-17 · 更新日: 2026-12-24 · 変更時はこの文書と掲載日を更新します。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">← WakeStride 紹介ページに戻る</a>
+  </div>
+</footer>
+
+</body>
+</html>

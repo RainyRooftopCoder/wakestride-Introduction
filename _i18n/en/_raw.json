@@ -1,0 +1,18 @@
+[
+ [
+  "{ text: '내일 10시 주간 회의 #웹사이트 !', chips: [['kind', '일정'], ['', '내일 10:00~11:00'], ['grp', '#웹사이트'], ['imp', '★ 중요']] },",
+  "{ text: 'team meeting tomorrow 10am #website !', chips: [['kind', 'Event'], ['', 'Tomorrow 10:00–11:00'], ['grp', '#website'], ['imp', '★ Important']] },"
+ ],
+ [
+  "{ text: '견적서 회신 #고객사온보딩 !!', chips: [['kind', '할일'], ['grp', '#고객사온보딩'], ['urg', '⚡ 긴급']] },",
+  "{ text: 'reply to the quote #clientonboarding !!', chips: [['kind', 'To-do'], ['grp', '#clientonboarding'], ['urg', '⚡ Urgent']] },"
+ ],
+ [
+  "{ text: '다음주 화 오후 2시~4시 고객사 미팅', chips: [['kind', '일정'], ['', '다음주 화 14:00~16:00']] },",
+  "{ text: 'client meeting next tue 2pm to 4pm', chips: [['kind', 'Event'], ['', 'Next Tue 14:00–16:00']] },"
+ ],
+ [
+  "{ text: '배포 회고 정리', chips: [['', 'Tab ↹'], ['kind', '노트'], ['', '바로 열려서 이어 쓰기']] },",
+  "{ text: 'release retrospective', chips: [['', 'Tab ↹'], ['kind', 'Note'], ['', 'Opens right away to keep writing']] },"
+ ]
+]

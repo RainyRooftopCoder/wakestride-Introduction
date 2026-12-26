@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WakeStride — ユーザーマニュアル</title>
+<link rel="icon" type="image/png" href="../images/app-icon.png" />
+<meta name="description" content="クイック入力、ノート、カレンダー、マトリックス、パスワード管理、デバイス同期、アップデートまで、WakeStrideの使い方。" />
+<link rel="canonical" href="https://www.wakestride.com/ja/manual.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="WakeStride" />
+<meta property="og:title" content="WakeStride — ユーザーマニュアル" />
+<meta property="og:description" content="クイック入力、ノート、カレンダー、マトリックス、パスワード管理、デバイス同期、アップデートまで、WakeStrideの使い方。" />
+<meta property="og:url" content="https://www.wakestride.com/ja/manual.html" />
+<meta property="og:image" content="https://www.wakestride.com/images/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #000000;
+    --bg-panel: #0d0d10;
+    --ink: #f5f5f7;
+    --ink-dim: #a1a1a6;
+    --border: #1d1d20;
+    --accent: #6366f1;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+    --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 1.75rem; }
+
+  .app {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    width: 224px;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.7rem 1.2rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2.6rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo-mark {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 22%;
+    flex-shrink: 0;
+    display: block;
+    object-fit: cover;
+  }
+
+  .side-nav { display: flex; flex-direction: column; gap: 0.2rem; }
+  .side-nav a {
+    position: relative;
+    padding: 0.6rem 0.75rem 0.6rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-dim);
+    text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .side-nav a:hover { color: var(--ink); background: var(--bg-panel); }
+  .side-nav a.active { color: var(--ink); background: var(--accent-soft); font-weight: 600; }
+  .side-nav a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .page { flex: 1; min-width: 0; }
+
+  @media (max-width: 760px) {
+    .app { flex-direction: column; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.65rem 1.1rem;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow-x: auto;
+    }
+    .side-nav { flex-direction: row; gap: 0.2rem; }
+    .side-nav a { white-space: nowrap; padding-left: 0.6rem; padding-right: 0.6rem; }
+    .brand { white-space: nowrap; flex-shrink: 0; }
+  }
+  @media (max-width: 440px) {
+    .brand { font-size: 0; gap: 0; }
+    .sidebar { gap: 0.6rem; }
+    .side-nav a.active::before {
+      left: 0.2rem;
+      right: 0.2rem;
+      top: auto;
+      bottom: 0;
+      width: auto;
+      height: 2px;
+    }
+  }
+
+  main { padding: 3.5rem 0 5rem; }
+  .page-head { margin-bottom: 2.2rem; }
+  .eyebrow {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.7rem;
+  }
+  .page-head p { color: var(--ink-dim); font-size: 0.92rem; margin: 0.2rem 0 0; max-width: 46rem; }
+
+  /* 목차 */
+  nav.toc {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin: 2rem 0 3rem;
+  }
+  nav.toc div.toc-title { font-size: 0.78rem; font-weight: 700; color: var(--ink-dim); letter-spacing: 0.04em; margin-bottom: 0.7rem; }
+  nav.toc ol { margin: 0; padding-left: 1.1rem; columns: 2; column-gap: 1.5rem; }
+  nav.toc li { font-size: 0.85rem; margin-bottom: 0.45rem; break-inside: avoid; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+
+  section.doc { margin: 3.2rem 0; scroll-margin-top: 4.5rem; }
+  section.doc h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  section.doc h2 .num { color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+  section.doc > p.lead { color: var(--ink-dim); font-size: 0.9rem; margin: 0 0 1.2rem; }
+  section.doc h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 1.4rem 0 0.6rem;
+    color: var(--ink);
+  }
+  section.doc p { color: var(--ink-dim); font-size: 0.88rem; margin: 0 0 0.8rem; }
+  section.doc ul, section.doc ol.steps { margin: 0 0 0.8rem; padding-left: 1.2rem; color: var(--ink-dim); font-size: 0.88rem; }
+  section.doc li { margin-bottom: 0.45rem; }
+  section.doc strong { color: var(--ink); font-weight: 600; }
+  kbd {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0.08rem 0.4rem;
+    color: var(--ink);
+  }
+  section.doc code {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    color: var(--ink);
+  }
+
+  figure.shot {
+    margin: 1rem 0 1.4rem;
+  }
+  figure.shot img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+  }
+  figure.shot.shot-narrow {
+    max-width: 26rem;
+  }
+  figure.shot.shot-tiny {
+    max-width: 11rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  figure.shot figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.76rem;
+    color: var(--ink-dim);
+    text-align: center;
+  }
+  .shot-row {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .shot-row figure.shot { flex: 1; min-width: 14rem; margin-top: 0; }
+
+  table.keys {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+  }
+  table.keys th {
+    text-align: left;
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0 0 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  table.keys td { padding: 0.55rem 0; border-bottom: 1px solid var(--border); color: var(--ink-dim); }
+  table.keys td:first-child { width: 9rem; }
+  table.keys tr:last-child td { border-bottom: none; }
+
+  .callout {
+    background: var(--accent-soft);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin: 0.5rem 0 1rem;
+  }
+  .callout strong { color: var(--accent); }
+
+  .note-flag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-dim);
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0 3rem;
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+  }
+  footer a { color: var(--ink-dim); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 560px) {
+    nav.toc ol { columns: 1; }
+  }
+</style>
+
+
+
+
+<link rel="alternate" hreflang="ko" href="https://www.wakestride.com/manual.html" />
+<link rel="alternate" hreflang="en" href="https://www.wakestride.com/en/manual.html" />
+<link rel="alternate" hreflang="ja" href="https://www.wakestride.com/ja/manual.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.wakestride.com/manual.html" />
+<style>.lang-switch{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.78rem}.lang-switch a,.lang-switch .ls-on{padding:.2rem .5rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:inherit;opacity:.7;text-decoration:none;white-space:nowrap}.lang-switch .ls-on{opacity:1;border-color:currentColor}.lang-switch a:hover{opacity:1}.lang-switch .ls-short{display:none}.header-inner .lang-switch{margin:0 .9rem 0 auto}@media (max-width:760px){.lang-switch{margin-top:0;margin-left:auto;font-size:.68rem;flex-wrap:nowrap;gap:.2rem;flex-shrink:0}.lang-switch a,.lang-switch .ls-on{padding:.15rem .4rem}.lang-switch .ls-full{display:none}.lang-switch .ls-short{display:inline}.header-inner .lang-switch{margin-right:.5rem}}@media (max-width:560px){.sidebar{flex-wrap:wrap;row-gap:.35rem}.sidebar .lang-switch{order:9;width:100%;justify-content:flex-end}}</style>
+<style>:root{--font:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo','Segoe UI',sans-serif}</style>
+</head>
+<body>
+
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <img class="logo-mark" src="../images/app-icon.png" alt="" />
+    WakeStride
+  </a>
+  <nav class="side-nav">
+    <a href="index.html">紹介</a> <a href="download.html">ダウンロード</a> <a href="manual.html" class="active">マニュアル</a> <a href="release-notes.html">リリース</a>
+  </nav>
+
+    
+    
+    
+    <nav class="lang-switch" aria-label="Language"><a href="../manual.html" hreflang="ko" lang="ko" title="한국어"><span class="ls-full">한국어</span><span class="ls-short">KO</span></a><a href="../en/manual.html" hreflang="en" lang="en" title="English"><span class="ls-full">English</span><span class="ls-short">EN</span></a><span class="ls-on" aria-current="true" lang="ja"><span class="ls-full">日本語</span><span class="ls-short">JA</span></span></nav>
+    </aside>
+<div class="page">
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">USER MANUAL</div>
+      <h1>WakeStride ユーザーマニュアル</h1>
+      <p>Windows版(v1.0.0)の画面をもとにしています。インストールから毎日の使い方まで順に案内します。macOSでも同じように使え、この文書の <kbd>Ctrl</kbd> ショートカットはmacOSでは <kbd>Cmd</kbd> キーで動きます。</p>
+      <div class="note-flag">現在のアプリ画面をもとに書いています · 画面写真は韓国語表示ですが、アプリは日本語でも使えます · 機能が変わればこの文書も更新します</div>
+    </div>
+
+    <nav class="toc" aria-label="目次">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#start">はじめに</a></li>
+        <li><a href="#overview">画面構成</a></li>
+        <li><a href="#quick">クイック入力</a></li>
+        <li><a href="#note">ノート</a></li>
+        <li><a href="#calendar">カレンダー</a></li>
+        <li><a href="#matrix">マトリックス</a></li>
+        <li><a href="#dashboard">ダッシュボード</a></li>
+        <li><a href="#vault">パスワード管理</a></li>
+        <li><a href="#widget">デスクトップウィジェット</a></li>
+        <li><a href="#layout">画面配置</a></li>
+        <li><a href="#settings">設定</a></li>
+        <li><a href="#shortcuts">ショートカット</a></li>
+        <li><a href="#map">地図と待機画面</a></li>
+        <li><a href="#sync">複数のデバイスで使う</a></li>
+        <li><a href="#update">アップデート</a></li>
+      </ol>
+    </nav>
+
+    <section class="doc" id="start">
+      <h2><span class="num">01</span> はじめに</h2>
+      <p class="lead">インストールから最初の画面まで。</p>
+      <h3>インストール</h3>
+      <p><a href="download.html" style="color: var(--accent);">ダウンロード</a>ページからファイルを入手してインストールします。Windowsはダウンロードしたexeを実行して案内どおりにインストールし、macOSはdmgを開いてWakeStrideをApplicationsフォルダーにドラッグします。インストールや初回起動のときに警告が出たら、ダウンロードページのインストール案内をご覧ください。</p>
+      <h3>初回起動</h3>
+      <ol class="steps">
+        <li>アプリの言語を選びます。</li>
+        <li>ノートを保存する<strong>フォルダー</strong>を指定します。このパソコンに新しいフォルダーを作って選べば大丈夫です(例: 書類の中のWakeStride)。「後で設定する」で飛ばしてもよく、あとから 設定 &gt; ワークスペース で指定できます。</li>
+      </ol>
+      <div class="callout">複数のPCで続けて使いたい場合は <a href="#sync" style="color: var(--accent);">14. 複数のデバイスで使う</a> をご覧ください。</div>
+    </section>
+
+    <section class="doc" id="overview">
+      <h2><span class="num">02</span> 画面構成</h2>
+      <p class="lead">左のサイドバーで画面を切り替え、ウィンドウ下の入力バーに何でもすぐ書けます。</p>
+      <figure class="shot">
+        <img src="../images/manual/matrix.png" alt="WakeStride 全体画面 — 左のサイドバー、中央のマトリックス、下のクイック入力バー" loading="lazy" />
+        <figcaption>左のサイドバー · 中央の画面(マトリックス) · 下のクイック入力バー</figcaption>
+      </figure>
+      <h3>サイドバー</h3>
+      <table class="keys">
+        <tr><th>画面</th><th>内容</th><th>ショートカット</th></tr>
+        <tr><td>ノート</td><td>フォルダー・ファイルのツリーとメモエディター。フォルダーが予定・タスクのグループになります</td><td><kbd>Ctrl+1</kbd></td></tr>
+        <tr><td>カレンダー</td><td>月・週の予定表示</td><td><kbd>Ctrl+2</kbd></td></tr>
+        <tr><td>マトリックス</td><td>重要度・緊急度の4象限(またはチェックリスト)でタスクを整理</td><td><kbd>Ctrl+3</kbd></td></tr>
+        <tr><td>ダッシュボード</td><td>1週間・1か月の振り返りとプロジェクトの進み具合</td><td><kbd>Ctrl+4</kbd></td></tr>
+        <tr><td>地図</td><td>世界全体から市区町村まで見られる地図。設定でオンにすると表示されます — <a href="#map" style="color: var(--accent);">13. 地図と待機画面</a></td><td>—</td></tr>
+        <tr><td>パスワード管理</td><td>サーバー・サイトのログイン情報を暗号化して保管</td><td>—</td></tr>
+      </table>
+      <h3 id="projects">プロジェクト</h3>
+      <p>タスク・予定とノートのフォルダーをプロジェクトごとに分けて管理します。初めてフォルダーを指定すると最初のプロジェクトが作られ、別の場所にあるフォルダーも <strong>設定 &gt; プロジェクト &gt; 新しいプロジェクト</strong> で追加できます。</p>
+      <figure class="shot">
+        <img src="../images/manual/projects.png" alt="サイドバー上部のボタンでプロジェクトを選んでいるところ" loading="lazy" />
+        <figcaption>サイドバー上部のボタンで表示するプロジェクトを選びます</figcaption>
+      </figure>
+      <ul>
+        <li><strong>切り替え</strong> — サイドバー上部のボタンでプロジェクトを選ぶと、すべての画面とウィジェットがそのプロジェクトだけを表示します。<strong>すべて</strong>を選ぶと全部まとめて表示されます。プロジェクトなしで作ったタスク・予定は「すべて」でだけ表示されます。</li>
+        <li><strong>期間</strong> — 開始日と締切日を決められます。締切日を空けておくと、期間のない「継続中の仕事」になります。</li>
+        <li><strong>分離</strong> — ノートツリーでフォルダーを右クリックし、別のプロジェクトとして切り離します。そのフォルダーのグループとタスク・予定が一緒に移り、フォルダーとファイルの場所はそのままです。戻すには右クリックして<strong>元のプロジェクトに統合</strong>を押します。</li>
+        <li><strong>完了・保管</strong> — 終わったプロジェクトを一覧で折りたたんでおきます。内容は消えません。</li>
+      </ul>
+      <h3 id="workspace-vs-project">ワークスペースとプロジェクトはどう違いますか?</h3>
+      <p>どちらも「分けて管理する」機能ですが、分ける大きさが違います。<strong>ワークスペースはまったく別の引き出し</strong>で、<strong>プロジェクトは1つの引き出しの中の仕切り</strong>です。</p>
+      <table class="keys">
+        <tr><th></th><th>ワークスペース</th><th>プロジェクト</th></tr>
+        <tr><td>何を分けるか</td><td>データ全体 — タスク・予定・グループ・プロジェクト・パスワードがそれぞれ別に保存されます</td><td>1つのワークスペースの中のタスク・予定とノートのフォルダー</td></tr>
+        <tr><td>まとめて見る</td><td>できません。一度に1つだけ開きます</td><td>サイドバー上部で<strong>すべて</strong>を選ぶと、まとめて表示されます</td></tr>
+        <tr><td>移動</td><td>ワークスペース間で項目は移動できません</td><td>フォルダーを切り離したり、また統合したりできます</td></tr>
+        <tr><td>切り替える場所</td><td>サイドバー下のアイコン(2つ以上あるとき)、設定 &gt; ワークスペース</td><td>サイドバー上部のボタン、設定 &gt; プロジェクト</td></tr>
+        <tr><td>こんなときに</td><td>仕事用 / 個人用のように、混ざってはいけないもの</td><td>同じ会社の複数の仕事や趣味別の整理など、ときどきまとめて見たいもの</td></tr>
+      </table>
+      <div class="callout">どちらを使うか迷ったら、まず<strong>プロジェクト</strong>を使ってください。ワークスペースはあとから統合できませんが、プロジェクトはいつでも切り離したり統合したりできます。パスワード管理のマスターパスワードとデバイス同期のペアも、ワークスペースごとに別です。</div>
+      <p>サイドバーの下には、ワークスペースの切り替え(ワークスペースが2つ以上あるとき)と設定ボタンがあります。</p>
+      <p>設定 &gt; タブメニュー で、一度に1つの画面だけを見るか、複数の画面を分けて見るかを選べます — <a href="#layout" style="color: var(--accent);">10. 画面配置</a> を参照。</p>
+      <h3>クイック入力バー</h3>
+      <p>どの画面にいても、ウィンドウの一番下に常にある入力欄です。<kbd>Ctrl+Q</kbd> を押すか欄をクリックするとすぐ入力でき、タスク・予定・ノートの登録と検索をすべてここで行います。WakeStrideで一番よく使う機能なので、次の章で詳しく説明します。</p>
+      <figure class="shot">
+        <img src="../images/manual/quick-bar.png" alt="ウィンドウ下のクイック入力バー" loading="lazy" />
+        <figcaption>クイック入力バー — 右側の <kbd>Ctrl+Q</kbd> 表示がショートカットです</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc" id="quick">
+      <h2><span class="num">03</span> クイック入力</h2>
+      <p class="lead">仕事中に思いついたことを、マウスなしでキーを数回押すだけで記録します。1行で書けば日付・時間・重要度・グループを読み取って、タスクか予定として保存します。</p>
+
+      <h3>基本の使い方</h3>
+      <ol class="steps">
+        <li><kbd>Ctrl+Q</kbd> で下の入力バーにカーソルを移します。</li>
+        <li>1行で入力します。例: <code>明日10時 チーム会議 #週報 !</code></li>
+        <li>入力欄のすぐ上に、<strong>タスク / 予定 / ノート</strong>のどれとして保存されるかとプレビュー(<code>+ 新しい予定 チーム会議 · 12/20(日) 10:00〜11:00 · #週報 · 重要</code>)が表示されます。</li>
+        <li><kbd>Enter</kbd> を押すと保存され、入力欄が空になります。</li>
+      </ol>
+      <figure class="shot">
+        <img src="../images/manual/quick-schedule.png" alt="クイック入力 — 入力欄の上の種類選択とプレビュー、画面中央の既存項目の検索結果" loading="lazy" />
+        <figcaption>入力中、下には保存される内容のプレビュー、中央には似た既存項目がリアルタイムで表示されます。</figcaption>
+      </figure>
+      <p>入力欄の位置と中央の結果ウィンドウの大きさは、結果がいくつあっても変わりません。<kbd>Esc</kbd> を押すか外側をクリックすると閉じ、書きかけの文は残るので、もう一度 <kbd>Ctrl+Q</kbd> を押せば続きを書けます(全選択された状態なので、そのまま新しく打っても大丈夫です)。</p>
+
+      <h3>入力ルール</h3>
+      <table class="keys">
+        <tr><th>何を</th><th>こう書きます</th></tr>
+        <tr><td>日付</td><td><code>今日</code> <code>明日</code> <code>明後日</code> <code>明々後日</code> · <code>金曜日</code> <code>来週月曜</code> <code>来週の水曜</code> · <code>12/20</code> <code>12月20日</code> <code>2027-01-05</code> · <code>3日後</code> <code>2週間後</code> · <code>20日</code>(今月、もう過ぎていれば来月)。アプリの言語に関係なく、韓国語・英語の表現(<code>내일</code>、<code>tomorrow</code> など)もわかります</td></tr>
+        <tr><td>時間</td><td><code>15時</code> <code>午後2時</code> <code>午前9時半</code> <code>14:30</code> · 範囲は <code>10時〜11時30分</code> <code>14:00-16:00</code></td></tr>
+        <tr><td>繰り返し</td><td><code>毎日</code> · <code>毎週</code> <code>毎週月水金</code> · <code>平日</code> <code>毎週末</code> · <code>毎月</code> · <code>毎年</code> — 繰り返しの予定として保存され、プレビューに <code>↻ 毎週 月・水・金</code> のように表示されます。第何週の繰り返し(例: 毎月第3月曜日)は <kbd>Ctrl+Enter</kbd> の詳細入力ウィンドウで決めます。</td></tr>
+        <tr><td>重要度</td><td><code>!</code> 重要 · <code>!!</code> 緊急 · <code>!!!</code> 重要+緊急(スペースで区切って書きます)</td></tr>
+        <tr><td>グループ</td><td><code>#グループ名</code> — 名前のスペースは抜いて書きます(例: <code>#顧客オンボーディング</code>)。<code>#</code> を打つと候補の一覧が出て、<kbd>Tab</kbd>/<kbd>Enter</kbd> で選びます。</td></tr>
+        <tr><td>ノートの関連付け</td><td><code>@ノート名</code> — <code>@</code> を打つとノートの一覧(フォルダーも表示)が出て、<kbd>Tab</kbd>/<kbd>Enter</kbd> で選びます。保存するとそのノートがタスク・予定に関連付けられます。詳しいルールは下の「ノートを関連付ける」をご覧ください。</td></tr>
+        <tr><td>場所</td><td><code>/場所</code> — <code>/</code> を打つと前に使った場所が、さらに打つと地名が一覧で出て、<kbd>Tab</kbd>/<kbd>Enter</kbd> で選びます。名前のスペースは抜いて書きます(例: <code>/渋谷区</code>)。同じ名前の場所が複数ある場合や地図にない場所は、文字だけ保存されます。</td></tr>
+        <tr><td>種類</td><td>日付や時間があれば<strong>予定</strong>、なければ<strong>タスク</strong>が基本です。<kbd>Tab</kbd> を押すたびに タスク → 予定 → ノート と切り替わります。</td></tr>
+      </table>
+      <ul>
+        <li>韓国語で午前・午後を付けずに書いた<strong>1時〜7時は午後</strong>とみなします(<code>3시 회의</code> → 15:00)。日本語では <code>15時</code> や <code>午後3時</code> のように書いてください。</li>
+        <li>時間だけ書くと今日の日付で、終わりの時間がなければ1時間の予定として保存されます。日付だけ書くと終日の予定になります。</li>
+        <li>タスク・ノートに切り替えると、日付の表現は解釈せずタイトルにそのまま残します(例: <code>金曜までに報告書</code> というタスク)。</li>
+        <li>日付・<code>!</code>・<code>#グループ</code>・<code>@ノート</code>・<code>/場所</code> を除いた残りがタイトルになります。保存する前に必ずプレビューで確認してください。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/quick-group.png" alt="# を入力すると出るグループ候補の一覧" loading="lazy" />
+        <figcaption><code>#</code> のあとにグループ名の最初を打ったとき — グループの候補と「緊急」の表示</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../images/manual/quick-place.png" alt="/中区 と入力すると出る場所の一覧 — 仁川、大田、蔚山、ソウル、大邱、釜山の中区" loading="lazy" />
+        <figcaption><code>/중구</code>(中区)まで打ったとき — 同じ名前の場所が複数あれば一覧から選びます</figcaption>
+      </figure>
+
+      <h3>ノートを関連付ける(<code>@</code>)</h3>
+      <p>タスク・予定を書きながら、関連するノートをすぐ関連付けられます。関連付けたノートは、編集ウィンドウとプロジェクトボードから押してすぐ開けます。</p>
+      <ul>
+        <li><strong><code>@</code> から書くと</strong>、すべてのノートが候補に出ます。ノートを選ぶと、そのノートが入っているフォルダーのグループが <code>#グループ</code> として<strong>自動で付きます</strong>(フォルダーのグループがまだなければ新しく作ります)。例: <code>明日15時 会議 @週</code> → 選ぶと <code>明日15時 会議 @週報 #プロジェクトA</code></li>
+        <li><strong><code>#グループ</code> を先に書くと</strong>、<code>@</code> にはそのグループのフォルダー(サブフォルダーを含む)の中のノートだけが出ます。ノートのフォルダーではない普通のグループなら、ノートは出ません。</li>
+        <li>ノートルートの直下にあるノートは、グループなしでノートだけが関連付けられます。</li>
+        <li>プレビューに <code>ノート 週報</code> のように、関連付けられるノートが表示されます。<kbd>Ctrl+Enter</kbd> で詳細入力ウィンドウを開いても、関連付けはそのまま引き継がれます。</li>
+      </ul>
+
+      <h3>既存の項目を探して編集する</h3>
+      <p>入力した内容に似た既存のタスク・予定・ノート・設定が、画面中央にすぐ表示されます。同じタイトルでも区別できるように、各行に次の情報が付きます。</p>
+      <ul>
+        <li>左: <strong>タスク / 予定 / ノート / 設定</strong> の区別</li>
+        <li>右: 重要・緊急の表示、グループ、日付(予定は <code>12/14(月) 10:00</code>、タスクは締切日 <code>~12/14(月)</code>)。完了したタスクは取り消し線と「完了」で表示され、一覧の下のほうに出ます。</li>
+        <li>ノートはファイル名の横にフォルダーが表示されます。</li>
+        <li><strong>ノートは本文も検索します。</strong>タイトルにはなく本文にだけ検索語があるノートも出て、検索語を含む文が1行で一緒に表示されます(2文字以上から、.md・.txt などのテキストファイル)。</li>
+      </ul>
+      <p><kbd>↓</kbd>/<kbd>↑</kbd> で選んで <kbd>Enter</kbd> を押すと(クリックでも可)、タスク・予定は<strong>編集ウィンドウ</strong>がすぐ開き、ノートはノート画面で開き、設定はそのタブに移動します。<code>#グループ</code> を一緒に書くと、そのグループの項目だけを表示します。</p>
+      <figure class="shot">
+        <img src="../images/manual/quick-search.png" alt="「会議」で検索 — タスク・予定・ノートの結果に種類、グループ、日付が一緒に表示され、予定の1行が選ばれているところ" loading="lazy" />
+        <figcaption>「会議」で探した結果 — <kbd>↓</kbd> で予定を選んだ状態で <kbd>Enter</kbd> を押すと編集ウィンドウが開きます。</figcaption>
+      </figure>
+
+      <h3>ノートをすぐ作る</h3>
+      <p>タイトルを書いて <kbd>Tab</kbd> で<strong>ノート</strong>を選び <kbd>Enter</kbd> を押すと、ノートファイルが作られてすぐ開き、続けて書けます。保存場所は次の順で決まります(プレビューに場所が表示されます)。</p>
+      <ol class="steps">
+        <li><code>#フォルダー名</code> を書いた場合はそのフォルダー</li>
+        <li>今ノート画面で開いているファイルがあれば、そのファイルと同じフォルダー</li>
+        <li>それ以外はノートルートフォルダー</li>
+      </ol>
+      <p>同じ名前のノートがすでにあれば上書きせず、<code>名前 (2)</code> として作ります。</p>
+
+      <h3>クイック入力のキー一覧</h3>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+Q</kbd></td><td>入力バーへ移動</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>保存(既存の項目を選んだ状態ならその項目を開く)</td></tr>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>保存して続けて入力 — いくつも続けて書くとき</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>種類の切り替え(タスク → 予定 → ノート)、グループ・ノートの候補を選ぶ</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>入力した内容を入れたまま詳細入力ウィンドウを開く(繰り返し・ノートの関連付け・説明などを書き足すとき)。既存の項目を選んだ状態なら、その項目の編集ウィンドウ</td></tr>
+        <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>既存の項目を選ぶ</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>候補を閉じる → 入力バーを閉じる(書きかけの文は残る)</td></tr>
+      </table>
+
+      <h3>1日の仕事の流れの例</h3>
+      <table class="keys">
+        <tr><th>場面</th><th>入力</th></tr>
+        <tr><td>朝に予定を入れる</td><td><kbd>Ctrl+Q</kbd> → <code>今日16時 顧客と電話 #顧客オンボーディング</code> → <kbd>Enter</kbd></td></tr>
+        <tr><td>会議中にタスクを書き出す</td><td><code>見積書に返信 !!</code> <kbd>Shift+Enter</kbd> → <code>バナーの文言修正 #ウェブサイト !</code> <kbd>Shift+Enter</kbd> → <code>来週火曜10時 フォローアップ会議</code> <kbd>Enter</kbd></td></tr>
+        <tr><td>議事録を書く</td><td><code>週次議事録 12-14 #ウェブサイト</code> → <kbd>Tab</kbd> <kbd>Tab</kbd>(ノート) → <kbd>Enter</kbd> → 開いたノートにそのまま書く</td></tr>
+        <tr><td>前のことをもう一度探す</td><td><code>見積</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → 編集ウィンドウで日付を変更・完了にする</td></tr>
+      </table>
+      <p>保存した項目は、すぐマトリックス(タスクは重要度・緊急度の枠へ)、カレンダー(予定)、ダッシュボードのプロジェクトタブのボード(グループ別)に表示されます。</p>
+      <div class="callout">最初からグループ・繰り返し・ノートの関連付けまで入れたいなら、<kbd>Ctrl+Shift+N</kbd>(タスク) / <kbd>Ctrl+Shift+A</kbd>(予定)で詳細入力ウィンドウを直接開けます。詳細入力ウィンドウを含むすべてのウィンドウは <kbd>Esc</kbd> で閉じます。</div>
+    </section>
+
+    <section class="doc" id="note">
+      <h2><span class="num">04</span> ノート</h2>
+      <p class="lead">左のファイルツリー + 右のエディターの構成です。ノートのフォルダーがWakeStride全体の構成の中心です。</p>
+      <div class="callout">フォルダーは作られた瞬間に、自動でマトリックス・カレンダーの<strong>グループ</strong>になります — ノートのフォルダー構成のまま予定/タスクを分類し、マトリックスの色タグ・カレンダーのバーの色・ダッシュボードのプロジェクトボードがすべてこのグループをもとに表示されます。</div>
+      <h3>ファイル・フォルダーを作る</h3>
+      <p>クイック入力バーでタイトルを書き、<kbd>Tab</kbd> で<strong>ノート</strong>を選んでもすぐ作れます(<a href="#quick" style="color: var(--accent);">03. クイック入力</a> を参照)。</p>
+      <p>ツリー上の<strong>ファイル</strong> / <strong>フォルダ</strong>ボタンか、右クリックメニューの「新しいファイル」/「新しいフォルダ」を押すと、ツリーの中にすぐ名前を入力する欄ができます。<kbd>Enter</kbd> で確定、<kbd>Esc</kbd> で取り消します。名前の変更も同じようにツリーの中で行います。ファイルやフォルダーをクリックして <kbd>F2</kbd> を押しても名前を変えられます(ファイルは拡張子の前までが選ばれます)。</p>
+      <h3>右クリック(長押し)メニュー</h3>
+      <ul>
+        <li>新しいファイル / 新しいフォルダ</li>
+        <li><strong>新しい図</strong> — 白紙に描いて、そのフォルダーに図のファイルとして保存します。</li>
+        <li>エクスプローラーで開く <em>(Windowsデスクトップのみ)</em></li>
+        <li>名前を変更 (<kbd>F2</kbd>)</li>
+        <li>最上位へ移動 <em>(フォルダーの中にある項目のみ)</em></li>
+        <li>グループの色を変更 / 色をクリア <em>(フォルダーのみ)</em></li>
+        <li><strong>プロジェクトとして分離</strong> <em>(フォルダーのみ)</em> — そのフォルダーと中のノート・タスク・予定を別のプロジェクトに分けます。</li>
+        <li><strong>予定を登録</strong> / <strong>ToDoを登録</strong> — そのフォルダー(またはファイルの親フォルダー)をグループとして選んだ状態で、予定・タスクの登録画面が開きます。ファイルから実行すると、そのファイルが関連ノートとしても自動で設定されます。</li>
+        <li>削除</li>
+      </ul>
+      <figure class="shot shot-narrow">
+        <img src="../images/manual/note-context-menu.png" alt="ノートツリーの右クリックメニュー — 新しいファイル/新しいフォルダ/新しい図/名前を変更/予定を登録/ToDoを登録など" loading="lazy" />
+        <figcaption>フォルダー/ファイルの右クリックメニュー</figcaption>
+      </figure>
+      <h3>キーボードでツリーを操作する</h3>
+      <p><kbd>Ctrl+\</kbd> を押すとツリーが開いてツリーに移動します。矢印キーで動いてフォルダーを開き、<kbd>Enter</kbd> でファイルを開きます。<kbd>Shift</kbd>+矢印キーで複数選ぶと、まとめて開いたり削除したりできます。<kbd>Esc</kbd> を押すとエディターに戻り、<kbd>Ctrl+Shift+\</kbd> でツリーを閉じます。すべてのキーは <a href="#shortcuts" style="color: var(--accent);">12. ショートカット</a> にあります。</p>
+      <p>マウスでも <kbd>Shift</kbd>+クリック、<kbd>Ctrl</kbd>+クリックで複数選んで、まとめてドラッグで移動できます。</p>
+      <h3>エディター</h3>
+      <ul>
+        <li>複数のファイルをタブで同時に開いておけます。<kbd>Ctrl+Tab</kbd> で次のタブ、<kbd>Ctrl+W</kbd> でタブを閉じ、<kbd>Ctrl+S</kbd> で保存。</li>
+        <li>Markdown(.md)ファイルは<strong>ライブ</strong>(整った表示のまま編集)で開き、上の<strong>ライブ | ソース</strong>ボタンか <kbd>Ctrl+E</kbd> で<strong>ソース</strong>(記法を直接入力)モードと切り替えられます。</li>
+        <li>ライブモードのコードブロックは 設定 &gt; エディタ の背景(ライト/ダーク)に合わせて色が変わり、上に言語名が表示されます(表示方法は同じ画面で選びます)。</li>
+        <li>入力を止めて2秒後(または別の画面に移ったとき)、保存していないすべてのタブが自動でバックアップされ、保存せずにアプリを再起動しても最後の作業内容が復元されます。保存していないタブには「変更あり」の印がそのまま残り、<kbd>Ctrl+S</kbd> を押したときにファイルに保存されます。</li>
+        <li>保存していないタブを閉じると<strong>保存 / 保存しない / キャンセル</strong>を聞きます。「保存しない」を選ぶと変更は捨てられ、ファイルは前のまま残ります。</li>
+        <li>PNG・JPGなどの画像ファイルは絵として表示します。テキスト(UTF-8)ファイルでないものは、元のファイルが壊れないよう編集と保存を止めます。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/note.png" alt="ノート画面 — 左のファイルツリーと右のMarkdownソースエディター" loading="lazy" />
+        <figcaption>ファイルツリー + エディター(ライブモード)。上のライブ/ソースボタンで表示方法を切り替えます。</figcaption>
+      </figure>
+      <h3 id="drawing">図を入れる</h3>
+      <ul>
+        <li>エディター上の<strong>図</strong>ボタンを押すと描画ウィンドウが開きます。図形・矢印・文字・手描きを描いて<strong>保存</strong>(<kbd>Ctrl+S</kbd>)すると、カーソルがあった場所に入ります。</li>
+        <li>ノートなしで<strong>図だけ</strong>描くなら、ノートツリー上の<strong>図</strong>ボタンを押します(一番上のフォルダーに保存)。特定のフォルダーに入れるなら、そのフォルダーを右クリックして<strong>新しい図</strong>を選びます。描いたファイルはツリーから開いて<strong>図を編集</strong>で続きを描きます。</li>
+        <li>ライブモードで図を<strong>ダブルクリック</strong>するともう一度編集できます。写真をダブルクリックすると写真の上に描け、元の写真はそのまま残して新しい図として保存します。</li>
+        <li>キャプチャした画面をライブモードに貼り付けると、ノートの横にファイルとして保存されてすぐ表示されます。</li>
+        <li>.txtのノートは図を表示できないため、図のファイル名だけが入ります。図はノートツリーから開いて見ます。</li>
+      </ul>
+      <div class="callout">図はノートと同じフォルダーに <code>ノート名-図1.excalidraw.png</code> のような名前で保存されます。<strong>ノートを別のフォルダーに移すときは、図のファイルも一緒に移してください。</strong></div>
+      <h3>文書の比較</h3>
+      <p>2つの文書のどこが変わったかを、左右に並べて比べます。設定ファイル、SQL、議事録などのバージョン間の違いを確かめるときに便利です。</p>
+      <ol class="steps">
+        <li>比べる基準のファイルを開いた状態で、エディター上の<strong>比較</strong>ボタンを押します。</li>
+        <li>比べる相手を選びます。
+          <ul>
+            <li><strong>開いているタブと比較</strong> — 今開いているほかのタブから選びます。</li>
+            <li><strong>貼り付けたテキストと比較</strong> — 右側が空欄で開き、チャットやメールで受け取った内容などを <kbd>Ctrl+V</kbd> で貼り付けるとすぐ比較されます。</li>
+          </ul>
+        </li>
+        <li><code>比較: A ↔ B</code> という名前の新しいタブが開きます。左が基準のファイル、右が比べる相手です。</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="../images/manual/note-compare-menu.png" alt="比較ボタンのメニュー — 貼り付けたテキストと比較、開いているタブと比較" loading="lazy" />
+        <figcaption>比較ボタンのメニュー</figcaption>
+      </figure>
+      <ul>
+        <li>変わった行と文字が色で表示され、上に<strong>差分 N か所</strong>が出ます。<strong>▲ ▼</strong>ボタンで前/次の差分に移動します。</li>
+        <li><strong>空白を無視</strong>、<strong>大文字小文字を無視</strong>をオンにすると、スペースや大文字・小文字だけが違う部分は差分として数えません。</li>
+        <li>元のタブを編集すると比較画面にもすぐ反映されます。見終わったら比較タブを閉じればよく、元のファイルは変わりません。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/note-compare.png" alt="文書比較の画面 — 2つのファイルを左右に置き、変わった行と文字を色で表示" loading="lazy" />
+        <figcaption>文書の比較 — 左が基準のファイル、右が比べる相手</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc" id="calendar">
+      <h2><span class="num">05</span> カレンダー</h2>
+      <p class="lead">月 / 週の2つの表示があります。</p>
+      <h3>月表示</h3>
+      <ul>
+        <li>日付をクリックすると横(または下)にその日の予定一覧が表示され、一覧の上の<strong>+</strong>ボタンで新しい予定を追加します。<strong>ダブルクリック</strong>すると一覧を通さず、その日付ですぐ予定の登録画面が開きます。</li>
+        <li>10日から13日までのように空いた日付を<strong>ドラッグ</strong>すると、その期間が入った予定の登録画面が開きます。</li>
+        <li>予定のバーを<strong>ドラッグ</strong>して別の日付に置くと、日付がすぐ変わります(複数日の予定は期間の長さを保ったまま丸ごと移動)。時刻(時:分)はそのままです。</li>
+        <li>バーの左端か右端をドラッグすると、期間が伸びたり縮んだりします。</li>
+        <li>予定のバーは所属グループの色で表示され、複数日にわたる予定は1本のバーでつながります。</li>
+        <li>枠に入りきらない予定があると、日付の横に<strong>+2</strong>のように残りの数が出ます。マウスを乗せるとタイトルが見え、押すとその日の予定をすべて見られます。</li>
+        <li>祝日は日付の下に名前の札で自動表示されます。</li>
+        <li>マウスホイールを回すと月が前後に切り替わります。</li>
+        <li>キーボードでは矢印キーで日付を選び、<kbd>Enter</kbd> でその日の予定一覧に入るか新しい予定を作ります。月は <kbd>PageUp</kbd>/<kbd>PageDown</kbd> で切り替えます(週表示も同じ)。すべてのキーは <a href="#shortcuts" style="color: var(--accent);">12. ショートカット</a> にあります。</li>
+        <li>ウィンドウが狭くなると(3分割・カスタムレイアウトなど)、バーの代わりに小さな点に自動で切り替わります。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/calendar-month.png" alt="カレンダーの月表示 — 日付ごとの予定バーと右の1日の予定パネル" loading="lazy" />
+        <figcaption>月表示 — 選んだ日付の予定が右のパネルに表示されます。</figcaption>
+      </figure>
+      <h3>週表示</h3>
+      <ul>
+        <li>時間帯ごとのグリッドで表示され、空いた時間をクリックするとその日付・時間で新しい予定が開きます。</li>
+        <li>空いた時間を上下に<strong>ドラッグ</strong>すると、開始・終了時刻が入った予定の登録画面が開きます(15分単位)。隣の日付まで続けてドラッグすることもできます。</li>
+        <li>予定をドラッグすると日付と時間が一緒に変わり、下端をドラッグすると終了時刻が変わります。</li>
+        <li>上の曜日や<strong>終日</strong>の行をドラッグすると、複数日の予定を入れられます。時間を決めていない予定も終日の行に表示されます。</li>
+        <li>今の時刻が赤い線で表示され、画面を開くと今の時間帯まで自動でスクロールします。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/calendar-week.png" alt="カレンダーの週表示 — 時間帯ごとのグリッドに予定が並んだところ" loading="lazy" />
+        <figcaption>週表示 — 時間単位で予定を確認します。</figcaption>
+      </figure>
+      <div class="callout"><strong>参考:</strong> ドラッグ中に <kbd>Esc</kbd> を押すと取り消されます。デスクトップウィジェットの中のカレンダーではドラッグできないことがあります — そのときは項目をクリックして、編集画面で日付を変えてください。</div>
+
+      <h3>繰り返しの予定</h3>
+      <p>予定の登録/編集画面の<strong>繰り返し</strong>で 毎日 / 毎週 / 毎月 / 毎年 のどれかを選ぶと、カレンダーの該当する日付ごとに自動で表示されます。</p>
+      <ul>
+        <li><strong>毎週</strong> — 繰り返す曜日を複数選べます(例: 毎週 火・木)。</li>
+        <li><strong>毎月 / 毎年</strong> — 2つの方法から選びます: <strong>日付で固定</strong>(例: 毎月29日 — その日がない月は飛ばす)、または<strong>曜日で</strong>(例: 毎月第2土曜日 — 翌月の実際の第2土曜日に表示)。</li>
+        <li><strong>繰り返しの終了日</strong> — その日までだけ表示されます。空けておくとずっと繰り返します。</li>
+        <li><strong>除外した日付</strong> — 休暇のように飛ばす日付を複数追加できます。日付の横の × を押して保存すると、また表示されます。</li>
+      </ul>
+      <p>カレンダーで繰り返しの予定を削除すると、どう消すかを選びます。</p>
+      <ul>
+        <li><strong>この日付のみ削除</strong> — その日だけ抜けます(除外した日付に追加されます)。</li>
+        <li><strong>この日付から終了</strong> — 過去の予定は残り、その日からは表示されません。続けていたことが終わったときに使ってください。</li>
+        <li><strong>すべての日付を削除</strong> — 過去の予定まですべて消します。</li>
+      </ul>
+      <div class="callout"><strong>参考:</strong> 繰り返しの予定は元の項目1つで管理されます — カレンダーに並んだ項目のどの日付を押しても、いつも同じ元の編集画面が開き、ここで変えた内容は繰り返し全体に適用されます。1つの日付だけ日付や時間を変えるには、カレンダーでその予定をドラッグしてから<strong>この日付だけ変更</strong>を選んでください。その日の予定が繰り返しから外れて別に保存されるので、そのあとは内容もその日だけ変えられます。</div>
+    </section>
+
+    <section class="doc" id="matrix">
+      <h2><span class="num">06</span> マトリックス</h2>
+      <p class="lead">アイゼンハワー・マトリックス — 重要度と緊急度でタスクを4つの枠に分けて見ます。</p>
+      <figure class="shot">
+        <img src="../images/manual/matrix.png" alt="マトリックス画面 — 4つの枠にタスクが色タグと一緒に整理されたところ" loading="lazy" />
+        <figcaption>重要度・緊急度の4象限。タイトルの前の色タグが所属グループを表します。</figcaption>
+      </figure>
+      <ul>
+        <li><strong>重要&amp;緊急</strong> / <strong>重要だが緊急ではない</strong> / <strong>緊急だが重要ではない</strong> / <strong>重要でも緊急でもない</strong> の4つの枠があります。</li>
+        <li>各枠の右上の<strong>+</strong>ボタンで、その枠に合うタスクをすぐ追加します。クイック入力バーで <code>!</code>(重要) / <code>!!</code>(緊急) / <code>!!!</code>(両方)を付けて書いても、その枠に入ります。</li>
+        <li>チェックボックスを押すと完了になります。完了しても<strong>3秒間</strong>は画面に残ってから消えます(取り消す余裕のため) — 消えたあともデータがなくなったわけではなく、日付のあるタスクは <a href="#dashboard" style="color: var(--accent);">ダッシュボード &gt; プロジェクト</a> のボードに取り消し線付きで表示され続け、終えたタスクはすべて<strong>振り返り</strong>の<strong>完了したタスクを表示</strong>でまた探せます。</li>
+        <li>項目のタイトルの前に色タグが付いていれば、その項目が属するグループ(ふつうはノートのフォルダー)を表します。</li>
+        <li>項目に関連付けたノートがあれば小さなノートのアイコンが付き、クリックするとすぐそのノートに移動します。</li>
+        <li>チェックボックスではなく項目そのものをクリックすると、編集画面が開きます。</li>
+      </ul>
+      <h3>チェックリスト表示</h3>
+      <p>右上の<strong>マトリックス | チェックリスト</strong>ボタンで表示を切り替えられます。チェックリストは4つの枠の代わりに、タスクを1列の一覧で表示します。</p>
+      <ul>
+        <li>順番は<strong>重要&amp;緊急 → 緊急 → 重要 → どちらでもない</strong>です。</li>
+        <li>各タスクの左の色のブロックが、どの枠(象限)に属するかを表します — 赤(重要&amp;緊急)、黄(緊急)、青(重要)、灰色(どちらでもない)。色のブロックのどこを押してもチェックされます。</li>
+        <li>完了にする、編集画面を開く、関連ノートに移動するのは、マトリックス表示とまったく同じように動きます。</li>
+        <li>最後に選んだ表示は、次に起動したときもそのまま残ります。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/matrix-checklist.png" alt="マトリックスのチェックリスト表示 — 象限の色ブロックが付いた1列のタスク一覧" loading="lazy" />
+        <figcaption>チェックリスト表示 — 重要&amp;緊急 → 緊急 → 重要 → どちらでもない の順</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc" id="dashboard">
+      <h2><span class="num">07</span> ダッシュボード</h2>
+      <p class="lead">振り返りタブ(<kbd>R</kbd>)とプロジェクトタブ(<kbd>P</kbd>)に分かれます。サイドバーで選んだプロジェクトだけを見るか、<strong>すべて</strong>をまとめて見られます。</p>
+      <h3>振り返り</h3>
+      <p>1週間とその週が属する月を1つの画面で振り返ります。上の矢印(<kbd>PageUp</kbd> / <kbd>PageDown</kbd>)で前の週を見られ、週を移すと月も一緒に変わります。週は月曜日から日曜日までです。</p>
+      <ul>
+        <li><strong>アプリ使用</strong> — 直近1年間、1日にアプリを使った時間をマスの色で表示します。マスにマウスを乗せると、その日の使用時間と完了したタスクの数が出ます。ウィンドウが狭いときは、今月の使用日数・1日の平均などの数字はタイトル横の ⓘ アイコンの中に入ります。</li>
+        <li><strong>グループのバランス</strong> — 一番上のグループごとに、今月の完了率(締め切りが過ぎたタスクのうち完了した割合)を先月と比べて表示し、大きく下がったグループを知らせます。</li>
+        <li><strong>タスク</strong> — 左はマトリックスの枠ごとの残りタスク数(押すとマトリックスへ)、右は今週までが締め切りなのに終わっていないタスクです。その場でチェックするか、<strong>来週へ</strong>(来週の同じ曜日)で移せます。一番下の<strong>完了したタスクを表示</strong>を押すと、終えたタスクがグループごとに、最近終えたものから完了日と一緒に表示されます。週・月・すべてから選べ、チェックを外すとまたタスクに戻ります。</li>
+        <li><strong>今週 / 今月</strong> — 完了、期限内、未完了、延期を先週・先月と比べ、曜日別・週別の棒で表示します。期限内は終了日時までに終えたタスクの割合で、繰り返しのタスクは計算から外します。</li>
+        <li><strong>流れ</strong> — その週(または月)が締め切りだったタスクが延期されたか、結局期限内に終えたか・遅れて終えたか・まだ残っているかを1枚の図で表示します。線にマウスを乗せると、該当するタスクが出ます。</li>
+        <li><strong>振り返りノート</strong> — 完了したこと・延期したこと・終わらなかったことが自動でまとめられ、<strong>感じたこと</strong>だけを書いて<strong>ノートに保存</strong>すると、ノートフォルダー(プロジェクトを選んでいればそのプロジェクトのフォルダー)の <code>振り返り</code> フォルダーに週間・月間ノートとして残ります。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/dashboard-review.png" alt="ダッシュボードの振り返り — アプリ使用のマス、グループのバランス、タスク、振り返りノート" loading="lazy" />
+        <figcaption>振り返りタブ</figcaption>
+      </figure>
+      <h3>プロジェクト</h3>
+      <p><strong>締め切りのあるプロジェクト</strong>は、カードの上に進み具合が表示されます。バーは終えたタスクの割合で、バーの上の縦線は今日までに過ぎた期間です。今のペースでいつごろ終わるかを計算して、<strong>順調 / 少し遅れ / 遅れ気味 / 締め切り超過</strong>で知らせます。</p>
+      <ul>
+        <li>カードを開くと、<strong>計画と実績</strong>のグラフ(終えたタスクの累計、点線は計画)、<strong>遅れの原因になったタスク</strong>(何度も延期したか締め切りを過ぎたタスク)、そのプロジェクトのボードが表示されます。</li>
+        <li><strong>中間チェックノート</strong>は、進み具合と残りの作業を書き込んだノートを <code>振り返り</code> フォルダーに作って開きます。<strong>完了にする</strong>はプロジェクトを完了したプロジェクトに移し、まとめのノートを開きます(あとで<strong>再開</strong>で戻せます)。</li>
+        <li><strong>完了したプロジェクト</strong>は一番下に集まります。開くと完了した日を基準にしたグラフとボードを見られ、この画面では見るだけです。編集するには<strong>再開</strong>を押します。</li>
+        <li><strong>締め切りのないプロジェクト</strong>は「継続中の仕事」として、今週・今月に終えた数と残りの作業だけを表示します。<strong>期間を決める</strong>を押すと 設定 &gt; プロジェクト が開きます。</li>
+      </ul>
+      <p><strong>ボード</strong>は一番上の日付の行1本に、グループ(ノートのフォルダー)とサブグループが字下げした行で続き、その月の予定・タスクが日付のバーで表示されます。グループの行の細いバーはそのグループの作業がいつからいつまでかを示すので、折りたたんでも期間が見えます。予定に付いたタスクがあればバーを押して一覧を開け、繰り返しの予定は行う日ごとにマスが表示されます。同じグループで名前が同じ予定(またはタスク)は、別に登録していても<strong>有給 ×4</strong>のように1行にまとまり、名前を押すと日付を選んで開けます。日付が重なるものだけが次の行に出ます。<strong>月 / 全期間</strong>(<kbd>V</kbd>)でプロジェクト全体を1画面で見ることもできます。</p>
+      <p>タスク・予定の日付を後ろにずらした場合は、編集ウィンドウの日付の下に<strong>日付を2回延期しました</strong>のように表示され、押すといつどの日付に変えたかを見られます。</p>
+      <figure class="shot">
+        <img src="../images/manual/dashboard-projects.png" alt="ダッシュボードのプロジェクト — 進み具合、計画と実績のグラフ、プロジェクトボード" loading="lazy" />
+        <figcaption>プロジェクトタブ — 締め切りのあるプロジェクトの進み具合とボード</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc" id="vault">
+      <h2><span class="num">08</span> パスワード管理</h2>
+      <p class="lead">サーバー・サイトのログイン情報(名前、URL、IP、ポート、ID、パスワード、備考)を1か所にまとめて管理します。最初はオフで、<strong>設定 &gt; タブメニュー</strong>で<strong>使用</strong>に変えるとサイドバーに鍵のアイコンが出ます(すでに使っていた人はオンのままです)。</p>
+      <h3>マスターパスワード</h3>
+      <ul>
+        <li>初めて開くと<strong>マスターパスワード</strong>を決めます(6文字以上、2回入力)。その後は、この画面に入るたびにマスターパスワードを入力すると開きます。</li>
+        <li>別の画面に移ると自動でまたロックされます。右上の錠前ボタンですぐロックすることもできます。</li>
+        <li>鍵のボタンでマスターパスワードを変えられます(今のパスワードを確認してから変更)。デバイス同期で保管庫を同期している場合は、ほかのPCも次から新しいパスワードで開きます。</li>
+        <li>マスターパスワードはワークスペースごとに決めます。デバイス同期で保管庫を同期すると、ペアのPC同士が同じマスターパスワードを使います(<a href="#sync-vault" style="color: var(--accent);">14. 複数のデバイスで使う</a>)。</li>
+      </ul>
+      <figure class="shot shot-narrow">
+        <img src="../images/manual/vault-lock.png" alt="パスワード管理の最初の画面 — マスターパスワードを決めるウィンドウ" loading="lazy" />
+        <figcaption>初めて開いたとき — マスターパスワードを決める</figcaption>
+      </figure>
+      <div class="callout">保存した内容はすべてマスターパスワードで<strong>暗号化</strong>して保存されるので、誰かがデータファイルやバックアップファイルを開いても中身はわかりません。その代わり、<strong>マスターパスワードを忘れると、保存した内容を復元する方法はありません。</strong>下のExcelエクスポートで別にバックアップしておいてください。<br />v0.9.3に上げたあと初めて開くとき、保管庫が新しい方式に1回変わります。パスワードはそのままで、変わる前に自動でバックアップします。変わった保管庫は、それより前のバージョンのアプリでは開けません。</div>
+      <h3>一覧と詳細画面</h3>
+      <ul>
+        <li>一覧ではパスワードが常に <code>●●●●●●●●</code> で隠されます(パスワードの長さもわかりません)。</li>
+        <li>ID・パスワードの横のコピーボタンを押すと、画面に表示せずにそのままコピーされます。</li>
+        <li>上の検索欄で名前・URL・IP・ID・備考から探せます(パスワードは検索対象外)。一覧は名前順です。</li>
+        <li><strong>追加</strong>ボタンで新しい項目を作り、行を押すと詳細画面が開きます。パスワードは詳細画面でだけそのまま表示され、ここで編集・削除できます。</li>
+        <li><strong>追加の項目</strong> — 基本の項目のほかに必要な項目(例: 登録メールアドレス、携帯番号、秘密の質問の答え)を<strong>設定 &gt; タブメニュー</strong>で作れます。一覧右上の項目設定ボタン(線と+の形)を押しても同じ場所が開きます。名前の変更・上下の並べ替え・削除もここで行います。追加した項目は一覧の表には出ず、行を押して開く<strong>詳細画面</strong>とExcelファイルに出ます。値はほかの項目と同じく暗号化され、項目を削除してもすでに入力した値は消えず、画面から見えなくなるだけです。</li>
+        <li>IPはネットワーク設定の画面のように、点があらかじめ入った4つの欄で入力します。数字を3桁打つか点(<kbd>.</kbd>)を押すと次の欄に移り、空の欄で <kbd>Backspace</kbd> を押すと前の欄に戻ります。<code>10.0.1.21</code> のようにIP全体を貼り付けると、4つの欄に分かれて入ります。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/manual/vault-list.png" alt="パスワード管理の一覧 — パスワードを隠した表とExcelメニュー" loading="lazy" />
+        <figcaption>一覧画面 — Excelボタンにマウスを乗せるとメニューが開きます</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../images/manual/vault-detail.png" alt="パスワードの詳細画面 — 点の入ったIP入力欄とコピーボタン" loading="lazy" />
+        <figcaption>詳細(編集)画面</figcaption>
+      </figure>
+      <h3>Excelで登録・バックアップする</h3>
+      <p>右上の<strong>Excel</strong>ボタンにマウスを乗せると(またはクリックすると)メニューが開きます。</p>
+      <ul>
+        <li><strong>入力用テンプレートを保存</strong> — 取り込み用の空のExcelファイルを保存します(追加の項目があればその列も入っています)。1枚目のシートの2行目から、1行に1つずつ書けば大丈夫です。2枚目のシートに書き方と例があります。</li>
+        <li><strong>Excelから取り込む</strong> — 書いたファイル(<code>.xlsx</code>/<code>.xls</code>)を読み込んで、まとめて登録します。追加する前にいくつ追加するかの確認ウィンドウが出て、まったく同じ項目がすでにあればその行は飛ばします。</li>
+        <li><strong>Excelに書き出す</strong> — 今の一覧全体をExcelファイルに保存します。バックアップや別のデバイスへの移行に使ってください。</li>
+      </ul>
+      <div class="callout">入力用テンプレートと書き出したファイルには、パスワードが<strong>暗号化されていない状態で</strong>入ります。取り込みが終わったテンプレートは削除し、書き出したバックアップファイルは安全な場所に保管してください。</div>
+    </section>
+
+    <section class="doc" id="widget">
+      <h2><span class="num">09</span> デスクトップウィジェット</h2>
+      <p class="lead">デスクトップのアイコンの間に実際に貼り付くウィジェットです。常に一番後ろに置かれ、ほかのウィンドウの上に重なって出ることはありません。</p>
+      <ul>
+        <li>設定 &gt; 一般 &gt; デスクトップウィジェット で<strong>ウィジェットを開く/閉じる</strong>を押します。</li>
+        <li><strong>表示する内容</strong>を カレンダーだけ / マトリックスだけ / 両方 から選びます。</li>
+        <li><strong>不透明度</strong>を20〜100%の間でスライダーで調整します。</li>
+        <li>位置・大きさは同じ設定画面のX/Y/幅/高さの値で調整します(「現在の値を読み込む」で今の位置を入れてから少しずつ直すと楽です)。</li>
+        <li>カレンダー・マトリックスで予定/タスクを変えると、ウィジェットにもすぐ反映されます。設定 &gt; 外観 のテーマ(ライト/ダーク)とアクセントカラーもウィジェットにすぐ適用されます。</li>
+      </ul>
+      <figure class="shot">
+        <img src="../images/widget-dark.png" alt="デスクトップに貼り付いたWakeStrideのウィジェット — カレンダーとマトリックス" loading="lazy" />
+        <figcaption>デスクトップのアイコンの間に置かれたウィジェット — 下がクイック入力バー</figcaption>
+      </figure>
+      <h3>ウィジェットから直接入力する</h3>
+      <p>ウィジェットの下にも、メインウィンドウと同じ<strong>クイック入力バー</strong>があります。欄をクリックするか、ウィジェットをクリックした状態で <kbd>Ctrl+Q</kbd> を押し、1行で書いて <kbd>Enter</kbd> で保存します。入力ルールとキーは <a href="#quick" style="color: var(--accent);">03. クイック入力</a> と同じです。</p>
+      <p>ウィジェットで作ったノートや、検索結果から開いたノートはメインウィンドウで開きます。</p>
+      <div class="callout">ウィジェットには枠や閉じるボタンがありません。オン・オフと位置の調整はすべて設定画面で行います。(デスクトップ専用の機能です。)</div>
+    </section>
+
+    <section class="doc" id="layout">
+      <h2><span class="num">10</span> 画面配置</h2>
+      <p class="lead">設定 &gt; タブメニュー で<strong>カスタム画面</strong>を<strong>使用</strong>に変えてから選びます。未使用なら、一度に1つの画面だけを見る単一画面です。</p>
+      <ul>
+        <li><strong>単一画面</strong> — 一度に1つの画面だけを表示します(初期設定)。</li>
+        <li><strong>3分割</strong> — ウィンドウが横に広いとき、ノートを左に、カレンダー・マトリックスを右の上/下に同時に表示します。</li>
+        <li><strong>カスタム</strong> — ノート/カレンダー/マトリックス/1日/今週 から好きな画面を自分で配置し、大きさを決められます。実際の画面でも境界線をドラッグして大きさを調整し直せます。(デスクトップ専用)</li>
+      </ul>
+      <p>3分割・カスタムのときはサイドバーに<strong>組み合わせ表示</strong>のアイコンが追加で出て、<kbd>Ctrl+5</kbd> でも切り替わります — 分割された画面と、選んだ1つの画面をいっぱいに広げた表示を行き来します。サイドバーのノート・カレンダー・マトリックスのアイコンを押すと、その画面だけが大きく開きます。</p>
+    </section>
+
+    <section class="doc" id="settings">
+      <h2><span class="num">11</span> 設定</h2>
+      <p class="lead">11のタブに分かれています。</p>
+      <figure class="shot">
+        <img src="../images/manual/settings-general.png" alt="設定画面 — 左にタブの一覧、右に一般タブの内容" loading="lazy" />
+        <figcaption>設定 &gt; 一般 タブ</figcaption>
+      </figure>
+      <table class="keys">
+        <tr><th>タブ</th><th>内容</th></tr>
+        <tr><td>一般</td><td>言語、起動画面、新しいノートの既定の拡張子、デスクトップウィジェットのオン/オフ・内容・不透明度・位置</td></tr>
+        <tr><td>タブメニュー</td><td>地図・パスワード管理・カスタム画面の使用/未使用と付随する設定(地図に表示するもの、待機画面、パスワードの追加項目など)</td></tr>
+        <tr><td>ワークスペース</td><td>ワークスペースの追加・切り替え・名前の変更・削除、ノートの保存フォルダー、フォルダー↔グループの同期(<a href="#workspace-vs-project" style="color: var(--accent);">プロジェクトとの違い</a>)</td></tr>
+        <tr><td>プロジェクト</td><td>プロジェクトの作成・編集・完了・保管・削除、このPCのノートフォルダーの指定</td></tr>
+        <tr><td>外観</td><td>テーマ(ライト/ダーク)、アクセントカラー、角の形</td></tr>
+        <tr><td>エディター</td><td>フォント、背景、カラーテーマ、Markdownの表示スタイル全般</td></tr>
+        <tr><td>ショートカット</td><td>すべてのショートカットの一覧(読み取り専用) — クイック入力のキーと入力ルールもここにあります</td></tr>
+        <tr><td>バックアップ・ゴミ箱</td><td>データの自動バックアップ、バックアップフォルダー、復元、削除したタスク・予定の復元</td></tr>
+        <tr><td>デバイス同期</td><td>サーバーなしで自分のPC同士を同期 — オンにする、ペアリング、ノートの同期方法を選ぶ(<a href="#sync" style="color: var(--accent);">14. 複数のデバイスで使う</a>)</td></tr>
+        <tr><td>詳細</td><td>タスク/予定/グループ/全データの初期化(消す前に自動でバックアップ)</td></tr>
+        <tr><td>情報</td><td>バージョン、アップデートの確認、機能ガイドをもう一度見る、フィードバック、オープンソースライセンス</td></tr>
+      </table>
+      <figure class="shot">
+        <img src="../images/manual/settings-tabs.png" alt="設定のタブメニュー — 地図とパスワード管理を使用にしたところ、下に地図に表示するものと待機画面の設定" loading="lazy" />
+        <figcaption>タブメニュー — 使う画面をオンにすると、その画面の詳しい設定がすぐ下に出ます</figcaption>
+      </figure>
+      <div class="shot-row">
+        <figure class="shot">
+          <img src="../images/manual/settings-appearance.png" alt="設定の外観タブ — テーマ、アクセントカラー、角" loading="lazy" />
+          <figcaption>外観タブ</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../images/manual/settings-shortcuts.png" alt="設定のショートカットタブ — 全体のショートカットとクイック入力のキーの一覧" loading="lazy" />
+          <figcaption>ショートカットタブ</figcaption>
+        </figure>
+      </div>
+      <figure class="shot shot-narrow">
+        <img src="../images/manual/settings-about.png" alt="設定の情報タブ — バージョン、アップデートの確認、保存容量、機能ガイド" loading="lazy" />
+        <figcaption>情報タブ — バージョンと保存容量</figcaption>
+      </figure>
+      <h3 id="backup">バックアップと復元</h3>
+      <figure class="shot">
+        <img src="../images/manual/settings-backup.png" alt="設定のバックアップ・ゴミ箱タブ — 自動バックアップ、バックアップフォルダー、復元の一覧、ゴミ箱" loading="lazy" />
+        <figcaption>バックアップ・ゴミ箱タブ</figcaption>
+      </figure>
+      <ul>
+        <li>タスク・予定・グループ・プロジェクト・パスワード・設定が1日1回自動でバックアップされます。直近の14個と毎月1個が残り、<strong>今すぐバックアップ</strong>で自分で作ったバックアップは削除するまで残ります。</li>
+        <li>最初はこのPCのアプリフォルダーに保存されます。ディスクが壊れるとバックアップも一緒になくなるので、別のドライブやUSBに<strong>バックアップフォルダー</strong>を変えておくとより安全です。</li>
+        <li>一覧で<strong>復元</strong>を押すと、バックアップと今のデータの件数を比べて表示し、確認を取ります。変える前の状態も自動でバックアップします。</li>
+        <li>新しいPCに移った場合は、バックアップファイルを自分で選んで復元できます。</li>
+      </ul>
+      <div class="callout"><strong>ノートと図はこのバックアップに入りません。</strong>ノートのフォルダーにある普通のファイルなので、大事なノートはフォルダーを別にコピーしておいてください。</div>
+      <h3 id="trash">ゴミ箱</h3>
+      <p>削除したタスク・予定を元の場所に戻します。元のグループがなくなっていれば、グループなしで戻ります。詳細タブの初期化で消したものはゴミ箱にないので、バックアップから復元してください。</p>
+    </section>
+
+    <section class="doc" id="shortcuts">
+      <h2><span class="num">12</span> ショートカット</h2>
+      <div class="callout"><strong>macOSの場合:</strong> 下のすべての <kbd>Ctrl</kbd> の組み合わせは、macOSでは <kbd>Cmd</kbd> キーで同じように動きます(物理的なCtrlキーもそのまま動きます)。ただしクイック入力の <kbd>Ctrl+Q</kbd> は、<kbd>Cmd+Q</kbd> がアプリの終了なので、macOSでも <kbd>Control+Q</kbd> で押します。そのほかmacOSで違うキーは、置換 <kbd>⌥⌘F</kbd>、やり直し <kbd>⇧⌘Z</kbd>、単語単位の移動 <kbd>⌥←/→</kbd>、削除 <kbd>⌘⌫</kbd>、タブの移動 <kbd>⌃Tab</kbd>、ノートツリーで離れた項目を選ぶ <kbd>⌘↑/↓</kbd> のあと <kbd>Space</kbd>、<kbd>PageUp</kbd> / <kbd>PageDown</kbd> は <kbd>fn↑</kbd> / <kbd>fn↓</kbd> です。</div>
+      <h3>全体</h3>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+Q</kbd></td><td>クイック入力バーへ移動</td></tr>
+        <tr><td><kbd>Ctrl+N</kbd></td><td>新しいノート(ノート画面に移って名前の入力欄を出す)</td></tr>
+        <tr><td><kbd>Ctrl+\</kbd></td><td>ノートツリーを開く / ツリーへ移動</td></tr>
+        <tr><td><kbd>Ctrl+,</kbd></td><td>設定を開く</td></tr>
+        <tr><td><kbd>Ctrl+Shift+N</kbd></td><td>新しいタスクの詳細入力</td></tr>
+        <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>新しい予定の詳細入力</td></tr>
+        <tr><td><kbd>Ctrl+Shift+P</kbd></td><td>プロジェクトの切り替え</td></tr>
+        <tr><td><kbd>Ctrl+1</kbd></td><td>ノートへ切り替え</td></tr>
+        <tr><td><kbd>Ctrl+2</kbd></td><td>カレンダーへ切り替え</td></tr>
+        <tr><td><kbd>Ctrl+3</kbd></td><td>マトリックスへ切り替え</td></tr>
+        <tr><td><kbd>Ctrl+4</kbd></td><td>ダッシュボードへ切り替え</td></tr>
+        <tr><td><kbd>Ctrl+5</kbd></td><td>組み合わせ表示へ切り替え(3分割・カスタムのときのみ)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>開いているウィンドウを閉じる(重なっていれば一番上から)</td></tr>
+      </table>
+      <h3>クイック入力</h3>
+      <table class="keys">
+        <tr><td><kbd>Enter</kbd></td><td>保存(既存の項目を選んだ状態ならその項目を開く)</td></tr>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>保存して続けて入力</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>種類の切り替え(タスク → 予定 → ノート) / グループの候補を選ぶ</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>詳細入力ウィンドウで続ける(選んだタスク・予定は編集ウィンドウ)</td></tr>
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>既存の項目を選ぶ</td></tr>
+      </table>
+      <h3>ノート画面</h3>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+S</kbd></td><td>保存</td></tr>
+        <tr><td><kbd>Ctrl+W</kbd></td><td>今のタブを閉じる</td></tr>
+        <tr><td><kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd></td><td>次/前のタブ</td></tr>
+        <tr><td><kbd>Ctrl+Shift+\</kbd></td><td>ノートツリーを閉じる</td></tr>
+        <tr><td><kbd>Ctrl+E</kbd></td><td>ライブ/ソースの切り替え(.mdのみ)</td></tr>
+        <tr><td><kbd>Ctrl++</kbd> / <kbd>Ctrl+-</kbd> / <kbd>Ctrl+0</kbd></td><td>文字を大きく / 小さく / 元に戻す</td></tr>
+      </table>
+      <h3>ノートツリー</h3>
+      <p><kbd>Ctrl+\</kbd> でツリーに入った状態で使います。韓国語キーボードでは <kbd>\</kbd> が <kbd>₩</kbd> キーです。</p>
+      <table class="keys">
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>上/下へ移動</td></tr>
+        <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>フォルダーを開く / 閉じる</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>開く(複数選ぶとすべてタブで開く)</td></tr>
+        <tr><td><kbd>Shift+↑</kbd> / <kbd>Shift+↓</kbd></td><td>続けて複数選ぶ</td></tr>
+        <tr><td><kbd>Ctrl+↑</kbd> / <kbd>Ctrl+↓</kbd> のあと <kbd>Ctrl+Space</kbd></td><td>離れた項目を選ぶ</td></tr>
+        <tr><td><kbd>Ctrl+A</kbd></td><td>すべて選択</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>名前を変更</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>削除(確認ウィンドウが出ます)</td></tr>
+        <tr><td><kbd>Ctrl+X</kbd> → <kbd>Ctrl+V</kbd></td><td>切り取って別のフォルダーへ移動</td></tr>
+        <tr><td><kbd>Shift+F10</kbd></td><td>右クリックメニューを開く(矢印キーで選んで <kbd>Enter</kbd>)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>エディターに戻る</td></tr>
+      </table>
+      <h3>カレンダー画面</h3>
+      <table class="keys">
+        <tr><td><kbd>T</kbd></td><td>今日へ移動</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>日付の移動(週表示は曜日・時間の移動)</td></tr>
+        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>前/次の期間</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>月: その日の予定一覧へ、もう一度押すと予定を開く / 週: 予定を開く(なければ新しい予定)</td></tr>
+        <tr><td><kbd>N</kbd></td><td>選択した日付に新しい予定</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>予定を削除</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>予定一覧からカレンダーへ</td></tr>
+        <tr><td><kbd>M</kbd></td><td>月表示</td></tr>
+        <tr><td><kbd>W</kbd></td><td>週表示</td></tr>
+      </table>
+      <h3>マトリックス画面</h3>
+      <table class="keys">
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>タスク / 枠の移動</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>開く(空の枠なら新しいタスク)</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>完了チェック</td></tr>
+        <tr><td><kbd>N</kbd></td><td>この枠に新しいタスク</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>削除</td></tr>
+      </table>
+      <h3>ダッシュボード</h3>
+      <table class="keys">
+        <tr><td><kbd>R</kbd> / <kbd>P</kbd></td><td>振り返り / プロジェクト タブ</td></tr>
+        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>振り返り: 前の週 / 次の週</td></tr>
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>ボード: 上/下へ移動</td></tr>
+        <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>グループを開く / 閉じる</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>開く(グループは開く / 閉じる)</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>所属するタスク / ノートファイルの一覧を開く</td></tr>
+        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>ボード: 前の月 / 次の月</td></tr>
+        <tr><td><kbd>V</kbd></td><td>ボード: 月表示 / 全期間表示</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>削除</td></tr>
+      </table>
+      <h3>パスワード一覧</h3>
+      <table class="keys">
+        <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>上/下へ移動</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>詳細を開く</td></tr>
+        <tr><td><kbd>Ctrl+C</kbd></td><td>パスワードをコピー</td></tr>
+        <tr><td><kbd>Ctrl+B</kbd></td><td>IDをコピー</td></tr>
+        <tr><td><kbd>Ctrl+F</kbd></td><td>検索(<kbd>↓</kbd> で一覧へ移動)</td></tr>
+        <tr><td><kbd>N</kbd></td><td>新しく追加</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>削除(確認ウィンドウが出ます)</td></tr>
+      </table>
+      <h3>ノートエディター</h3>
+      <p>文字を書くキーはWindowsのメモ帳と同じです。</p>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>元に戻す / やり直し</td></tr>
+        <tr><td><kbd>Ctrl+F</kbd> / <kbd>F3</kbd> / <kbd>Shift+F3</kbd></td><td>検索 / 次を検索 / 前を検索</td></tr>
+        <tr><td><kbd>Ctrl+H</kbd></td><td>置換</td></tr>
+        <tr><td><kbd>Ctrl+G</kbd></td><td>行番号へ移動</td></tr>
+        <tr><td><kbd>F5</kbd></td><td>現在の時刻・日付を入れる</td></tr>
+        <tr><td><kbd>Ctrl+←</kbd> / <kbd>Ctrl+→</kbd></td><td>単語単位の移動(<kbd>Shift</kbd> を一緒に押すと選択)</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>インデント / インデント解除</td></tr>
+        <tr><td><kbd>Ctrl+B</kbd> / <kbd>Ctrl+I</kbd></td><td>太字 / 斜体</td></tr>
+      </table>
+      <p>メモ帳にない便利な機能:</p>
+      <table class="keys">
+        <tr><td><kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd></td><td>行を上/下へ移動</td></tr>
+        <tr><td><kbd>Ctrl+Alt+↑</kbd> / <kbd>Ctrl+Alt+↓</kbd></td><td>行を上/下へコピー</td></tr>
+        <tr><td><kbd>Ctrl+Shift+K</kbd></td><td>行を削除</td></tr>
+        <tr><td><kbd>Ctrl+D</kbd> / <kbd>Ctrl+Shift+L</kbd></td><td>同じ単語の次のもの / すべてを選択(複数の場所を同時に編集)</td></tr>
+        <tr><td><kbd>Shift+Alt+↑</kbd> / <kbd>Shift+Alt+↓</kbd></td><td>上/下の行にカーソルを追加 — 選択した文字があれば、その列をブロックに広げる</td></tr>
+        <tr><td><kbd>Shift+Alt+←</kbd> / <kbd>Shift+Alt+→</kbd></td><td>ブロック(縦)選択の幅を広げる/狭める — 複数行の同じ列だけをつかんで一度に消したり直したりするとき</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>複数のカーソルを1つに</td></tr>
+      </table>
+      <p style="font-size: 0.8rem;">この表はアプリの<strong>設定 &gt; ショートカット</strong>画面と同じです。</p>
+    </section>
+
+    <section class="doc" id="map">
+      <h2><span class="num">13</span> 地図と待機画面</h2>
+      <p class="lead">世界全体から市区町村まで見られる地図と、使わないときに表示しておく世界地図の時計です。インターネットなしで使えます。</p>
+      <h3>地図をオンにする</h3>
+      <p>最初はオフです。<strong>設定 &gt; タブメニュー</strong>で地図を<strong>使用</strong>に変えると、サイドバーに地図のアイコンが出ます。</p>
+      <figure class="shot">
+        <img src="../images/manual/map.png" alt="世界地図に今の昼と夜、街の明かりをオンにしたところ — 左上の検索欄、拡大・昼夜・明かり・道路・大きく表示ボタン、右の予定・タスク一覧" loading="lazy" />
+        <figcaption>世界全体の表示 — 昼と夜、街の明かりをオンにしたところ</figcaption>
+      </figure>
+      <ul>
+        <li>マウスホイールで拡大し、ドラッグで動かします。拡大すると、国から都道府県、市区町村の順に分かれて表示されます。</li>
+        <li><kbd>Ctrl+F</kbd> で地域を探します。「渋谷」「Shibuya」「시부야」のどれで書いてもよく、「釜山 中区」のように上の地域と一緒に書いても大丈夫です。</li>
+        <li>右の太陽・月ボタンは今の昼と夜を、電球ボタンは夜の地域の街の明かりをオン・オフします。</li>
+        <li>拡大すると主要な道路(オレンジは高速道路)と航路(青い点線)が見えます。電球の下の道路ボタンでオン・オフします。大きな道路だけの地図なので、道案内用ではありません。</li>
+      </ul>
+      <div class="callout">海外の市区町村の韓国語・日本語の名前の多くは、定まった訳がないため読みどおりに書いたものです。実際に使われている表記と少し違うことがあります。</div>
+      <h3>待機画面</h3>
+      <figure class="shot">
+        <img src="../images/manual/standby.png" alt="待機画面 — 左上の時計、右上の世界の時刻、昼夜と街の明かりが見える世界地図" loading="lazy" />
+        <figcaption>マウスを動かすと、下にボタンが出てから消えます</figcaption>
+      </figure>
+      <ul>
+        <li><strong>大きく表示</strong>はWakeStrideのウィンドウの中で、<strong>全画面</strong>はモニター全体で開きます。地図画面の右のボタンか 設定 &gt; タブメニュー から開き、<kbd>Esc</kbd> を押すと元のウィンドウに戻ります。</li>
+        <li>地図を止めておくことも回すこともでき、回すときはバーで速さを調整します。昼・夜と街の明かりもオン・オフできます。</li>
+        <li>設定 &gt; タブメニュー の<strong>待機画面</strong>で、何分か使わないと自動で開くようにできます。自動で開いたときは、どれかのキーを押すと閉じます。</li>
+      </ul>
+      <h3>予定・タスクに場所を入れる</h3>
+      <p>予定やタスクの登録画面の<strong>場所</strong>欄に書きます。地名を打つと出る一覧から選べ、「本社3階会議室」のように自由に書いても大丈夫です。書いた場所はカレンダーとマトリックスにも表示されます。</p>
+      <h3>地図で予定・タスクを見る</h3>
+      <figure class="shot">
+        <img src="../images/manual/map-pins.png" alt="拡大した韓国の地図 — 主要な道路、予定・タスクのピンとまとまりの件数、右の予定・タスク一覧" loading="lazy" />
+        <figcaption>拡大した地図 — 数字のあるピンは複数がまとまったものです</figcaption>
+      </figure>
+      <ul>
+        <li>地図にある地域に決めた場所は<strong>ピン</strong>で表示されます。近いピンは1つにまとまって件数が出て、押すと拡大されて分かれます。</li>
+        <li>右の一覧で<strong>期間</strong>(最初は「これから」)と<strong>予定 / タスク</strong>を選んで見ます。</li>
+        <li>地域を押すとそこの予定・タスクだけが表示され、<strong>ここに予定を追加</strong>で場所が入った登録画面を開きます。</li>
+        <li>編集ウィンドウの<strong>地図で見る</strong>を押すと、その場所で地図が開きます。</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="sync">
+      <h2><span class="num">14</span> 複数のデバイスで使う</h2>
+      <p class="lead">サーバーやクラウドなしで、同じネットワークにある自分のPC同士が直接同期します。(v0.9.2から)</p>
+      <ol class="steps">
+        <li>両方のPCで <strong>設定 &gt; デバイス同期</strong> の一番上の<strong>デバイス同期</strong>スイッチをオンにします。初めてオンにするときにファイアウォールのウィンドウ(macOSでは受信接続を許可するウィンドウ)が出たら、<strong>許可</strong>を押してください。</li>
+        <li>ペアのデバイスがなければ、<strong>新しいデバイスとペアリング</strong>欄がすぐ下に出ます(すでにペアがあれば <strong>+ 新しいデバイスとペアリング</strong>を押します)。片方のPCで<strong>① コードを作成</strong>を押すと、12文字のコードが出ます(5分間、1回だけ使えます)。</li>
+        <li>もう片方のPCの<strong>② コード入力</strong>欄にそのコードを入れて<strong>ペアリング</strong>を押します。自動で見つからないときは、<strong>自動で見つからない場合: 相手のアドレスを入力</strong>を開き、相手の画面の<strong>このPCの名前・アドレス</strong>に表示されているアドレスを書きます。</li>
+        <li>タスク・予定はすぐ統合されます(その前に自動バックアップ)。ノートは比較結果を見て <strong>両方を統合</strong> / <strong>このPC → 相手に送る</strong> / <strong>相手 → このPCに取り込む</strong> から選びます。選ぶまではノートに手を付けず、ペアのデバイスのカードに<strong>ノート: 最初の同期が必要</strong>と表示されます。</li>
+      </ol>
+      <figure class="shot">
+        <img src="../images/manual/sync-pair.png" alt="新しいデバイスとペアリング — 片方のPCで作ったコードと、もう片方のPCで入力する欄" loading="lazy" />
+        <figcaption>① 片方のPCでコードを作り、② もう片方のPCに入力します</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../images/manual/sync-notes.png" alt="ノートの移動 — 両方を統合、取り込む、送るから選ぶ" loading="lazy" />
+        <figcaption>最初の1回、ノートをどう同期するかを選びます</figcaption>
+      </figure>
+      <p>その後は、2台のPCが一緒に起動していれば、保存するたびに数秒で伝わります。すぐ同期したいときは<strong>今すぐ同期</strong>を押します。</p>
+      <figure class="shot">
+        <img src="../images/manual/sync-paired.png" alt="ペアのデバイスのカード — 状態の点、同期するものの表示、今すぐ同期ボタン" loading="lazy" />
+        <figcaption>ペアリングのあと — 緑の点なら同期済みの状態です</figcaption>
+      </figure>
+      <ul>
+        <li><strong>同期するもの</strong> — オンにすると、タスク、予定、ノート(プロジェクトフォルダーのファイル)、グループ、プロジェクトを常に同期します。パスワード保管庫は別にオンにしたときだけ同期します(下を参照)。</li>
+        <li><strong>同期しないもの</strong> — 設定、保存していないノート</li>
+        <li><strong>両方で同じものを直すと</strong> — タスク・予定はあとで直したほうが残ります。ノートはあとのほうが残り、もう片方は「名前 (競合コピー …).md」として残ります。</li>
+        <li><strong>変わったり削除されたりしたノート</strong>は、プロジェクトフォルダーの <code>.wakeup/sync-trash</code> に30日間保管されます。</li>
+        <li>同期したくないノートは、<strong>同期するもの &gt; 同期しないノートを選ぶ</strong>でPCごとに外せます。</li>
+        <li>ペアのデバイスのカードの点は状態を表します。緑は同期済み、灰色は未接続(相手のPCが切れているか別のネットワーク)、赤は問題ありです。</li>
+        <li>ペアは<strong>ワークスペース同士</strong>で結びます。そのワークスペースが両方で開いているときだけ同期します。</li>
+        <li>2台のPCのバージョンが違うと、同期せずにアップデートするよう知らせます。時計が2分以上ずれていても同期しません。</li>
+      </ul>
+      <h3 id="sync-vault">パスワード保管庫の同期(v0.9.3から)</h3>
+      <ul>
+        <li><strong>同期するもの</strong>欄の<strong>パスワード保管庫</strong>スイッチをオンにします。最初はオフで、<strong>両方のPC</strong>でオンにすると同期します。</li>
+        <li>保管庫はロックされた(暗号化された)まま、やり取りします。そのため保管庫がロックされていても同期され、マスターパスワードはどこにも送りません。</li>
+        <li>片方のPCにだけ保管庫があれば、もう片方のPCがそのまま受け取ります。受け取ったPCでも同じマスターパスワードで開きます。</li>
+        <li>2台のPCに別々の保管庫があれば、パスワード管理画面の上に<strong>1つにまとめる</strong>が出ます。相手の保管庫のマスターパスワードを入れると、両方の項目がすべて残ったまま1つになり、このPCのマスターパスワードもそのパスワードに変わります。まとめる前に自動でバックアップします。</li>
+        <li>項目を両方で直すと、あとで直したほうが残ります。削除した項目は相手のPCでも削除されます(その前に自動バックアップ)。</li>
+        <li>2台のPCで同時にマスターパスワードを変えると、あとで変えたパスワードだけが残ります。</li>
+      </ul>
+      <div class="callout"><strong>データがGoogleドライブなどのクラウドフォルダーにあると、デバイス同期はオンになりません。</strong>ファイルごと置き換わるクラウドと一緒に使うと、データが壊れることがあるためです。ノートの保存フォルダーは、PCの中の普通のフォルダーにしてください。やり取りする内容は暗号化され、インターネットを通りません。ペアを解除しても、すでにやり取りしたデータは両方のデバイスに残ります。</div>
+    </section>
+
+    <section class="doc" id="update">
+      <h2><span class="num">15</span> アップデート</h2>
+      <p>Windows v0.9.1、macOS v0.9.2からは、アプリを起動するときに新しいバージョンがあるか確認し、あるときだけ右下でお知らせします。</p>
+      <figure class="shot">
+        <img src="../images/manual/update-notice.png" alt="新しいバージョンのお知らせ — 変更内容、後で、今すぐアップデートボタン" loading="lazy" />
+      </figure>
+      <ul>
+        <li><strong>今すぐアップデート</strong>を押すと、新しいバージョンをダウンロードしてデータをバックアップしたあと、アプリが少しの間閉じて自動でまた開きます。保存していないノートもそのまま残ります。</li>
+        <li><strong>後で</strong>を押すと、そのバージョンはもうお知らせしません。設定 &gt; 情報 からいつでもアップデートできます。</li>
+        <li>インターネットにつながっていなければ、何も表示されません。</li>
+        <li>確認したくなければ、設定 &gt; 情報 で<strong>起動時に新しいバージョンを確認</strong>をオフにしてください。オフにしても<strong>アップデートを確認</strong>ボタンは使えます。</li>
+        <li>アップデート直前のデータは 設定 &gt; バックアップ・ゴミ箱 の一覧に直近5個まで残ります。</li>
+      </ul>
+      <p>それより前のバージョンでは、自分でダウンロードしてインストールします。</p>
+      <ol>
+        <li>設定 &gt; 情報 で今使っているバージョンを確認します。</li>
+        <li><a href="download.html" style="color: var(--accent);">ダウンロードページ</a>から新しいバージョンを入手します。変更内容は<a href="release-notes.html" style="color: var(--accent);">リリースノート</a>にあります。</li>
+        <li>WakeStrideを閉じて、そのままインストールします。macOSはApplicationsフォルダーにドラッグして上書きします。削除して入れ直す必要はなく、使っていたノートとタスクは残っています。</li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a href="privacy.html">プライバシーポリシー</a> <a href="license.html">利用規約</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>
