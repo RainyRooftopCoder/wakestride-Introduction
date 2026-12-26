@@ -5,7 +5,6 @@
  "매일<br /><span class=\"accent-text\">기록함</span>": "Your everyday<br /><span class=\"accent-text\">record box</span>",
  "한 줄로 적으면 일정과 할일이 되고,<br />매트릭스·캘린더·노트가 그 흐름을 그대로 이어갑니다.": "Write one line and it becomes an event or a to-do,<br />then the matrix, calendar and notes carry it forward.",
  "다운로드 </a>": "Download </a>",
- "무료 · 서버 없음 · 회원가입 없음 · Windows · macOS v1.0.0 · <a href=\"release-notes.html\">릴리즈 노트</a>": "Free · No server · No sign-up · Windows · macOS v1.0.0 · <a href=\"release-notes.html\">Release notes</a>",
  "<span class=\"pill\"><b>Windows</b> 데스크톱 · 위젯</span> <span class=\"pill\"><b>macOS</b> 데스크톱</span> <span class=\"pill\">모바일 · 준비 중</span>": "<span class=\"pill\"><b>Windows</b> Desktop · Widget</span> <span class=\"pill\"><b>macOS</b> Desktop</span> <span class=\"pill\">Mobile · Coming soon</span>",
  "WakeStride 데스크톱 조합 화면 — 노트, 캘린더, 매트릭스를 한 화면에": "WakeStride desktop combined view — notes, calendar and matrix on one screen",
  "빠른 입력": "Quick add",
@@ -68,14 +67,15 @@
  "Tauri · React · Rust 로 만든 개인 생산성 앱": "A personal productivity app built with Tauri · React · Rust",
  "<a href=\"privacy.html\">개인정보처리방침</a> <a href=\"license.html\">이용약관</a>": "<a href=\"privacy.html\">Privacy Policy</a> <a href=\"license.html\">Terms of Use</a>",
  "WakeStride — 다운로드": "WakeStride — Download",
- "WakeStride v1.0.0 무료 다운로드. Windows(exe)와 macOS(dmg, Apple Silicon). 회원가입 없이 바로 씁니다.": "Download WakeStride v1.0.0 for free. Windows (exe) and macOS (dmg, Apple Silicon). Start right away with no sign-up.",
  "<a href=\"index.html\">소개</a> <a href=\"download.html\" class=\"active\">다운로드</a> <a href=\"manual.html\">매뉴얼</a> <a href=\"release-notes.html\">릴리즈</a>": "<a href=\"index.html\">About</a> <a href=\"download.html\" class=\"active\">Download</a> <a href=\"manual.html\">Manual</a> <a href=\"release-notes.html\">Releases</a>",
  "지금 바로<br />시작하세요.": "Get started<br />right now.",
- "무료 · 서버 없음 · 회원가입 없음 · v1.0.0 <a href=\"release-notes.html\" style=\"color: var(--accent);\">릴리즈 노트 보기</a>": "Free · No server · No sign-up · v1.0.0 <a href=\"release-notes.html\" style=\"color: var(--accent);\">See release notes</a>",
  "다운로드</span>": "Download</span>",
  "exe를 실행해 설치합니다. \"PC 보호\" 창이 뜨면 <strong>추가 정보 → 실행</strong>.": "Run the exe to install. If \"Windows protected your PC\" appears, click <strong>More info → Run anyway</strong>.",
  "dmg를 열어 Applications 폴더로 끌어다 놓으세요.": "Open the dmg and drag the app into the Applications folder.",
  "새 버전이 나오면 앱이 알려 주고, <strong>지금 업데이트</strong>를 누르면 저절로 바뀝니다. 여러 PC에서 함께 쓴다면 모두 같은 최신 버전으로 맞춰 주세요(기기 동기화는 v0.9.3 이상).": "When a new version is out the app tells you, and clicking <strong>Update now</strong> updates it by itself. If you use several PCs together, keep them all on the same latest version (device sync needs v0.9.3 or later).",
  "준비 중 <span>Android</span><span>iOS</span>": "Coming soon <span>Android</span><span>iOS</span>",
- "<a href=\"privacy.html\">개인정보처리방침</a> &nbsp;·&nbsp; <a href=\"license.html\">이용약관</a>": "<a href=\"privacy.html\">Privacy Policy</a> &nbsp;·&nbsp; <a href=\"license.html\">Terms of Use</a>"
+ "<a href=\"privacy.html\">개인정보처리방침</a> &nbsp;·&nbsp; <a href=\"license.html\">이용약관</a>": "<a href=\"privacy.html\">Privacy Policy</a> &nbsp;·&nbsp; <a href=\"license.html\">Terms of Use</a>",
+ "무료 · 서버 없음 · 회원가입 없음 · Windows v1.1.0 · macOS v1.0.0 · <a href=\"release-notes.html\">릴리즈 노트</a>": "Free · No server · No sign-up · Windows v1.1.0 · macOS v1.0.0 · <a href=\"release-notes.html\">Release notes</a>",
+ "WakeStride v1.1.0 무료 다운로드. Windows(exe)와 macOS(dmg, Apple Silicon). 회원가입 없이 바로 씁니다.": "Download WakeStride v1.1.0 for free. Windows (exe) and macOS (dmg, Apple Silicon). Start right away with no sign-up.",
+ "무료 · 서버 없음 · 회원가입 없음 · v1.1.0 <a href=\"release-notes.html\" style=\"color: var(--accent);\">릴리즈 노트 보기</a>": "Free · No server · No sign-up · v1.1.0 <a href=\"release-notes.html\" style=\"color: var(--accent);\">See release notes</a>"
 }
