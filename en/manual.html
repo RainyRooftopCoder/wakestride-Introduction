@@ -438,9 +438,9 @@
         <tr><td>Repeat</td><td><code>every day</code> <code>daily</code> · <code>every week</code> <code>every mon, wed and fri</code> <code>on tuesdays</code> · <code>weekdays</code> <code>weekends</code> · <code>every month</code> · <code>every year</code> — saved as a repeating event, shown in the preview like <code>↻ Every week Mon·Wed·Fri</code>. Repeats like the third Monday of every month are set in the detailed form (<kbd>Ctrl+Enter</kbd>).</td></tr>
         <tr><td>Priority</td><td><code>!</code> important · <code>!!</code> urgent · <code>!!!</code> important + urgent (write it as a separate word)</td></tr>
         <tr><td>Group</td><td><code>#groupname</code> — leave out spaces in the name (for example <code>#clientonboarding</code>). Typing <code>#</code> opens a suggestion list; pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>.</td></tr>
-        <tr><td>Linked note</td><td><code>@notename</code> — typing <code>@</code> opens a list of notes (with their folders); pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>. When you save, that note is linked to the to-do or event. See "Linking notes" below for details.</td></tr>
+        <tr><td>Notes</td><td><code>@notename</code> — typing <code>@</code> opens a list of notes (with their folders); pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>. <strong>At the very start, it writes into that note</strong> (see "Writing straight into a note" below). After a title, it links that note to the to-do or event (see "Linking notes" below).</td></tr>
         <tr><td>Place</td><td><code>/place</code> — typing <code>/</code> lists places you've used before, and as you keep typing, place names appear; pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>. Leave out spaces in the name (for example <code>/NewYork</code>). If several places share a name, or the place isn't on the map, only the text is saved.</td></tr>
-        <tr><td>Type</td><td>With a date or time it defaults to an <strong>event</strong>, otherwise a <strong>to-do</strong>. Each press of <kbd>Tab</kbd> switches to-do → event → note.</td></tr>
+        <tr><td>Type</td><td>Starting with <code>@note</code> makes it a <strong>note</strong>; otherwise a date or time makes it an <strong>event</strong>, and anything else a <strong>to-do</strong>. Once a leading <code>@note</code> makes it a note, adding a date after it does not turn it into an event. Each press of <kbd>Tab</kbd> switches to-do → event → note, and your choice stays put.</td></tr>
       </table>
       <ul>
         <li>In Korean, <strong>1 to 7 o'clock without 오전/오후 is read as afternoon</strong> (<code>3시 회의</code> → 15:00). In English, write <code>am</code>/<code>pm</code> or use 24-hour time.</li>
@@ -457,10 +457,20 @@
         <figcaption>After typing <code>/</code> and a shared place name — when several places share it, pick from the list</figcaption>
       </figure>
 
-      <h3>Linking notes (<code>@</code>)</h3>
-      <p>You can link a related note while writing a to-do or event. Linked notes open with one click from the edit window and the Project Board.</p>
+      <h3>Writing straight into a note (leading <code>@</code>)</h3>
+      <p>Start with <code>@notename</code> and write after it to leave a memo in that note without opening the Notes screen. You can put <code>#group</code> before the <code>@</code>.</p>
       <ul>
-        <li><strong>If you start with <code>@</code></strong>, every note is suggested. When you pick one, the group of the folder that note is in is <strong>added automatically</strong> as <code>#group</code> (a folder group is created if there isn't one yet). For example: <code>meeting tomorrow 3pm @week</code> → after picking, <code>meeting tomorrow 3pm @weeklyreport #ProjectA</code></li>
+        <li><strong>An existing note</strong> — <code>@minutes 3 client requests to sort out</code> → <kbd>Enter</kbd>. The text is added <strong>as a new line at the end</strong> of the note, and the Notes screen opens with the cursor at the end. With just <code>@minutes</code> and no text, the note opens with the cursor at the end.</li>
+        <li><strong>A note that doesn't exist yet</strong> — <code>#businessplan @ideas.txt first idea</code> → <kbd>Enter</kbd>. <code>ideas.txt</code> is created in the <code>businessplan</code> group folder (with your text as the first line), and the Notes screen opens so you can keep writing. Without <code>#group</code>, it is created in the note root folder.</li>
+        <li>Add <code>.txt</code> or <code>.md</code> to the name to pick the format; without it, the default note format from Settings is used.</li>
+        <li>If that note is open on the Notes screen with unsaved changes, the text is added only to the note on screen and you save it yourself. What you were writing is never overwritten.</li>
+        <li>The preview shows <code>Add to end of note</code> (existing note) or <code>Open note and keep writing</code> with the note name.</li>
+      </ul>
+
+      <h3>Linking notes (<code>@</code> after the title)</h3>
+      <p>You can link a related note while writing a to-do or event. Write the title first and put <code>@</code> after it. Linked notes open with one click from the edit window and the Project Board.</p>
+      <ul>
+        <li><strong>Typing <code>@</code></strong> suggests every note. When you pick one, the group of the folder that note is in is <strong>added automatically</strong> as <code>#group</code> (a folder group is created if there isn't one yet). For example: <code>meeting tomorrow 3pm @week</code> → after picking, <code>meeting tomorrow 3pm @weeklyreport #ProjectA</code></li>
         <li><strong>If you write <code>#group</code> first</strong>, <code>@</code> suggests only notes inside that group's folder (including subfolders). For an ordinary group that isn't a note folder, no notes are suggested.</li>
         <li>Notes directly in the note root are linked without a group.</li>
         <li>The preview shows the note to be linked. If you open the detailed form with <kbd>Ctrl+Enter</kbd>, the link carries over.</li>
@@ -475,6 +485,7 @@
         <li><strong>Note contents are searched too.</strong> Notes with the search word only in the body appear as well, along with the line that contains it (from two characters, in text files such as .md and .txt).</li>
       </ul>
       <p>Choose with <kbd>↓</kbd>/<kbd>↑</kbd> and press <kbd>Enter</kbd> (or click): to-dos and events open in the <strong>edit window</strong>, notes open on the Notes screen, and settings jump to their tab. Add <code>#group</code> to show only that group's items.</p>
+      <p><strong>Cancel right here</strong> — with a to-do or event row selected, press <kbd>Ctrl+Delete</kbd>, or hover over the row and press the <strong>Cancel task</strong>/<strong>Cancel event</strong> button. A confirm box opens where you can write a one-line reason (or leave it empty). For a repeating event, choose <strong>Cancel this date only</strong> or <strong>Cancel all dates from today</strong>, based on the next occurrence. Pressing it again on a cancelled row does <strong>Undo cancel</strong>. For more about cancelling, see <a href="#calendar-cancel" style="color: var(--accent);">Cancelling events and to-dos</a>.</p>
       <figure class="shot">
         <img src="../images/manual/quick-search.png" alt="Searching for 'meeting' — to-do, event and note results with type, group and date, one event selected" loading="lazy" />
         <figcaption>Results for "meeting" — with an event chosen using <kbd>↓</kbd>, press <kbd>Enter</kbd> to open the edit window.</figcaption>
@@ -497,6 +508,7 @@
         <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>Change type (to-do → event → note), pick a group or note suggestion</td></tr>
         <tr><td><kbd>Ctrl+Enter</kbd></td><td>Open the detailed form filled with what you typed (to add repeat, linked note, description and so on). If an existing item is selected, opens its edit window</td></tr>
         <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>Select an existing item</td></tr>
+        <tr><td><kbd>Ctrl+Delete</kbd></td><td>Cancel the selected to-do or event (undo if already cancelled)</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Close suggestions → close the input bar (what you typed is kept)</td></tr>
       </table>
 
@@ -506,6 +518,8 @@
         <tr><td>Planning in the morning</td><td><kbd>Ctrl+Q</kbd> → <code>client call today 4pm #clientonboarding</code> → <kbd>Enter</kbd></td></tr>
         <tr><td>Capturing tasks during a meeting</td><td><code>reply to quote !!</code> <kbd>Shift+Enter</kbd> → <code>fix banner text #website !</code> <kbd>Shift+Enter</kbd> → <code>follow-up meeting next tue 10am</code> <kbd>Enter</kbd></td></tr>
         <tr><td>Writing meeting minutes</td><td><code>meeting minutes 12-14 #website</code> → <kbd>Tab</kbd> <kbd>Tab</kbd> (note) → <kbd>Enter</kbd> → write straight into the opened note</td></tr>
+        <tr><td>Add a passing thought to a note</td><td><code>@ideas fewer steps on the payment screen</code> → <kbd>Enter</kbd> → one line added to the end of the note</td></tr>
+        <tr><td>Clear out an event that fell through</td><td><code>client call</code> → <kbd>↓</kbd> → <kbd>Ctrl+Delete</kbd> → reason <code>postponed at client's request</code> → OK</td></tr>
         <tr><td>Finding something from before</td><td><code>quote</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → change the date or mark it done in the edit window</td></tr>
       </table>
       <p>Saved items show up right away in the Matrix (to-dos, in their importance/urgency box), the Calendar (events) and the board on the Dashboard's Projects tab (by group).</p>
@@ -636,6 +650,21 @@
         <li><strong>Delete all dates</strong> — deletes everything, including past events.</li>
       </ul>
       <div class="callout"><strong>Note:</strong> A repeating event is managed as one original item — whichever date you click in the calendar, the same edit window opens, and changes there apply to the whole series. To change the date or time of a single occurrence, drag it in the calendar and choose <strong>Change this date only</strong>. That day is then taken out of the series and saved separately, so afterwards you can also edit its contents on its own.</div>
+
+      <h3 id="calendar-cancel">Cancelling events and to-dos</h3>
+      <p>Instead of deleting something you won't do, you can keep it as <strong>cancelled</strong>. The cancel date is saved automatically, and you can add a one-line reason so you can see later why it didn't happen.</p>
+      <ul>
+        <li>Press <strong>Cancel task</strong> / <strong>Cancel event</strong> at the bottom of the edit window, or press <kbd>Ctrl+Delete</kbd> in the quick add results. Write a reason in the confirm box or leave it empty, then confirm.</li>
+        <li>For a <strong>repeating event</strong>, choose <strong>Cancel this date only</strong> (just that occurrence) or <strong>Cancel all dates from today</strong> (past occurrences stay).</li>
+        <li>For an event with linked to-dos, you can choose to <strong>also cancel the linked to-dos</strong>.</li>
+        <li>A cancelled item's edit window shows <code>Cancelled 12/30 · reason</code> at the top, and the bottom button becomes <strong>Undo cancel</strong> to bring it back.</li>
+      </ul>
+      <p>Cancelled items look like this.</p>
+      <ul>
+        <li><strong>Calendar and Project Board</strong> — bars and blocks turn into <strong>stripes alternating the group color and gray</strong>, so you can still tell which group they belonged to. In the day list, the title is struck through.</li>
+        <li><strong>Graph</strong> — drawn as a hollow <strong>light purple dashed ring</strong>. The status view lists it separately as "Cancelled".</li>
+        <li><strong>Matrix</strong> — cancelled to-dos are not shown.</li>
+      </ul>
     </section>
 
     <section class="doc" id="matrix">

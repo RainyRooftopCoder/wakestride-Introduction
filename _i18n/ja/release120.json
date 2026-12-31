@@ -1,0 +1,12 @@
+{
+ "무료 · 서버 없음 · 회원가입 없음 · Windows · macOS v1.2.0 · <a href=\"release-notes.html\">릴리즈 노트</a>": "無料 · サーバーなし · 会員登録なし · Windows · macOS v1.2.0 · <a href=\"release-notes.html\">リリースノート</a>",
+ "<span>데스크톱 · 위젯 · v1.2.0</span>": "<span>デスクトップ · ウィジェット · v1.2.0</span>",
+ "<span>데스크톱 · v1.2.0</span>": "<span>デスクトップ · v1.2.0</span>",
+ "WakeStride v1.2.0 무료 다운로드. Windows(exe)와 macOS(dmg, Apple Silicon). 회원가입 없이 바로 씁니다.": "WakeStride v1.2.0 を無料でダウンロード。Windows(exe)とmacOS(dmg、Apple Silicon)。会員登録なしですぐ使えます。",
+ "무료 · 서버 없음 · 회원가입 없음 · v1.2.0 <a href=\"release-notes.html\" style=\"color: var(--accent);\">릴리즈 노트 보기</a>": "無料 · サーバーなし · 会員登録なし · v1.2.0 <a href=\"release-notes.html\" style=\"color: var(--accent);\">リリースノートを見る</a>",
+ "<span class=\"release-version\">v1.2.0</span> <span class=\"release-tag\">기능 추가</span> <span class=\"release-date\">2026-12-31</span>": "<span class=\"release-version\">v1.2.0</span> <span class=\"release-tag\">機能追加</span> <span class=\"release-date\">2026-12-31</span>",
+ "<b>할일·일정 취소</b> — <span class=\"dim\">못 하게 된 일을 지우지 않고 취소로 남깁니다. 취소한 날이 저장되고 사유도 한 줄 적을 수 있습니다. 반복 일정은 이 날짜만 또는 오늘부터 모든 날짜를 취소할 수 있고, 취소 되돌리기도 됩니다. 캘린더·프로젝트 보드에서는 그룹색/회색 빗금, 그래프에서는 연보라 점선 고리로 보입니다.</span>": "<b>タスク・予定の中止</b> — <span class=\"dim\">できなくなったことを削除せずに中止として残します。中止した日が保存され、理由も1行書けます。繰り返しの予定はこの日だけ、または今日以降をすべて中止でき、中止の取り消しもできます。カレンダー・プロジェクトボードではグループ色/グレーの斜線、グラフでは薄紫の点線の輪で表示されます。</span>",
+ "<b>빠른 입력으로 노트에 쓰기</b> — <span class=\"dim\"><code>@노트</code>로 시작하면 그 노트 끝에 글을 한 줄 붙이고 노트를 엽니다. 없는 노트는 <code>#그룹</code> 폴더(없으면 노트 루트)에 새로 만듭니다. <code>@노트</code>를 제목 뒤에 쓰면 전처럼 할일·일정에 연결됩니다.</span>": "<b>クイック入力からノートに書く</b> — <span class=\"dim\"><code>@ノート</code>で始めると、そのノートの末尾に1行追記してノートを開きます。ないノートは<code>#グループ</code>のフォルダー(なければノートのルート)に新しく作ります。<code>@ノート</code>をタイトルの後に書くと、これまでどおりタスク・予定に関連付けられます。</span>",
+ "<b>검색 결과에서 바로 취소</b> — <span class=\"dim\">빠른 입력 검색 결과에서 할일·일정을 고르고 <kbd>Ctrl+Delete</kbd>(macOS는 <kbd>⌘⌫</kbd>)를 누르거나 줄 끝 버튼을 누르면 취소하고, 다시 누르면 되돌립니다.</span>": "<b>検索結果からすぐ中止</b> — <span class=\"dim\">クイック入力の検索結果でタスク・予定を選び、<kbd>Ctrl+Delete</kbd>(macOSは<kbd>⌘⌫</kbd>)か行末のボタンを押すと中止し、もう一度押すと元に戻します。</span>",
+ "Windows와 macOS 모두 나왔습니다. 데이터 형식이 바뀌어서, 기기 동기화를 쓰고 있다면 두 기기 모두 v1.2.0으로 올려야 다시 맞춰집니다.": "WindowsとmacOSの両方で公開しました。データ形式が変わったため、デバイス同期を使っている場合は両方のデバイスをv1.2.0に上げると再び同期されます。"
+}
