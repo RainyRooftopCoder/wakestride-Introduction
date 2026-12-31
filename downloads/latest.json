@@ -1,19 +1,19 @@
 {
-  "version": "1.1.1",
-  "notes": "비밀번호 관리의 엑셀 기능을 고쳤습니다. 엑셀 메뉴가 누르면 바로 닫히던 것, \"암호\" 열을 비밀번호로 알아보지 못하던 것, 007처럼 앞자리 0이 사라지던 것, 맥 Numbers에서 만든 파일을 가져오지 못하던 것을 고쳤습니다.",
+  "version": "1.2.0",
+  "notes": "할일·일정 취소 기능을 넣었습니다. 지우지 않고 취소로 남기며, 취소한 날과 사유(한 줄)가 저장됩니다. 반복 일정은 이 날짜만 또는 오늘부터 모두 취소할 수 있고, 캘린더에서는 그룹색/회색 빗금, 그래프에서는 연보라 점선으로 보입니다. 빠른 입력에서 @노트로 시작하면 그 노트 끝에 바로 글을 붙이거나(없으면 새로 만들기) 노트를 열고, 검색 결과에서 Ctrl+Delete로 할일·일정을 취소할 수 있습니다.",
   "notes_i18n": {
-    "en": "Fixed the Excel features in Passwords: the Excel menu closing right after a click, \"암호\" (password) columns not being recognized, leading zeros such as 007 disappearing, and files saved from Mac Numbers failing to import.",
-    "ja": "パスワード管理のExcel機能を修正しました。Excelメニューを押すとすぐ閉じてしまう問題、「暗証番号」などの列をパスワードとして認識しない問題、007のような先頭の0が消える問題、MacのNumbersで作ったファイルを取り込めない問題を修正しました。"
+    "en": "Added cancelling for to-dos and events: instead of deleting, keep them as cancelled with the cancel date and an optional one-line reason. Repeating events can be cancelled for one date or for all dates from today. Cancelled items show as group-color/gray stripes in the calendar and light purple dashed rings in the graph. In quick add, starting with @note adds your text to the end of that note (or creates it) and opens it, and Ctrl+Delete cancels a to-do or event in the results.",
+    "ja": "タスク・予定の中止機能を追加しました。削除せずに中止として残し、中止した日と理由(1行)が保存されます。繰り返しの予定はこの日だけ、または今日以降をすべて中止できます。カレンダーではグループ色/グレーの斜線、グラフでは薄紫の点線で表示されます。クイック入力で@ノートから書き始めると、そのノートの末尾にすぐ追記(なければ新規作成)して開き、検索結果ではCtrl+Deleteでタスク・予定を中止できます。"
   },
-  "pub_date": "2026-12-26T15:59:17Z",
+  "pub_date": "2026-12-31T12:59:57Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzhOSWJab3hjbG5aV21aNmgwM0FyV3VuTVNNUFRjenNvc05id055NW9JZkkyUmRjRWV0dURxZGMzV3ZKWXJaNGd2d2RwMnEzTnB5OHVtb2lNZnlOcEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzAwMDc0CWZpbGU6d2FrZXN0cmlkZV8xLjEuMV94NjQtc2V0dXAuZXhlCjd5YWo0ck1VRjdmMjJ5aUVQK2I3S0lFY3RieWpOdVRYTmh2VncwY3BTZ29teUNGMU9XWlg2RUJaeUNCOERYS3M4YUNrMGh3WGoyU3lJOWNOZEFFVUNRPT0K",
-      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.1.1/WakeStride_1.1.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzVHMHdFVmVHZ0QrR0lNZTJZa1lFOFZsSm9ZQ3hlZFVyK1kzZHZsbG9yUmZsMnpyZzYxdnY5bThXREJkRGVTSy9vYjYzcG5xejhJeG93SFZYYUF4c3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzIxNTQ5CWZpbGU6d2FrZXN0cmlkZV8xLjIuMF94NjQtc2V0dXAuZXhlCm5iQmhlWXVSWWpzZm9SZGp1LzgvZS9TZ2IwT3FDYTEyL3lnR08rakNsQkkvdEdRbncvUVlvekRSU3F5bDVSSkFMa01aSnUxRXZ2a3Y3RmJiTUVBL0FnPT0K",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.2.0/WakeStride_1.2.0_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzhJTm0xNVFIZjViLzdxSUFrS1JvMzdNSmQrQmYwTnFpbmphaC9FMmovVFJmZXlIaG0rLzlJeDVTSGVKcHN4SkJ4NUxuMmI4c3hGenhQS1JkMTBsUWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzAwNjk3CWZpbGU6V2FrZVN0cmlkZV8xLjEuMV9hYXJjaDY0LmFwcC50YXIuZ3oKZkJyMXJwWmwwdm9EdDh1a1JQQ1pNWS9BUHBMdm5EeURZL1l2dXMvbkZWMld0WnV2eHpHWjhQKzdKM0xyd3NiT3g3RlYwOGNLOTdRQ3I3QkVtRGdFQ3c9PQo=",
-      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.1.1/WakeStride_1.1.1_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzZwRTd6MzJCMUI2NXk3aytOWmw1ZGthcUhISUJ3cjlzKy9ZSnhTV0VrdUREQ1NJSVhSSEtnK3pKZ05oUWcxS0hLT2V1bTl5WnhQOXJDLzJxZ2VkVGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzIxOTM2CWZpbGU6V2FrZVN0cmlkZV8xLjIuMF9hYXJjaDY0LmFwcC50YXIuZ3oKakFwcGhPTnBrN1V0bDBLQUtyU003MkFPcEpvTnVTMEhkR2F5VzJidW1McDlVclpiZXhqTFNIbmVMQWE1QTRhQXc2K3JYMVNlTElXSVJ0dWVKcm5MQUE9PQo=",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.2.0/WakeStride_1.2.0_aarch64.app.tar.gz"
     }
   }
 }
