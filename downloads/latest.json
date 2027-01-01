@@ -1,19 +1,19 @@
 {
-  "version": "1.2.0",
-  "notes": "할일·일정 취소 기능을 넣었습니다. 지우지 않고 취소로 남기며, 취소한 날과 사유(한 줄)가 저장됩니다. 반복 일정은 이 날짜만 또는 오늘부터 모두 취소할 수 있고, 캘린더에서는 그룹색/회색 빗금, 그래프에서는 연보라 점선으로 보입니다. 빠른 입력에서 @노트로 시작하면 그 노트 끝에 바로 글을 붙이거나(없으면 새로 만들기) 노트를 열고, 검색 결과에서 Ctrl+Delete로 할일·일정을 취소할 수 있습니다.",
+  "version": "1.2.1",
+  "notes": "사용 설명서를 앱 안에서 바로 볼 수 있습니다. F1 키(맥은 ⌘?), 사이드바의 물음표 버튼, 설정 > 정보에서 열고, 인터넷 없이도 앱 언어로 보입니다. macOS에서는 단축키가 ⌘ 표기로, 그림도 맥 화면으로 나오고, 앱이 라이트 테마면 설명서도 밝게 보입니다. 설명서는 처음 시작·매일 쓰기·돌아보기·보관과 환경 순서로 새로 정리하고, 그래프 장과 최신 화면 그림을 넣었습니다. 그래프·지도·비밀번호 관리 탭에 Ctrl+6·7·8 단축키를 넣었습니다(탭 메뉴에서 켰을 때).",
   "notes_i18n": {
-    "en": "Added cancelling for to-dos and events: instead of deleting, keep them as cancelled with the cancel date and an optional one-line reason. Repeating events can be cancelled for one date or for all dates from today. Cancelled items show as group-color/gray stripes in the calendar and light purple dashed rings in the graph. In quick add, starting with @note adds your text to the end of that note (or creates it) and opens it, and Ctrl+Delete cancels a to-do or event in the results.",
-    "ja": "タスク・予定の中止機能を追加しました。削除せずに中止として残し、中止した日と理由(1行)が保存されます。繰り返しの予定はこの日だけ、または今日以降をすべて中止できます。カレンダーではグループ色/グレーの斜線、グラフでは薄紫の点線で表示されます。クイック入力で@ノートから書き始めると、そのノートの末尾にすぐ追記(なければ新規作成)して開き、検索結果ではCtrl+Deleteでタスク・予定を中止できます。"
+    "en": "The user manual now opens inside the app: press F1 (⌘? on Mac), click the question-mark button in the sidebar, or use Settings > About. It works offline and follows the app language, follows the light or dark theme, and on macOS shows shortcuts with ⌘ and Mac screenshots. The manual is reorganized (getting started, daily use, looking back, storage and settings) with a new Graph chapter and up-to-date screenshots. Added Ctrl+6/7/8 shortcuts for the Graph, Map and Password tabs (when turned on in the tab menu).",
+    "ja": "使い方ガイドをアプリの中で直接見られるようになりました。F1キー(Macは⌘?)、サイドバーのはてなボタン、設定 > 情報から開けて、インターネットなしでもアプリの言語で表示されます。アプリがライトテーマならガイドも明るく表示され、macOSではショートカットが⌘表記、画像もMacの画面になります。ガイドは「はじめに・毎日使う・振り返る・保管と環境」の順に整理し直し、グラフの章と最新の画面画像を加えました。グラフ・地図・パスワード管理タブにCtrl+6・7・8のショートカットを追加しました(タブメニューでオンにしたとき)。"
   },
-  "pub_date": "2026-12-31T12:59:57Z",
+  "pub_date": "2027-01-01T16:06:38Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzVHMHdFVmVHZ0QrR0lNZTJZa1lFOFZsSm9ZQ3hlZFVyK1kzZHZsbG9yUmZsMnpyZzYxdnY5bThXREJkRGVTSy9vYjYzcG5xejhJeG93SFZYYUF4c3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzIxNTQ5CWZpbGU6d2FrZXN0cmlkZV8xLjIuMF94NjQtc2V0dXAuZXhlCm5iQmhlWXVSWWpzZm9SZGp1LzgvZS9TZ2IwT3FDYTEyL3lnR08rakNsQkkvdEdRbncvUVlvekRSU3F5bDVSSkFMa01aSnUxRXZ2a3Y3RmJiTUVBL0FnPT0K",
-      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.2.0/WakeStride_1.2.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNM3hUK3haeXVlZU5kSlBvMlBYbFFBSDlhN1pFbTU1Um1jRUs2STVJWlkyc1dQbm9lZHZZS21raDJhR0lsMEwydkRNRGZkclJjQXM4N2x4OVZtT1BMU1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE5NTM3CWZpbGU6d2FrZXN0cmlkZV8xLjIuMV94NjQtc2V0dXAuZXhlCk1vb1RXSzY1ZnZ6QVY4cDlmZVVFcHAraWJUWjlsaFNRb0praEZrRFpwdzhqYXJOUnh3THdlWHV1azdQVE9FeUF1Um1mV3BCUTU1Tld1cXhvUHJMc0FnPT0K",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.2.1/WakeStride_1.2.1_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzZwRTd6MzJCMUI2NXk3aytOWmw1ZGthcUhISUJ3cjlzKy9ZSnhTV0VrdUREQ1NJSVhSSEtnK3pKZ05oUWcxS0hLT2V1bTl5WnhQOXJDLzJxZ2VkVGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzIxOTM2CWZpbGU6V2FrZVN0cmlkZV8xLjIuMF9hYXJjaDY0LmFwcC50YXIuZ3oKakFwcGhPTnBrN1V0bDBLQUtyU003MkFPcEpvTnVTMEhkR2F5VzJidW1McDlVclpiZXhqTFNIbmVMQWE1QTRhQXc2K3JYMVNlTElXSVJ0dWVKcm5MQUE9PQo=",
-      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.2.0/WakeStride_1.2.0_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTkRvRmpORFlNMzQvaGFHcjNvcDE2eEpnUXJDNWdBZFNCaDRmT01pN2tJb2pqRFNnVHdDS1ZETHNsem0vemhLRThSRnhURFpZT1l4Ulp5b1l5QTBoQzhkWCtpNlhjTXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE5NTQ2CWZpbGU6V2FrZVN0cmlkZV8xLjIuMV9hYXJjaDY0LmFwcC50YXIuZ3oKc1FxSS9DbXN2Sjk1UGd2UUErRjBwc2JxY0lLWVZGOEd5L2owaXlzV1gvWnBkb2NKcE1sY0gvUjhsRnBTTjE3UHV0a1pXNG1zNkFXT1ZKeFUwZWtIQkE9PQo=",
+      "url": "https://github.com/RainyRooftopCoder/wakestride-Introduction/releases/download/v1.2.1/WakeStride_1.2.1_aarch64.app.tar.gz"
     }
   }
 }
