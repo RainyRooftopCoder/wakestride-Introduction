@@ -164,7 +164,23 @@
     margin: 2rem 0 3rem;
   }
   nav.toc div.toc-title { font-size: 0.78rem; font-weight: 700; color: var(--ink-dim); letter-spacing: 0.04em; margin-bottom: 0.7rem; }
-  nav.toc ol { margin: 0; padding-left: 1.1rem; columns: 2; column-gap: 1.5rem; }
+  table.col1-wide td:first-child { width: 42%; }
+  section.doc img { height: auto; }
+  section.doc, section.doc h3 { scroll-margin-top: 1.5rem; }
+  nav.toc .toc-groups { columns: 3; column-gap: 1.5rem; }
+  nav.toc .toc-group { break-inside: avoid; margin-bottom: 1.1rem; }
+  nav.toc .toc-part { font-size: 0.72rem; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 0.45rem; }
+  nav.toc ol { margin: 0; padding-left: 1.4rem; }
+  .part-head { margin: 4rem 0 -1.2rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-dim); text-transform: uppercase; display: flex; align-items: center; gap: 0.7rem; }
+  .part-head::after { content: ""; flex: 1; height: 1px; background: var(--line, rgba(255,255,255,.1)); }
+  nav.toc-float { display: none; }
+  @media (min-width: 1380px) {
+    nav.toc-float { display: block; position: fixed; top: 5rem; right: max(1rem, calc((100vw - 260px - 800px) / 2 - 220px)); width: 190px; max-height: calc(100vh - 7rem); overflow: auto; font-size: 0.78rem; }
+    nav.toc-float a { display: block; padding: 0.22rem 0.6rem; color: var(--ink-dim); text-decoration: none; border-left: 2px solid transparent; }
+    nav.toc-float a:hover { color: var(--ink); }
+    nav.toc-float a.on { color: var(--ink); border-left-color: var(--accent); }
+    nav.toc-float .tf-part { margin: 0.7rem 0 0.2rem 0.6rem; font-size: 0.68rem; font-weight: 700; color: var(--accent); }
+  }
   nav.toc li { font-size: 0.85rem; margin-bottom: 0.45rem; break-inside: avoid; }
   nav.toc a { color: var(--ink); text-decoration: none; }
   nav.toc a:hover { color: var(--accent); }
@@ -295,7 +311,7 @@
   footer a:hover { color: var(--ink); }
 
   @media (max-width: 560px) {
-    nav.toc ol { columns: 1; }
+    nav.toc .toc-groups { columns: 1; }
   }
 </style>
 
@@ -310,7 +326,7 @@
 <div class="app">
 <aside class="sidebar">
   <a class="brand" href="index.html">
-    <img class="logo-mark" src="../images/app-icon.png" alt="" />
+    <img width="1024" height="1024" class="logo-mark" src="../images/app-icon.png" alt="" />
     WakeStride
   </a>
   <nav class="side-nav">
@@ -325,31 +341,58 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride user manual</h1>
-      <p>Based on the Windows app (v1.0.0). It walks you through everything from installation to everyday use. macOS works the same way; the <kbd>Ctrl</kbd> shortcuts in this manual use the <kbd>Cmd</kbd> key on macOS.</p>
+      <p>Based on v1.2.1 (pictures show the Windows app). It walks you from installing to everyday use, in order. macOS works the same way: every <kbd>Ctrl</kbd> shortcut in this manual works with <kbd>Cmd</kbd> on macOS.</p>
       <div class="note-flag">Written for the current app · Screenshots show the Korean interface; the app also runs in English · Updated whenever features change</div>
     </div>
 
     <nav class="toc" aria-label="Contents">
       <div class="toc-title">Contents</div>
-      <ol>
-        <li><a href="#start">Getting started</a></li>
-        <li><a href="#overview">The screen</a></li>
-        <li><a href="#quick">Quick add</a></li>
-        <li><a href="#note">Notes</a></li>
-        <li><a href="#calendar">Calendar</a></li>
-        <li><a href="#matrix">Matrix</a></li>
-        <li><a href="#dashboard">Dashboard</a></li>
-        <li><a href="#vault">Passwords</a></li>
-        <li><a href="#widget">Desktop widget</a></li>
-        <li><a href="#layout">Screen layout</a></li>
-        <li><a href="#settings">Settings</a></li>
-        <li><a href="#shortcuts">Shortcuts</a></li>
-        <li><a href="#map">Map and standby screen</a></li>
-        <li><a href="#sync">Using several devices</a></li>
-        <li><a href="#update">Updates</a></li>
-      </ol>
+      <div class="toc-groups">
+      <div class="toc-group">
+        <div class="toc-part">Getting started</div>
+        <ol>
+          <li value="1"><a href="#start">Getting started</a></li>
+          <li value="2"><a href="#overview">The screen</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">Every day</div>
+        <ol>
+          <li value="3"><a href="#quick">Quick add</a></li>
+          <li value="4"><a href="#note">Notes</a></li>
+          <li value="5"><a href="#calendar">Calendar</a></li>
+          <li value="6"><a href="#matrix">Matrix</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">Review</div>
+        <ol>
+          <li value="7"><a href="#dashboard">Dashboard</a></li>
+          <li value="8"><a href="#graph">Graph</a></li>
+          <li value="9"><a href="#map">Map and standby screen</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">Keeping and setting up</div>
+        <ol>
+          <li value="10"><a href="#vault">Passwords</a></li>
+          <li value="11"><a href="#widget">Desktop widget</a></li>
+          <li value="12"><a href="#layout">Screen layout</a></li>
+          <li value="13"><a href="#settings">Settings</a></li>
+          <li value="14"><a href="#sync">Using several devices</a></li>
+          <li value="15"><a href="#update">Updates</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">Appendix</div>
+        <ol>
+          <li value="16"><a href="#shortcuts">Shortcuts</a></li>
+        </ol>
+      </div>
+      </div>
     </nav>
 
+    <div class="part-head">Getting started</div>
     <section class="doc" id="start">
       <h2><span class="num">01</span> Getting started</h2>
       <p class="lead">From installation to the first screen.</p>
@@ -360,14 +403,14 @@
         <li>Choose the app language.</li>
         <li>Choose the <strong>folder</strong> where notes are saved. Just make a new folder on this computer and pick it (for example, WakeStride inside Documents). You can skip with "I'll set this up later" and set it later in Settings &gt; Workspace.</li>
       </ol>
-      <div class="callout">To keep working across several PCs, see <a href="#sync" style="color: var(--accent);">14. Using several devices</a>.</div>
+      <div class="callout">To keep working across several PCs, see <a href="#sync" style="color: var(--accent);">Using several devices</a>.</div>
     </section>
 
     <section class="doc" id="overview">
       <h2><span class="num">02</span> The screen</h2>
       <p class="lead">Switch screens with the sidebar on the left, and type anything straight into the input bar at the bottom of the window.</p>
       <figure class="shot">
-        <img src="../images/manual/matrix.png" alt="The whole WakeStride window — sidebar on the left, matrix in the middle, quick add bar at the bottom" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/matrix.png" alt="The whole WakeStride window — sidebar on the left, matrix in the middle, quick add bar at the bottom" loading="lazy" />
         <figcaption>Sidebar on the left · main screen (matrix) in the middle · quick add bar at the bottom</figcaption>
       </figure>
       <h3>Sidebar</h3>
@@ -377,13 +420,14 @@
         <tr><td>Calendar</td><td>Month and week views of your events</td><td><kbd>Ctrl+2</kbd></td></tr>
         <tr><td>Matrix</td><td>Sort to-dos into four quadrants by importance and urgency (or as a checklist)</td><td><kbd>Ctrl+3</kbd></td></tr>
         <tr><td>Dashboard</td><td>Weekly and monthly review, and project progress</td><td><kbd>Ctrl+4</kbd></td></tr>
-        <tr><td>Map</td><td>A map from the whole world down to cities and districts. Appears when you turn it on in Settings — <a href="#map" style="color: var(--accent);">13. Map and standby screen</a></td><td>—</td></tr>
-        <tr><td>Passwords</td><td>Keeps server and site logins encrypted</td><td>—</td></tr>
+        <tr><td>Graph</td><td>See how notes, schedules, to-dos and places connect, like a constellation. Appears when you turn it on in Settings — <a href="#graph" style="color: var(--accent);">Graph</a></td><td><kbd>Ctrl+6</kbd></td></tr>
+        <tr><td>Map</td><td>A map from the whole world down to cities and districts. Appears when you turn it on in Settings — <a href="#map" style="color: var(--accent);">Map and standby screen</a></td><td><kbd>Ctrl+7</kbd></td></tr>
+        <tr><td>Passwords</td><td>Keeps server and site sign-in details encrypted. Appears when you turn it on in Settings</td><td><kbd>Ctrl+8</kbd></td></tr>
       </table>
       <h3 id="projects">Projects</h3>
       <p>Manage to-dos, events and note folders separately for each project. Your first project is created when you first choose a folder, and you can add folders from elsewhere with <strong>Settings &gt; Projects &gt; New project</strong>.</p>
       <figure class="shot">
-        <img src="../images/manual/projects.png" alt="Choosing a project with the button at the top of the sidebar" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/projects.png" alt="Choosing a project with the button at the top of the sidebar" loading="lazy" />
         <figcaption>Pick the project to show with the button at the top of the sidebar</figcaption>
       </figure>
       <ul>
@@ -393,7 +437,7 @@
         <li><strong>Done and archive</strong> — Fold finished projects away in the list. Nothing is deleted.</li>
       </ul>
       <h3 id="workspace-vs-project">How are workspaces different from projects?</h3>
-      <p>Both keep things apart, but at different sizes. <strong>A workspace is a completely separate drawer</strong>, and <strong>a project is a divider inside one drawer</strong>.</p>
+      <p>A <strong>workspace</strong> is a separate database (DB) of its own. A <strong>project</strong> splits to-dos, schedules and note folders inside one DB.</p>
       <table class="keys">
         <tr><th></th><th>Workspace</th><th>Projects</th></tr>
         <tr><td>What is separated</td><td>All data — to-dos, events, groups, projects and passwords are each stored separately</td><td>To-dos, events and note folders within one workspace</td></tr>
@@ -404,15 +448,16 @@
       </table>
       <div class="callout">If you're not sure, start with <strong>projects</strong>. Workspaces cannot be merged later, but projects can be split and merged at any time. The password vault's master password and device sync pairings are also separate for each workspace.</div>
       <p>At the bottom of the sidebar are the workspace switcher (when there are 2 or more workspaces) and the Settings button.</p>
-      <p>In Settings &gt; Tab menu you can choose to show one screen at a time or split the window into several — see <a href="#layout" style="color: var(--accent);">10. Screen layout</a>.</p>
+      <p>In Settings &gt; Tab menu, choose whether to see one screen at a time or several side by side — see <a href="#layout" style="color: var(--accent);">Screen layout</a>.</p>
       <h3>Quick add bar</h3>
       <p>An input box that is always at the bottom of the window, whatever screen you're on. Press <kbd>Ctrl+Q</kbd> or click it to start typing. Adding to-dos, events and notes, and searching, all happen here. It's the feature you'll use most in WakeStride, so the next chapter covers it in detail.</p>
       <figure class="shot">
-        <img src="../images/manual/quick-bar.png" alt="The quick add bar at the bottom of the window" loading="lazy" />
+        <img width="1344" height="52" src="../images/manual/quick-bar.png" alt="The quick add bar at the bottom of the window" loading="lazy" />
         <figcaption>The quick add bar — the <kbd>Ctrl+Q</kbd> mark on the right is its shortcut</figcaption>
       </figure>
     </section>
 
+    <div class="part-head">Every day</div>
     <section class="doc" id="quick">
       <h2><span class="num">03</span> Quick add</h2>
       <p class="lead">Record whatever comes to mind with a few keystrokes and no mouse. Write one line and it reads the date, time, priority and group, then saves it as a to-do or an event.</p>
@@ -425,7 +470,7 @@
         <li>Press <kbd>Enter</kbd> to save; the box is cleared.</li>
       </ol>
       <figure class="shot">
-        <img src="../images/manual/quick-schedule.png" alt="Quick add — type and preview above the box, matching existing items in the middle of the screen" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/quick-schedule.png" alt="Quick add — type and preview above the box, matching existing items in the middle of the screen" loading="lazy" />
         <figcaption>As you type, a preview of what will be saved appears at the bottom and similar existing items appear in the middle, live.</figcaption>
       </figure>
       <p>The box and the results panel keep the same position and size no matter how many results there are. Press <kbd>Esc</kbd> or click outside to close it. What you typed stays, so press <kbd>Ctrl+Q</kbd> again to continue (it's all selected, so you can also just type something new).</p>
@@ -438,7 +483,7 @@
         <tr><td>Repeat</td><td><code>every day</code> <code>daily</code> · <code>every week</code> <code>every mon, wed and fri</code> <code>on tuesdays</code> · <code>weekdays</code> <code>weekends</code> · <code>every month</code> · <code>every year</code> — saved as a repeating event, shown in the preview like <code>↻ Every week Mon·Wed·Fri</code>. Repeats like the third Monday of every month are set in the detailed form (<kbd>Ctrl+Enter</kbd>).</td></tr>
         <tr><td>Priority</td><td><code>!</code> important · <code>!!</code> urgent · <code>!!!</code> important + urgent (write it as a separate word)</td></tr>
         <tr><td>Group</td><td><code>#groupname</code> — leave out spaces in the name (for example <code>#clientonboarding</code>). Typing <code>#</code> opens a suggestion list; pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>.</td></tr>
-        <tr><td>Notes</td><td><code>@notename</code> — typing <code>@</code> opens a list of notes (with their folders); pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>. <strong>At the very start, it writes into that note</strong> (see "Writing straight into a note" below). After a title, it links that note to the to-do or event (see "Linking notes" below).</td></tr>
+        <tr><td>Notes</td><td><code>@note name</code> — type <code>@</code> to get a list of notes (with their folders) and pick one with <kbd>Tab</kbd>/<kbd>Enter</kbd>. <strong>At the very start, it writes into that note</strong> (see "Writing with notes" below). After the title, it links the note to the to-do or schedule.</td></tr>
         <tr><td>Place</td><td><code>/place</code> — typing <code>/</code> lists places you've used before, and as you keep typing, place names appear; pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>. Leave out spaces in the name (for example <code>/NewYork</code>). If several places share a name, or the place isn't on the map, only the text is saved.</td></tr>
         <tr><td>Type</td><td>Starting with <code>@note</code> makes it a <strong>note</strong>; otherwise a date or time makes it an <strong>event</strong>, and anything else a <strong>to-do</strong>. Once a leading <code>@note</code> makes it a note, adding a date after it does not turn it into an event. Each press of <kbd>Tab</kbd> switches to-do → event → note, and your choice stays put.</td></tr>
       </table>
@@ -449,34 +494,31 @@
         <li>Everything except the date, <code>!</code>, <code>#group</code>, <code>@note</code> and <code>/place</code> becomes the title. Always check the preview before saving.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/quick-group.png" alt="The group suggestion list that appears when you type #" loading="lazy" />
+        <img width="1344" height="364" src="../images/manual/quick-group.png" alt="The group suggestion list that appears when you type #" loading="lazy" />
         <figcaption>After typing the start of a group name — group suggestions and the "Urgent" mark</figcaption>
       </figure>
       <figure class="shot">
-        <img src="../images/manual/quick-place.png" alt="The place list for a name shared by several cities (Jung-gu in Incheon, Daejeon, Ulsan, Seoul, Daegu and Busan)" loading="lazy" />
+        <img width="1344" height="390" src="../images/manual/quick-place.png" alt="Place list after typing /중구 — the Jung-gu districts of Daejeon, Ulsan, Seoul, Daegu, Busan and more" loading="lazy" />
         <figcaption>After typing <code>/</code> and a shared place name — when several places share it, pick from the list</figcaption>
       </figure>
 
-      <h3>Writing straight into a note (leading <code>@</code>)</h3>
-      <p>Start with <code>@notename</code> and write after it to leave a memo in that note without opening the Notes screen. You can put <code>#group</code> before the <code>@</code>.</p>
+      <h3 id="quick-note">Writing with notes (<code>@</code>)</h3>
+      <p>Put <code>@</code> <strong>at the start</strong> to write into that note; put it <strong>after the title</strong> to link the note to a to-do or schedule. Type <code>@</code> to get the note list and pick with <kbd>Tab</kbd>/<kbd>Enter</kbd>.</p>
+      <table class="keys col1-wide">
+        <tr><th>Type this</th><th>You get this</th></tr>
+        <tr><td><code>@meeting-notes 3 customer requests</code></td><td>Added as <strong>a new line at the end</strong> of the existing note; the note opens with the cursor at the end. <code>@meeting-notes</code> alone just opens that note.</td></tr>
+        <tr><td><code>#business-plan @ideas.txt first idea</code></td><td>If the note doesn't exist, it is created in the <code>business-plan</code> group folder (what you typed after it becomes the first line) and opened. Without a <code>#group</code>, it goes in the note root folder.</td></tr>
+        <tr><td><code>meeting tomorrow 3pm @weekly-report</code></td><td>Links the note to the schedule. Picking a note also adds the group of the folder it lives in as <code>#group</code>.</td></tr>
+        <tr><td><code>weekly notes</code> → <kbd>Tab</kbd> to <strong>Note</strong></td><td>Creates a new note and opens it: in the <code>#folder</code> if you wrote one, otherwise in the folder of the file open now, otherwise in the note root folder.</td></tr>
+      </table>
       <ul>
-        <li><strong>An existing note</strong> — <code>@minutes 3 client requests to sort out</code> → <kbd>Enter</kbd>. The text is added <strong>as a new line at the end</strong> of the note, and the Notes screen opens with the cursor at the end. With just <code>@minutes</code> and no text, the note opens with the cursor at the end.</li>
-        <li><strong>A note that doesn't exist yet</strong> — <code>#businessplan @ideas.txt first idea</code> → <kbd>Enter</kbd>. <code>ideas.txt</code> is created in the <code>businessplan</code> group folder (with your text as the first line), and the Notes screen opens so you can keep writing. Without <code>#group</code>, it is created in the note root folder.</li>
-        <li>Add <code>.txt</code> or <code>.md</code> to the name to pick the format; without it, the default note format from Settings is used.</li>
-        <li>If that note is open on the Notes screen with unsaved changes, the text is added only to the note on screen and you save it yourself. What you were writing is never overwritten.</li>
-        <li>The preview shows <code>Add to end of note</code> (existing note) or <code>Open note and keep writing</code> with the note name.</li>
+        <li>Add <code>.txt</code> or <code>.md</code> to the name to choose the format; otherwise the default note format in Settings is used. If the name already exists, it becomes <code>name (2)</code>.</li>
+        <li>Write the <code>#group</code> first and the <code>@</code> list shows only notes in that group folder (and its subfolders).</li>
+        <li>If that note is open with unsaved changes, the text is added only to the note on screen and you save it yourself. What you were writing is never overwritten.</li>
+        <li>A linked note opens with one click from the edit window and the project board. Opening the detail window with <kbd>Ctrl+Enter</kbd> keeps the link.</li>
       </ul>
 
-      <h3>Linking notes (<code>@</code> after the title)</h3>
-      <p>You can link a related note while writing a to-do or event. Write the title first and put <code>@</code> after it. Linked notes open with one click from the edit window and the Project Board.</p>
-      <ul>
-        <li><strong>Typing <code>@</code></strong> suggests every note. When you pick one, the group of the folder that note is in is <strong>added automatically</strong> as <code>#group</code> (a folder group is created if there isn't one yet). For example: <code>meeting tomorrow 3pm @week</code> → after picking, <code>meeting tomorrow 3pm @weeklyreport #ProjectA</code></li>
-        <li><strong>If you write <code>#group</code> first</strong>, <code>@</code> suggests only notes inside that group's folder (including subfolders). For an ordinary group that isn't a note folder, no notes are suggested.</li>
-        <li>Notes directly in the note root are linked without a group.</li>
-        <li>The preview shows the note to be linked. If you open the detailed form with <kbd>Ctrl+Enter</kbd>, the link carries over.</li>
-      </ul>
-
-      <h3>Finding and editing existing items</h3>
+      <h3>Finding, editing and cancelling items</h3>
       <p>Existing to-dos, events, notes and settings similar to what you type appear right away in the middle of the screen. Each line shows the following so items with the same title can be told apart.</p>
       <ul>
         <li>Left: whether it's a <strong>to-do / event / note / setting</strong></li>
@@ -487,30 +529,9 @@
       <p>Choose with <kbd>↓</kbd>/<kbd>↑</kbd> and press <kbd>Enter</kbd> (or click): to-dos and events open in the <strong>edit window</strong>, notes open on the Notes screen, and settings jump to their tab. Add <code>#group</code> to show only that group's items.</p>
       <p><strong>Cancel right here</strong> — with a to-do or event row selected, press <kbd>Ctrl+Delete</kbd>, or hover over the row and press the <strong>Cancel task</strong>/<strong>Cancel event</strong> button. A confirm box opens where you can write a one-line reason (or leave it empty). For a repeating event, choose <strong>Cancel this date only</strong> or <strong>Cancel all dates from today</strong>, based on the next occurrence. Pressing it again on a cancelled row does <strong>Undo cancel</strong>. For more about cancelling, see <a href="#calendar-cancel" style="color: var(--accent);">Cancelling events and to-dos</a>.</p>
       <figure class="shot">
-        <img src="../images/manual/quick-search.png" alt="Searching for 'meeting' — to-do, event and note results with type, group and date, one event selected" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/quick-search.png" alt="Searching for 'meeting' — to-do, event and note results with type, group and date, one event selected" loading="lazy" />
         <figcaption>Results for "meeting" — with an event chosen using <kbd>↓</kbd>, press <kbd>Enter</kbd> to open the edit window.</figcaption>
       </figure>
-
-      <h3>Creating a note right away</h3>
-      <p>Write a title, choose <strong>Note</strong> with <kbd>Tab</kbd> and press <kbd>Enter</kbd>: a note file is created and opened so you can keep writing. Its location is decided in this order (the preview shows it).</p>
-      <ol class="steps">
-        <li>The folder named with <code>#foldername</code>, if you wrote one</li>
-        <li>Otherwise, the folder of the file currently open on the Notes screen</li>
-        <li>Otherwise, the note root folder</li>
-      </ol>
-      <p>If a note with the same name already exists, it isn't overwritten; <code>name (2)</code> is created instead.</p>
-
-      <h3>Quick add keys</h3>
-      <table class="keys">
-        <tr><td><kbd>Ctrl+Q</kbd></td><td>Go to the input bar</td></tr>
-        <tr><td><kbd>Enter</kbd></td><td>Save (or open the existing item if one is selected)</td></tr>
-        <tr><td><kbd>Shift+Enter</kbd></td><td>Save and keep typing — for adding several in a row</td></tr>
-        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>Change type (to-do → event → note), pick a group or note suggestion</td></tr>
-        <tr><td><kbd>Ctrl+Enter</kbd></td><td>Open the detailed form filled with what you typed (to add repeat, linked note, description and so on). If an existing item is selected, opens its edit window</td></tr>
-        <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>Select an existing item</td></tr>
-        <tr><td><kbd>Ctrl+Delete</kbd></td><td>Cancel the selected to-do or event (undo if already cancelled)</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>Close suggestions → close the input bar (what you typed is kept)</td></tr>
-      </table>
 
       <h3>A sample workday</h3>
       <table class="keys">
@@ -523,38 +544,29 @@
         <tr><td>Finding something from before</td><td><code>quote</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → change the date or mark it done in the edit window</td></tr>
       </table>
       <p>Saved items show up right away in the Matrix (to-dos, in their importance/urgency box), the Calendar (events) and the board on the Dashboard's Projects tab (by group).</p>
+      <p>All keys for the quick add window are in <a href="#shortcuts" style="color: var(--accent);">Shortcuts</a>.</p>
       <div class="callout">To fill in group, repeat and linked note from the start, open the detailed form directly with <kbd>Ctrl+Shift+N</kbd> (to-do) / <kbd>Ctrl+Shift+A</kbd> (event). Every window, including the detailed form, closes with <kbd>Esc</kbd>.</div>
     </section>
 
     <section class="doc" id="note">
       <h2><span class="num">04</span> Notes</h2>
       <p class="lead">A file tree on the left and an editor on the right. The note folder is the center of how WakeStride is organized.</p>
-      <div class="callout">As soon as a folder is created it becomes a <strong>group</strong> in the Matrix and Calendar — events and to-dos are sorted following your note folders, and the Matrix color tags, Calendar bar colors and the Dashboard project board all follow these groups.</div>
-      <h3>Creating files and folders</h3>
-      <p>You can also create one from the quick add bar: write a title and choose <strong>Note</strong> with <kbd>Tab</kbd> (see <a href="#quick" style="color: var(--accent);">03. Quick add</a>).</p>
-      <p>Click the <strong>File</strong> / <strong>Folder</strong> buttons above the tree, or "New file"/"New folder" in the right-click menu, and a name box appears right in the tree. <kbd>Enter</kbd> confirms and <kbd>Esc</kbd> cancels. Renaming works the same way, in the tree. You can also click a file or folder and press <kbd>F2</kbd> to rename it (for files, only the part before the extension is selected).</p>
-      <h3>Right-click (long-press) menu</h3>
+      <p>Creating, renaming, dragging and deleting files and folders work like a normal file explorer (buttons at the top of the tree, or right-click). Keys are in <a href="#shortcuts" style="color: var(--accent);">Shortcuts</a>. This section covers what only WakeStride does.</p>
+      <h3>Folder = group</h3>
       <ul>
-        <li>New file / New folder</li>
-        <li><strong>New drawing</strong> — draw on a blank page and save it as a drawing file in that folder.</li>
-        <li>Show in Explorer <em>(Windows desktop only)</em></li>
-        <li>Rename (<kbd>F2</kbd>)</li>
-        <li>Move to top level <em>(only for items inside a folder)</em></li>
-        <li>Change group color / Clear color <em>(folders only)</em></li>
-        <li><strong>Split into a project</strong> <em>(folders only)</em> — makes that folder and its notes, to-dos and events a separate project.</li>
-        <li><strong>Add event</strong> / <strong>Add to-do</strong> — opens the event or to-do form with that folder (or the file's parent folder) already chosen as the group. When used on a file, that file is also set as the linked note.</li>
-        <li>Delete</li>
+        <li>A new folder is a to-do and schedule <strong>group</strong> right away. The matrix color tags, calendar bar colors and project board rows are all split by these groups.</li>
+        <li>Right-click a folder and choose <strong>Change group color</strong> to set the group's color.</li>
+        <li>Right-click a folder or file and choose <strong>Add schedule</strong> / <strong>Add to-do</strong> to open the form with that folder already chosen as the group. From a file, that file is also linked as the note.</li>
+        <li>In quick add, pick a group with <code>#folder name</code> and a note with <code>@note</code> (<a href="#quick-note" style="color: var(--accent);">Writing with notes</a>).</li>
       </ul>
+      <h3>Split into a project</h3>
+      <p>Right-click a folder and choose <strong>Split into project</strong> to move that folder's group, to-dos and schedules into a new project. Folders and files stay where they are. To undo, right-click again and choose <strong>Merge back into original project</strong>.</p>
       <figure class="shot shot-narrow">
-        <img src="../images/manual/note-context-menu.png" alt="Note tree right-click menu — New file, New folder, New drawing, Rename, Add event, Add to-do and more" loading="lazy" />
+        <img width="400" height="498" src="../images/manual/note-context-menu.png" alt="Note tree right-click menu — New file / New folder / New drawing / Rename / Change group color / Split into project / Add schedule / Add todo, and more" loading="lazy" />
         <figcaption>Folder/file right-click menu</figcaption>
       </figure>
-      <h3>Using the tree with the keyboard</h3>
-      <p>Press <kbd>Ctrl+\</kbd> to open the tree and move into it. Move and expand folders with the arrow keys, and open a file with <kbd>Enter</kbd>. Select several with <kbd>Shift</kbd>+arrow keys to open or delete them at once. <kbd>Esc</kbd> returns to the editor, and <kbd>Ctrl+Shift+\</kbd> collapses the tree. All keys are in <a href="#shortcuts" style="color: var(--accent);">12. Shortcuts</a>.</p>
-      <p>With the mouse, <kbd>Shift</kbd>+click and <kbd>Ctrl</kbd>+click select several items so you can drag them all at once.</p>
       <h3>Editor</h3>
       <ul>
-        <li>Keep several files open as tabs. <kbd>Ctrl+Tab</kbd> goes to the next tab, <kbd>Ctrl+W</kbd> closes a tab, <kbd>Ctrl+S</kbd> saves.</li>
         <li>Markdown (.md) files open in <strong>Live</strong> mode (edit right in the formatted view). Switch to <strong>Source</strong> mode (type the syntax directly) with the <strong>Live | Source</strong> buttons at the top or <kbd>Ctrl+E</kbd>.</li>
         <li>In Live mode, code blocks follow the background (light/dark) set in Settings &gt; Editor and show the language name at the top (you choose how it's shown on the same screen).</li>
         <li>Two seconds after you stop typing (or when you move to another screen), all unsaved tabs are backed up automatically, so your latest work comes back even if you close the app without saving. Unsaved tabs keep their "modified" mark, and the file is only written when you press <kbd>Ctrl+S</kbd>.</li>
@@ -562,7 +574,7 @@
         <li>Image files such as PNG and JPG are shown as pictures. Files that aren't text (UTF-8) can't be edited or saved, so the original is never damaged.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/note.png" alt="Notes screen — file tree on the left, Markdown editor on the right" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/note.png" alt="Notes screen — file tree on the left, a meeting note open in Live mode on the right" loading="lazy" />
         <figcaption>File tree + editor (Live mode). Change the view with the Live/Source buttons at the top.</figcaption>
       </figure>
       <h3 id="drawing">Adding drawings</h3>
@@ -587,7 +599,7 @@
         <li>A new tab named like <code>Compare: A ↔ B</code> opens. The base file is on the left and the other one on the right.</li>
       </ol>
       <figure class="shot shot-narrow">
-        <img src="../images/manual/note-compare-menu.png" alt="Compare button menu — Compare with pasted text, Compare with an open tab" loading="lazy" />
+        <img width="236" height="120" src="../images/manual/note-compare-menu.png" alt="Compare button menu — Compare with pasted text, Compare with an open tab" loading="lazy" />
         <figcaption>Compare button menu</figcaption>
       </figure>
       <ul>
@@ -596,7 +608,7 @@
         <li>Edits to the original tab show up in the comparison right away. Close the comparison tab when you're done; the original files are not changed.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/note-compare.png" alt="Comparison screen — two files side by side with changed lines and characters highlighted" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/note-compare.png" alt="Comparison screen — two files side by side with changed lines and characters highlighted" loading="lazy" />
         <figcaption>Document comparison — base file on the left, the other on the right</figcaption>
       </figure>
     </section>
@@ -614,11 +626,11 @@
         <li>When not all events fit in a day, the number left over is shown next to the date, like <strong>+2</strong>. Hover to see the titles, and click to see all of that day's events.</li>
         <li>Public holidays are labeled under the date automatically.</li>
         <li>Scroll the mouse wheel to move between months.</li>
-        <li>With the keyboard, choose a date with the arrow keys and press <kbd>Enter</kbd> to enter that day's list or create a new event. Change months with <kbd>PageUp</kbd>/<kbd>PageDown</kbd> (the week view works the same way). All keys are in <a href="#shortcuts" style="color: var(--accent);">12. Shortcuts</a>.</li>
+        <li>With the keyboard, pick a date with the arrow keys and press <kbd>Enter</kbd> to enter that day's list or create a schedule. Change months with <kbd>PageUp</kbd>/<kbd>PageDown</kbd> (the week view works the same). All keys are in <a href="#shortcuts" style="color: var(--accent);">Shortcuts</a>.</li>
         <li>When the window gets narrow (three-way split, custom layout and so on), bars automatically turn into small dots.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/calendar-month.png" alt="Calendar month view — event bars by date and the day panel on the right" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/calendar-month.png" alt="Calendar month view — event bars by date and the day panel on the right" loading="lazy" />
         <figcaption>Month view — the selected date's events appear in the panel on the right.</figcaption>
       </figure>
       <h3>Week view</h3>
@@ -630,7 +642,7 @@
         <li>The current time is marked with a red line, and the view scrolls to the current hour when opened.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/calendar-week.png" alt="Calendar week view — events laid out on an hourly grid" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/calendar-week.png" alt="Calendar week view — events laid out on an hourly grid" loading="lazy" />
         <figcaption>Week view — see your events hour by hour.</figcaption>
       </figure>
       <div class="callout"><strong>Note:</strong> Press <kbd>Esc</kbd> while dragging to cancel. Dragging may not work in the calendar inside the desktop widget — in that case, click the item and change the date in the edit window.</div>
@@ -671,7 +683,7 @@
       <h2><span class="num">06</span> Matrix</h2>
       <p class="lead">The Eisenhower matrix — see your to-dos in four boxes by importance and urgency.</p>
       <figure class="shot">
-        <img src="../images/manual/matrix.png" alt="Matrix screen — to-dos sorted into four boxes with color tags" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/matrix.png" alt="Matrix screen — to-dos sorted into four boxes with color tags" loading="lazy" />
         <figcaption>Four quadrants of importance and urgency. The color tag before a title shows its group.</figcaption>
       </figure>
       <ul>
@@ -691,11 +703,12 @@
         <li>The view you chose last is kept the next time you start the app.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/matrix-checklist.png" alt="Matrix checklist view — a single list of to-dos with quadrant color blocks" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/matrix-checklist.png" alt="Matrix checklist view — a single list of to-dos with quadrant color blocks" loading="lazy" />
         <figcaption>Checklist view — ordered Important &amp; urgent → Urgent → Important → Neither</figcaption>
       </figure>
     </section>
 
+    <div class="part-head">Review</div>
     <section class="doc" id="dashboard">
       <h2><span class="num">07</span> Dashboard</h2>
       <p class="lead">It has a Review tab (<kbd>R</kbd>) and a Projects tab (<kbd>P</kbd>). You can see only the project chosen in the sidebar, or <strong>All</strong> together.</p>
@@ -710,7 +723,7 @@
         <li><strong>Review note</strong> — done, postponed and unfinished items are summarized for you. Just write your <strong>thoughts</strong> and click <strong>Save as note</strong>, and it's kept as a weekly or monthly note in the <code>Retrospectives</code> folder of your note folder (or of the chosen project's folder).</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/dashboard-review.png" alt="Dashboard Review — app usage grid, group balance, to-dos and review note" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/dashboard-review.png" alt="Dashboard Review — app usage grid, group balance, to-dos and review note" loading="lazy" />
         <figcaption>Review tab</figcaption>
       </figure>
       <h3>Projects</h3>
@@ -724,26 +737,99 @@
       <p>The <strong>board</strong> has one row of dates at the top, with groups (note folders) and subgroups below as indented rows, and the month's events and to-dos drawn as date bars. A thin bar on each group row shows when that group's work starts and ends, so you can see the span even when it's folded. If an event has to-dos attached, click its bar to expand the list, and repeating events get a cell on each day they occur. Events (or to-dos) with the same name in the same group are gathered on one row like <strong>Day off ×4</strong>, even if added separately; click the name to pick a date to open. Only overlapping dates move to the next row. Switch with <strong>Month / Full period</strong> (<kbd>V</kbd>) to see the whole project on one screen.</p>
       <p>If you pushed back the date of a to-do or event, the edit window shows something like <strong>Postponed 2 times</strong> under the date; click it to see when it was changed and to which dates.</p>
       <figure class="shot">
-        <img src="../images/manual/dashboard-projects.png" alt="Dashboard Projects — progress, plan vs. actual chart, project board" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/dashboard-projects.png" alt="Dashboard Projects — progress, plan vs. actual chart, project board" loading="lazy" />
         <figcaption>Projects tab — progress and board for a project with a due date</figcaption>
       </figure>
     </section>
 
+    <section class="doc" id="graph">
+      <h2><span class="num">08</span> Graph</h2>
+      <p class="lead">Shows how projects, folders, notes, schedules, to-dos and places connect, like constellations in the night sky. See at a glance where work piles up and what has been left alone.</p>
+      <figure class="shot">
+        <img width="1400" height="880" src="../images/manual/graph.png" alt="Graph screen — four projects spread like constellations on a dark background, counts and filter buttons on top, a time bar below" loading="lazy" />
+        <figcaption>Each project is a big star, with its folders, notes, schedules and todos linked around it</figcaption>
+      </figure>
+      <h3>Turning on the graph</h3>
+      <p>It is off at first. Set Graph to <strong>On</strong> in <strong>Settings &gt; Tab menu</strong> and a graph icon appears in the sidebar.</p>
+      <h3>How to read it</h3>
+      <ul>
+        <li>Each dot is one project, folder, note, schedule, to-do or place. A line means "is inside" or "is linked to".</li>
+        <li>Zoom with the mouse wheel and drag to move. Hover a dot to see its name and number of links; only its neighbors stay bright.</li>
+        <li>Click a <strong>note</strong> to preview it (<strong>Open in Notes</strong> takes you there), a <strong>schedule or to-do</strong> to open its edit window, a <strong>place</strong> to open a small map. Clicking a project or folder zooms in on it.</li>
+        <li>Type a name in <strong>Find</strong> at the top right and press <kbd>Enter</kbd> to jump to that dot. <strong>Fit all</strong> brings every dot into view.</li>
+      </ul>
+      <h3>Colors and filters</h3>
+      <table class="keys">
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td>Kind chips</td><td>Hide or show projects, folders, notes, schedules, to-dos and places one kind at a time</td></tr>
+        <tr><td>Color &gt; Kind</td><td>A different color for each kind</td></tr>
+        <tr><td>Color &gt; Status</td><td>Overdue (red) · This week (orange) · Plenty of time (green) · Done (gray) · Cancelled (dashed lavender ring). Folders and notes follow the most urgent item inside them</td></tr>
+        <tr><td>Color &gt; Recent activity</td><td>When something last moved (within a week · a month · 3 months · half a year+). Places left alone for long look dark</td></tr>
+        <tr><td>Notes without links</td><td>Only notes with no schedule or to-do attached stay bright</td></tr>
+        <tr><td>Hide done and past schedules</td><td>Leaves out finished to-dos and past schedules</td></tr>
+        <tr><td>3D</td><td>A 3D view you can spin like space (experimental). Turn it off on slow PCs</td></tr>
+      </table>
+      <h3>Watching over time</h3>
+      <p>Press play on the bar at the bottom to replay how work appeared and finished, from the beginning until now. Drag the bar to see a given date, and press <strong>Now</strong> to come back. It also shows how many items were added and to-dos finished in the last 30 days, and the busiest place.</p>
+    </section>
+
+    <section class="doc" id="map">
+      <h2><span class="num">09</span> Map and standby screen</h2>
+      <p class="lead">A map from the whole world down to cities and districts, and a world map clock to show when you're away. Both work without the internet.</p>
+      <h3>Turning on the map</h3>
+      <p>It's off at first. Turn the map <strong>on</strong> in <strong>Settings &gt; Tab menu</strong> and a map icon appears in the sidebar.</p>
+      <figure class="shot">
+        <img width="1400" height="880" src="../images/manual/map.png" alt="World map — search box at top left, schedule and todo pins in Japan and Korea, zoom, day/night, lights, roads and enlarge buttons on the right" loading="lazy" />
+        <figcaption>Whole-world view — schedules and todos with a place show up as pins</figcaption>
+      </figure>
+      <ul>
+        <li>Zoom with the mouse wheel and drag to move. As you zoom in, countries split into provinces and then into cities and districts.</li>
+        <li>Find a place with <kbd>Ctrl+F</kbd>. You can write "Shibuya", "渋谷" or "시부야", and you can add the larger region too, as in "Busan Jung-gu".</li>
+        <li>The sun/moon button on the right turns current day and night on and off, and the light bulb button does the same for city lights in night areas.</li>
+        <li>Zoom in to see major roads (highways in orange) and shipping routes (blue dotted lines). Turn them on and off with the road button below the bulb. Only major roads are included, so it isn't meant for directions.</li>
+      </ul>
+      <div class="callout">Many Korean and Japanese names for cities and districts abroad have no established translation and are written by pronunciation, so they may differ slightly from the spelling actually used.</div>
+      <h3>Standby</h3>
+      <figure class="shot">
+        <img width="1400" height="880" src="../images/manual/standby.png" alt="Standby screen — clock at top left, world times at top right, world map with day, night and city lights" loading="lazy" />
+        <figcaption>Move the mouse and buttons appear at the bottom, then fade away</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Enlarge</strong> opens it inside the WakeStride window and <strong>Full screen</strong> across the whole monitor. Open it with the button on the right of the map screen or from Settings &gt; Tab menu, and press <kbd>Esc</kbd> to go back.</li>
+        <li>The globe can stay still or rotate, with a slider for the speed. Day, night and city lights can be turned on and off too.</li>
+        <li>Under <strong>Standby screen</strong> in Settings &gt; Tab menu, you can make it open automatically after a few idle minutes. When it opened by itself, any key closes it.</li>
+      </ul>
+      <h3>Adding a place to events and to-dos</h3>
+      <p>Write it in the <strong>Place</strong> field of the event or to-do form. Type a place name and pick from the list, or write anything you like, such as "HQ 3rd floor meeting room". The place is shown in the Calendar and Matrix too.</p>
+      <h3>Seeing events and to-dos on the map</h3>
+      <figure class="shot">
+        <img width="1400" height="880" src="../images/manual/map-pins.png" alt="Zoomed-in map of Korea — major roads, event and to-do pins with cluster counts, list on the right" loading="lazy" />
+        <figcaption>Zoomed-in map — a pin with a number is several pins grouped together</figcaption>
+      </figure>
+      <ul>
+        <li>Places set to a region on the map appear as <strong>pins</strong>. Nearby pins are grouped with a count; click to zoom in and split them.</li>
+        <li>In the list on the right, choose the <strong>period</strong> ("Upcoming" at first) and <strong>Events / To-dos</strong>.</li>
+        <li>Click a region to see only its events and to-dos, and use <strong>Add event here</strong> to open the form with the place filled in.</li>
+        <li>Click <strong>Show on map</strong> in the edit window to open the map at that place.</li>
+      </ul>
+    </section>
+
+    <div class="part-head">Keeping and setting up</div>
     <section class="doc" id="vault">
-      <h2><span class="num">08</span> Passwords</h2>
+      <h2><span class="num">10</span> Passwords</h2>
       <p class="lead">Keep server and site logins (name, URL, IP, port, ID, password, notes) in one place. It's off at first; turn it <strong>on</strong> in <strong>Settings &gt; Tab menu</strong> and a key icon appears in the sidebar (it stays on for people already using it).</p>
       <h3>Master password</h3>
       <ul>
         <li>The first time, you set a <strong>master password</strong> (at least 6 characters, entered twice). After that, you enter it each time you open this screen.</li>
         <li>It locks again automatically when you go to another screen. You can also lock it right away with the lock button at the top right.</li>
         <li>Change the master password with the key button (after confirming the current one). If the vault is synced with device sync, the other PCs open with the new password from then on.</li>
-        <li>Each workspace has its own master password. When you sync the vault with device sync, the paired PCs use the same master password (<a href="#sync-vault" style="color: var(--accent);">14. Using several devices</a>).</li>
+        <li>The master password is set per workspace. When you sync the vault with device sync, the paired PCs use the same master password (<a href="#sync-vault" style="color: var(--accent);">Using several devices</a>).</li>
       </ul>
       <figure class="shot shot-narrow">
-        <img src="../images/manual/vault-lock.png" alt="The first password screen — setting the master password" loading="lazy" />
+        <img width="376" height="328" src="../images/manual/vault-lock.png" alt="The first password screen — setting the master password" loading="lazy" />
         <figcaption>The first time — setting a master password</figcaption>
       </figure>
-      <div class="callout">Everything you save is <strong>encrypted</strong> with the master password, so nobody can read it even by opening the data or backup files. But <strong>if you forget the master password, there is no way to recover what you saved.</strong> Keep a separate backup with Excel export, described below.<br />The first time you open the vault after updating to v0.9.3, it is converted once to a new format. Your passwords stay the same, and a backup is made automatically before the change. The converted vault can't be opened with earlier versions of the app.</div>
+      <div class="callout">Everything you save is <strong>encrypted</strong> with the master password, so no one can read it even by opening the data or backup files. The flip side: <strong>if you forget the master password, there is no way to recover what you saved.</strong> Keep a separate backup with the Excel export below.</div>
       <h3>List and detail screens</h3>
       <ul>
         <li>In the list, passwords are always hidden as <code>●●●●●●●●</code> (not even the length is shown).</li>
@@ -754,11 +840,11 @@
         <li>IPs are entered in four boxes with the dots already in place, like in network settings. Typing three digits or a dot (<kbd>.</kbd>) moves to the next box, and <kbd>Backspace</kbd> in an empty box goes back. Paste a whole IP like <code>10.0.1.21</code> and it's split across the four boxes.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/manual/vault-list.png" alt="Password list — table with passwords hidden, and the Excel menu" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/vault-list.png" alt="Password list — table with passwords hidden, and the Excel menu" loading="lazy" />
         <figcaption>List screen — hover the Excel button to open its menu</figcaption>
       </figure>
       <figure class="shot">
-        <img src="../images/manual/vault-detail.png" alt="Password detail screen — IP boxes with dots and copy buttons" loading="lazy" />
+        <img width="1400" height="880" src="../images/manual/vault-detail.png" alt="Password detail screen — IP boxes with dots and copy buttons" loading="lazy" />
         <figcaption>Detail (edit) screen</figcaption>
       </figure>
       <h3>Importing and backing up with Excel</h3>
@@ -772,7 +858,7 @@
     </section>
 
     <section class="doc" id="widget">
-      <h2><span class="num">09</span> Desktop widget</h2>
+      <h2><span class="num">11</span> Desktop widget</h2>
       <p class="lead">A widget that sits right on your desktop among the icons. It always stays at the back and never covers other windows.</p>
       <ul>
         <li>Click <strong>Open/close widget</strong> in Settings &gt; General &gt; Desktop widget.</li>
@@ -782,17 +868,17 @@
         <li>Changes to events and to-dos in the Calendar and Matrix show up in the widget right away. The theme (light/dark) and accent color in Settings &gt; Appearance apply to the widget too.</li>
       </ul>
       <figure class="shot">
-        <img src="../images/widget-dark.png" alt="The WakeStride widget on the desktop — calendar and matrix" loading="lazy" />
+        <img width="1109" height="1354" src="../images/widget-dark.png" alt="The WakeStride widget on the desktop — calendar and matrix" loading="lazy" />
         <figcaption>The widget among the desktop icons — the quick add bar is at the bottom</figcaption>
       </figure>
       <h3>Typing straight into the widget</h3>
-      <p>The widget has the same <strong>quick add bar</strong> at the bottom as the main window. Click the box, or click the widget and press <kbd>Ctrl+Q</kbd>, write one line and press <kbd>Enter</kbd> to save. The rules and keys are the same as in <a href="#quick" style="color: var(--accent);">03. Quick add</a>.</p>
+      <p>The widget has the same <strong>quick add bar</strong> at the bottom as the main window. Click the box, or click the widget and press <kbd>Ctrl+Q</kbd>, type one line and press <kbd>Enter</kbd> to save. Rules and keys are the same as in <a href="#quick" style="color: var(--accent);">Quick add</a>.</p>
       <p>Notes created in the widget, or opened from its search results, open in the main window.</p>
       <div class="callout">The widget has no frame or close button. Turning it on or off and positioning it are all done in Settings. (Desktop only.)</div>
     </section>
 
     <section class="doc" id="layout">
-      <h2><span class="num">10</span> Screen layout</h2>
+      <h2><span class="num">12</span> Screen layout</h2>
       <p class="lead">Turn <strong>Custom screen</strong> <strong>on</strong> in Settings &gt; Tab menu and choose a layout. When it's off, you see a single screen at a time.</p>
       <ul>
         <li><strong>Single</strong> — shows one screen at a time (the default).</li>
@@ -803,47 +889,47 @@
     </section>
 
     <section class="doc" id="settings">
-      <h2><span class="num">11</span> Settings</h2>
+      <h2><span class="num">13</span> Settings</h2>
       <p class="lead">Settings has 11 tabs.</p>
       <figure class="shot">
-        <img src="../images/manual/settings-general.png" alt="Settings — tab list on the left, General tab on the right" loading="lazy" />
+        <img width="768" height="722" src="../images/manual/settings-general.png" alt="Settings — tab list on the left, General tab on the right" loading="lazy" />
         <figcaption>Settings &gt; General tab</figcaption>
       </figure>
       <table class="keys">
         <tr><th>Tab</th><th>What it does</th></tr>
         <tr><td>General</td><td>Language, start screen, default extension for new notes, desktop widget on/off, contents, opacity and position</td></tr>
-        <tr><td>Tab menu</td><td>Turn the map, passwords and custom screen on or off, with their settings (what to show on the map, standby screen, extra password fields and so on)</td></tr>
+        <tr><td>Tab menu</td><td>Turn Graph, Map, Passwords and Custom screen on or off, with their own options (what to show on the map, standby screen, extra password fields, and more)</td></tr>
         <tr><td>Workspace</td><td>Add, switch, rename and delete workspaces, note folder, folder↔group sync (<a href="#workspace-vs-project" style="color: var(--accent);">how it differs from projects</a>)</td></tr>
         <tr><td>Projects</td><td>Create, edit, complete, archive and delete projects, and set this PC's note folder</td></tr>
         <tr><td>Appearance</td><td>Theme (light/dark), accent color, corner shape</td></tr>
         <tr><td>Editor</td><td>Font, background, color theme and how Markdown is displayed</td></tr>
         <tr><td>Shortcut</td><td>The full list of shortcuts (read-only) — quick add keys and input rules are here too</td></tr>
         <tr><td>Backup &amp; trash</td><td>Automatic data backup, backup folder, restore, and recovering deleted to-dos and events</td></tr>
-        <tr><td>Device sync</td><td>Sync your own PCs without a server — turn it on, pair, and choose how notes are synced (<a href="#sync" style="color: var(--accent);">14. Using several devices</a>)</td></tr>
+        <tr><td>Device sync</td><td>Sync your own PCs without a server — turn on, pair, choose how to sync notes (<a href="#sync" style="color: var(--accent);">Using several devices</a>)</td></tr>
         <tr><td>Advanced</td><td>Reset to-dos, events, groups or all data (backed up automatically first)</td></tr>
         <tr><td>About</td><td>Version, update check, replay feature tips, feedback, open-source licenses</td></tr>
       </table>
       <figure class="shot">
-        <img src="../images/manual/settings-tabs.png" alt="Settings Tab menu — map and passwords turned on, with map display and standby settings below" loading="lazy" />
+        <img width="768" height="722" src="../images/manual/settings-tabs.png" alt="Settings Tab menu — map and passwords turned on, with map display and standby settings below" loading="lazy" />
         <figcaption>Tab menu — turn on a screen and its detailed settings appear right below</figcaption>
       </figure>
       <div class="shot-row">
         <figure class="shot">
-          <img src="../images/manual/settings-appearance.png" alt="Settings Appearance tab — theme, accent color, corners" loading="lazy" />
+          <img width="768" height="722" src="../images/manual/settings-appearance.png" alt="Settings Appearance tab — theme, accent color, corners" loading="lazy" />
           <figcaption>Appearance tab</figcaption>
         </figure>
         <figure class="shot">
-          <img src="../images/manual/settings-shortcuts.png" alt="Settings Shortcuts tab — global shortcuts and quick add keys" loading="lazy" />
+          <img width="768" height="722" src="../images/manual/settings-shortcuts.png" alt="Settings Shortcuts tab — global shortcuts and quick add keys" loading="lazy" />
           <figcaption>Shortcuts tab</figcaption>
         </figure>
       </div>
       <figure class="shot shot-narrow">
-        <img src="../images/manual/settings-about.png" alt="Settings About tab — version, update check, storage, feature tips" loading="lazy" />
+        <img width="768" height="722" src="../images/manual/settings-about.png" alt="Settings About tab — version, update check, storage, feature tips" loading="lazy" />
         <figcaption>About tab — version and storage</figcaption>
       </figure>
       <h3 id="backup">Backup and restore</h3>
       <figure class="shot">
-        <img src="../images/manual/settings-backup.png" alt="Settings Backup &amp; trash tab — automatic backup, backup folder, restore list, trash" loading="lazy" />
+        <img width="768" height="722" src="../images/manual/settings-backup.png" alt="Settings Backup &amp; trash tab — automatic backup, backup folder, restore list, trash" loading="lazy" />
         <figcaption>Backup &amp; trash tab</figcaption>
       </figure>
       <ul>
@@ -857,8 +943,74 @@
       <p>Restores deleted to-dos and events to where they were. If their group no longer exists, they come back without a group. Things erased with a reset in the Advanced tab are not in the trash; restore them from a backup.</p>
     </section>
 
+    <section class="doc" id="sync">
+      <h2><span class="num">14</span> Using several devices</h2>
+      <p class="lead">Syncs your own PCs directly on the same network, with no server or cloud.</p>
+      <ol class="steps">
+        <li>On both PCs, turn on the <strong>Device sync</strong> switch at the top of <strong>Settings &gt; Device sync</strong>. If a firewall prompt appears the first time (on macOS, a prompt to accept incoming connections), click <strong>Allow</strong>.</li>
+        <li>If no device is paired yet, the <strong>Pair a new device</strong> box appears right below (if one is already paired, click <strong>+ Pair a new device</strong>). On one PC, click <strong>① Make a code</strong> to get a 12-character code (usable once, for 5 minutes).</li>
+        <li>On the other PC, enter that code in <strong>② Enter that code</strong> and click <strong>Pair</strong>. If it isn't found automatically, open <strong>If it is not found automatically: enter the address</strong> and type the address shown under <strong>This PC's name and address</strong> on the other screen.</li>
+        <li>To-dos and events are merged right away (after an automatic backup). For notes, look at the comparison and choose <strong>Combine both</strong> / <strong>This computer → other</strong> / <strong>Other → this computer</strong>. Until you choose, notes are left alone and the paired device card shows <strong>Notes: first sync needed</strong>.</li>
+      </ol>
+      <figure class="shot">
+        <img width="768" height="705" src="../images/manual/sync-pair.png" alt="Pair a new device — the code made on one PC and the box to enter it on the other" loading="lazy" />
+        <figcaption>① Make a code on one PC, ② enter it on the other</figcaption>
+      </figure>
+      <figure class="shot">
+        <img width="768" height="705" src="../images/manual/sync-notes.png" alt="Move notes — choose combine both, get or send" loading="lazy" />
+        <figcaption>The first time, choose how to sync notes</figcaption>
+      </figure>
+      <p>After that, whenever both PCs are on, changes are passed over within seconds of saving. To sync right away, click <strong>Sync now</strong>.</p>
+      <figure class="shot">
+        <img width="768" height="705" src="../images/manual/sync-paired.png" alt="Paired device card — status dot, what's synced, Sync now button" loading="lazy" />
+        <figcaption>After pairing — a green dot means in sync</figcaption>
+      </figure>
+      <ul>
+        <li><strong>What's synced</strong> — when on, to-dos, events, notes (files in project folders), groups and projects are always synced. The password vault is synced only if you turn it on separately (see below).</li>
+        <li><strong>Not synced</strong> — settings and unsaved notes</li>
+        <li><strong>If both sides edit the same thing</strong> — for to-dos and events, the later edit wins. For notes, the later one wins and the other is kept as "name (conflict copy …).md".</li>
+        <li><strong>Changed or deleted notes</strong> are kept for 30 days in <code>.wakeup/sync-trash</code> in the project folder.</li>
+        <li>Notes you don't want synced can be left out on each PC under <strong>What to sync &gt; Choose notes not to sync</strong>.</li>
+        <li>The dot on a paired device card shows its status: green is in sync, gray is not connected (the other PC is off or on another network), red is a problem.</li>
+        <li>Pairing is <strong>between workspaces</strong>. Syncing happens only while that workspace is open on both sides.</li>
+        <li>If the two PCs run different versions, they don't sync and you're asked to update. They also don't sync if their clocks differ by more than 2 minutes.</li>
+      </ul>
+      <h3 id="sync-vault">Syncing the password vault</h3>
+      <ul>
+        <li>Turn on the <strong>Password vault</strong> switch under <strong>What to sync</strong>. It's off at first, and it syncs only when it's on <strong>on both PCs</strong>.</li>
+        <li>The vault is exchanged while locked (encrypted). So it syncs even while locked, and the master password is never sent anywhere.</li>
+        <li>If only one PC has a vault, the other simply receives it and opens it with the same master password.</li>
+        <li>If both PCs have their own vault, <strong>Join password vaults</strong> appears at the top of the Passwords screen. Enter the other vault's master password, and the two become one with all entries kept, and this PC's master password changes to that password. A backup is made automatically first.</li>
+        <li>If an entry is edited on both sides, the later edit wins. Deleted entries are deleted on the other PC too (after an automatic backup).</li>
+        <li>If the master password is changed on both PCs at the same time, only the later one is kept.</li>
+      </ul>
+      <div class="callout"><strong>Device sync can't be turned on if your data is in a cloud folder such as Google Drive.</strong> Using it together with a cloud service that replaces whole files could damage your data. Set your note folder to an ordinary folder on the PC. Everything exchanged is encrypted and doesn't go through the internet. Unpairing leaves the data already exchanged on both devices.</div>
+    </section>
+
+    <section class="doc" id="update">
+      <h2><span class="num">15</span> Updates</h2>
+      <p>When the app starts, it checks for a new version and only tells you at the bottom right if there is one.</p>
+      <figure class="shot">
+        <img width="700" height="400" src="../images/manual/update-notice.png" alt="New version notice — what's new, Later and Update now buttons" loading="lazy" />
+      </figure>
+      <ul>
+        <li>Click <strong>Update now</strong> and the new version is downloaded and your data backed up, then the app closes briefly and reopens by itself. Unsaved notes stay as they were.</li>
+        <li>Click <strong>Later</strong> and you won't be told about that version again. You can update any time from Settings &gt; About.</li>
+        <li>Nothing appears if you aren't connected to the internet.</li>
+        <li>If you don't want the check, turn off <strong>Check for new versions at startup</strong> in Settings &gt; About. The <strong>Check for updates</strong> button still works when it's off.</li>
+        <li>Data from just before each update is kept in the Settings &gt; Backup &amp; trash list, up to the latest 5.</li>
+      </ul>
+      <p>If it doesn't work automatically, download and install it yourself.</p>
+      <ol>
+        <li>Check the version you're using in Settings &gt; About.</li>
+        <li>Get the new version from the <a href="download.html" style="color: var(--accent);">Download page</a>. What's new is in the <a href="release-notes.html" style="color: var(--accent);">release notes</a>.</li>
+        <li>Close WakeStride and install over it. On macOS, drag it into the Applications folder to replace the old one. There's no need to uninstall first, and your notes and to-dos stay.</li>
+      </ol>
+    </section>
+
+    <div class="part-head">Appendix</div>
     <section class="doc" id="shortcuts">
-      <h2><span class="num">12</span> Shortcuts</h2>
+      <h2><span class="num">16</span> Shortcuts</h2>
       <div class="callout"><strong>On macOS:</strong> every <kbd>Ctrl</kbd> combination below works with the <kbd>Cmd</kbd> key (the physical Ctrl key works too). The exception is quick add <kbd>Ctrl+Q</kbd>: since <kbd>Cmd+Q</kbd> quits apps, press <kbd>Control+Q</kbd> on macOS as well. Other keys that differ on macOS: replace <kbd>⌥⌘F</kbd>, redo <kbd>⇧⌘Z</kbd>, move by word <kbd>⌥←/→</kbd>, delete <kbd>⌘⌫</kbd>, switch tabs <kbd>⌃Tab</kbd>, pick separate items in the note tree with <kbd>⌘↑/↓</kbd> then <kbd>Space</kbd>, and <kbd>PageUp</kbd> / <kbd>PageDown</kbd> are <kbd>fn↑</kbd> / <kbd>fn↓</kbd>.</div>
       <h3>Global</h3>
       <table class="keys">
@@ -874,15 +1026,20 @@
         <tr><td><kbd>Ctrl+3</kbd></td><td>Go to Matrix</td></tr>
         <tr><td><kbd>Ctrl+4</kbd></td><td>Go to Dashboard</td></tr>
         <tr><td><kbd>Ctrl+5</kbd></td><td>Go to Combined view (three-way split and custom only)</td></tr>
+        <tr><td><kbd>Ctrl+6</kbd></td><td>Switch to Graph (when turned on in Tab menu)</td></tr>
+        <tr><td><kbd>Ctrl+7</kbd></td><td>Switch to Map (when turned on in Tab menu)</td></tr>
+        <tr><td><kbd>Ctrl+8</kbd></td><td>Switch to Passwords (when turned on in Tab menu)</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Close the open window (the top one first if several are stacked)</td></tr>
       </table>
       <h3>Quick add</h3>
       <table class="keys">
         <tr><td><kbd>Enter</kbd></td><td>Save (or open the existing item if one is selected)</td></tr>
         <tr><td><kbd>Shift+Enter</kbd></td><td>Save and keep typing</td></tr>
-        <tr><td><kbd>Tab</kbd></td><td>Change type (to-do → event → note) / pick a group suggestion</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>Change type (to-do → schedule → note) / pick group or note from autocomplete</td></tr>
         <tr><td><kbd>Ctrl+Enter</kbd></td><td>Continue in the detailed form (the edit window for a selected to-do or event)</td></tr>
         <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Select an existing item</td></tr>
+        <tr><td><kbd>Ctrl+Delete</kbd></td><td>Cancel the selected to-do or event (undo if already cancelled)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close suggestions → close the input bar (what you typed is kept)</td></tr>
       </table>
       <h3>Notes screen</h3>
       <table class="keys">
@@ -975,113 +1132,25 @@
       <p style="font-size: 0.8rem;">This table matches the app's <strong>Settings &gt; Shortcuts</strong> screen.</p>
     </section>
 
-    <section class="doc" id="map">
-      <h2><span class="num">13</span> Map and standby screen</h2>
-      <p class="lead">A map from the whole world down to cities and districts, and a world map clock to show when you're away. Both work without the internet.</p>
-      <h3>Turning on the map</h3>
-      <p>It's off at first. Turn the map <strong>on</strong> in <strong>Settings &gt; Tab menu</strong> and a map icon appears in the sidebar.</p>
-      <figure class="shot">
-        <img src="../images/manual/map.png" alt="World map with current day and night and city lights on — search box at top left; zoom, day/night, lights, roads and enlarge buttons; event and to-do list on the right" loading="lazy" />
-        <figcaption>The whole world — with day, night and city lights on</figcaption>
-      </figure>
-      <ul>
-        <li>Zoom with the mouse wheel and drag to move. As you zoom in, countries split into provinces and then into cities and districts.</li>
-        <li>Find a place with <kbd>Ctrl+F</kbd>. You can write "Shibuya", "渋谷" or "시부야", and you can add the larger region too, as in "Busan Jung-gu".</li>
-        <li>The sun/moon button on the right turns current day and night on and off, and the light bulb button does the same for city lights in night areas.</li>
-        <li>Zoom in to see major roads (highways in orange) and shipping routes (blue dotted lines). Turn them on and off with the road button below the bulb. Only major roads are included, so it isn't meant for directions.</li>
-      </ul>
-      <div class="callout">Many Korean and Japanese names for cities and districts abroad have no established translation and are written by pronunciation, so they may differ slightly from the spelling actually used.</div>
-      <h3>Standby</h3>
-      <figure class="shot">
-        <img src="../images/manual/standby.png" alt="Standby screen — clock at top left, world times at top right, world map with day, night and city lights" loading="lazy" />
-        <figcaption>Move the mouse and buttons appear at the bottom, then fade away</figcaption>
-      </figure>
-      <ul>
-        <li><strong>Enlarge</strong> opens it inside the WakeStride window and <strong>Full screen</strong> across the whole monitor. Open it with the button on the right of the map screen or from Settings &gt; Tab menu, and press <kbd>Esc</kbd> to go back.</li>
-        <li>The globe can stay still or rotate, with a slider for the speed. Day, night and city lights can be turned on and off too.</li>
-        <li>Under <strong>Standby screen</strong> in Settings &gt; Tab menu, you can make it open automatically after a few idle minutes. When it opened by itself, any key closes it.</li>
-      </ul>
-      <h3>Adding a place to events and to-dos</h3>
-      <p>Write it in the <strong>Place</strong> field of the event or to-do form. Type a place name and pick from the list, or write anything you like, such as "HQ 3rd floor meeting room". The place is shown in the Calendar and Matrix too.</p>
-      <h3>Seeing events and to-dos on the map</h3>
-      <figure class="shot">
-        <img src="../images/manual/map-pins.png" alt="Zoomed-in map of Korea — major roads, event and to-do pins with cluster counts, list on the right" loading="lazy" />
-        <figcaption>Zoomed-in map — a pin with a number is several pins grouped together</figcaption>
-      </figure>
-      <ul>
-        <li>Places set to a region on the map appear as <strong>pins</strong>. Nearby pins are grouped with a count; click to zoom in and split them.</li>
-        <li>In the list on the right, choose the <strong>period</strong> ("Upcoming" at first) and <strong>Events / To-dos</strong>.</li>
-        <li>Click a region to see only its events and to-dos, and use <strong>Add event here</strong> to open the form with the place filled in.</li>
-        <li>Click <strong>Show on map</strong> in the edit window to open the map at that place.</li>
-      </ul>
-    </section>
-
-    <section class="doc" id="sync">
-      <h2><span class="num">14</span> Using several devices</h2>
-      <p class="lead">Your own PCs on the same network sync directly, with no server or cloud. (From v0.9.2)</p>
-      <ol class="steps">
-        <li>On both PCs, turn on the <strong>Device sync</strong> switch at the top of <strong>Settings &gt; Device sync</strong>. If a firewall prompt appears the first time (on macOS, a prompt to accept incoming connections), click <strong>Allow</strong>.</li>
-        <li>If no device is paired yet, the <strong>Pair a new device</strong> box appears right below (if one is already paired, click <strong>+ Pair a new device</strong>). On one PC, click <strong>① Make a code</strong> to get a 12-character code (usable once, for 5 minutes).</li>
-        <li>On the other PC, enter that code in <strong>② Enter that code</strong> and click <strong>Pair</strong>. If it isn't found automatically, open <strong>If it is not found automatically: enter the address</strong> and type the address shown under <strong>This PC's name and address</strong> on the other screen.</li>
-        <li>To-dos and events are merged right away (after an automatic backup). For notes, look at the comparison and choose <strong>Combine both</strong> / <strong>This computer → other</strong> / <strong>Other → this computer</strong>. Until you choose, notes are left alone and the paired device card shows <strong>Notes: first sync needed</strong>.</li>
-      </ol>
-      <figure class="shot">
-        <img src="../images/manual/sync-pair.png" alt="Pair a new device — the code made on one PC and the box to enter it on the other" loading="lazy" />
-        <figcaption>① Make a code on one PC, ② enter it on the other</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="../images/manual/sync-notes.png" alt="Move notes — choose combine both, get or send" loading="lazy" />
-        <figcaption>The first time, choose how to sync notes</figcaption>
-      </figure>
-      <p>After that, whenever both PCs are on, changes are passed over within seconds of saving. To sync right away, click <strong>Sync now</strong>.</p>
-      <figure class="shot">
-        <img src="../images/manual/sync-paired.png" alt="Paired device card — status dot, what's synced, Sync now button" loading="lazy" />
-        <figcaption>After pairing — a green dot means in sync</figcaption>
-      </figure>
-      <ul>
-        <li><strong>What's synced</strong> — when on, to-dos, events, notes (files in project folders), groups and projects are always synced. The password vault is synced only if you turn it on separately (see below).</li>
-        <li><strong>Not synced</strong> — settings and unsaved notes</li>
-        <li><strong>If both sides edit the same thing</strong> — for to-dos and events, the later edit wins. For notes, the later one wins and the other is kept as "name (conflict copy …).md".</li>
-        <li><strong>Changed or deleted notes</strong> are kept for 30 days in <code>.wakeup/sync-trash</code> in the project folder.</li>
-        <li>Notes you don't want synced can be left out on each PC under <strong>What to sync &gt; Choose notes not to sync</strong>.</li>
-        <li>The dot on a paired device card shows its status: green is in sync, gray is not connected (the other PC is off or on another network), red is a problem.</li>
-        <li>Pairing is <strong>between workspaces</strong>. Syncing happens only while that workspace is open on both sides.</li>
-        <li>If the two PCs run different versions, they don't sync and you're asked to update. They also don't sync if their clocks differ by more than 2 minutes.</li>
-      </ul>
-      <h3 id="sync-vault">Syncing the password vault (from v0.9.3)</h3>
-      <ul>
-        <li>Turn on the <strong>Password vault</strong> switch under <strong>What to sync</strong>. It's off at first, and it syncs only when it's on <strong>on both PCs</strong>.</li>
-        <li>The vault is exchanged while locked (encrypted). So it syncs even while locked, and the master password is never sent anywhere.</li>
-        <li>If only one PC has a vault, the other simply receives it and opens it with the same master password.</li>
-        <li>If both PCs have their own vault, <strong>Join password vaults</strong> appears at the top of the Passwords screen. Enter the other vault's master password, and the two become one with all entries kept, and this PC's master password changes to that password. A backup is made automatically first.</li>
-        <li>If an entry is edited on both sides, the later edit wins. Deleted entries are deleted on the other PC too (after an automatic backup).</li>
-        <li>If the master password is changed on both PCs at the same time, only the later one is kept.</li>
-      </ul>
-      <div class="callout"><strong>Device sync can't be turned on if your data is in a cloud folder such as Google Drive.</strong> Using it together with a cloud service that replaces whole files could damage your data. Set your note folder to an ordinary folder on the PC. Everything exchanged is encrypted and doesn't go through the internet. Unpairing leaves the data already exchanged on both devices.</div>
-    </section>
-
-    <section class="doc" id="update">
-      <h2><span class="num">15</span> Updates</h2>
-      <p>From Windows v0.9.1 and macOS v0.9.2, the app checks for a new version when it starts and lets you know at the bottom right only when there is one.</p>
-      <figure class="shot">
-        <img src="../images/manual/update-notice.png" alt="New version notice — what's new, Later and Update now buttons" loading="lazy" />
-      </figure>
-      <ul>
-        <li>Click <strong>Update now</strong> and the new version is downloaded and your data backed up, then the app closes briefly and reopens by itself. Unsaved notes stay as they were.</li>
-        <li>Click <strong>Later</strong> and you won't be told about that version again. You can update any time from Settings &gt; About.</li>
-        <li>Nothing appears if you aren't connected to the internet.</li>
-        <li>If you don't want the check, turn off <strong>Check for new versions at startup</strong> in Settings &gt; About. The <strong>Check for updates</strong> button still works when it's off.</li>
-        <li>Data from just before each update is kept in the Settings &gt; Backup &amp; trash list, up to the latest 5.</li>
-      </ul>
-      <p>With older versions, download and install it yourself.</p>
-      <ol>
-        <li>Check the version you're using in Settings &gt; About.</li>
-        <li>Get the new version from the <a href="download.html" style="color: var(--accent);">Download page</a>. What's new is in the <a href="release-notes.html" style="color: var(--accent);">release notes</a>.</li>
-        <li>Close WakeStride and install over it. On macOS, drag it into the Applications folder to replace the old one. There's no need to uninstall first, and your notes and to-dos stay.</li>
-      </ol>
-    </section>
-
   </div>
+    <nav class="toc-float" aria-label="Contents">
+      <div class="tf-part">Getting started</div>
+      <a href="#start">Getting started</a> <a href="#overview">The screen</a>
+      <div class="tf-part">Every day</div>
+      <a href="#quick">Quick add</a> <a href="#note">Notes</a> <a href="#calendar">Calendar</a> <a href="#matrix">Matrix</a>
+      <div class="tf-part">Review</div>
+      <a href="#dashboard">Dashboard</a> <a href="#graph">Graph</a> <a href="#map">Map and standby screen</a>
+      <div class="tf-part">Keeping and setting up</div>
+      <a href="#vault">Passwords</a> <a href="#widget">Desktop widget</a> <a href="#layout">Screen layout</a> <a href="#settings">Settings</a> <a href="#sync">Using several devices</a> <a href="#update">Updates</a>
+      <div class="tf-part">Appendix</div>
+      <a href="#shortcuts">Shortcuts</a>
+    </nav>
+<script>
+(function(){var ls=[].slice.call(document.querySelectorAll('nav.toc-float a'));if(!ls.length||!('IntersectionObserver' in window))return;
+var by={};ls.forEach(function(a){by[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.remove('on')});var a=by[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('section.doc').forEach(function(s){io.observe(s)});})();
+</script>
 </main>
 
 <footer>

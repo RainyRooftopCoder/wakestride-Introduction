@@ -164,7 +164,23 @@
     margin: 2rem 0 3rem;
   }
   nav.toc div.toc-title { font-size: 0.78rem; font-weight: 700; color: var(--ink-dim); letter-spacing: 0.04em; margin-bottom: 0.7rem; }
-  nav.toc ol { margin: 0; padding-left: 1.1rem; columns: 2; column-gap: 1.5rem; }
+  table.col1-wide td:first-child { width: 42%; }
+  section.doc img { height: auto; }
+  section.doc, section.doc h3 { scroll-margin-top: 1.5rem; }
+  nav.toc .toc-groups { columns: 3; column-gap: 1.5rem; }
+  nav.toc .toc-group { break-inside: avoid; margin-bottom: 1.1rem; }
+  nav.toc .toc-part { font-size: 0.72rem; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 0.45rem; }
+  nav.toc ol { margin: 0; padding-left: 1.4rem; }
+  .part-head { margin: 4rem 0 -1.2rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-dim); text-transform: uppercase; display: flex; align-items: center; gap: 0.7rem; }
+  .part-head::after { content: ""; flex: 1; height: 1px; background: var(--line, rgba(255,255,255,.1)); }
+  nav.toc-float { display: none; }
+  @media (min-width: 1380px) {
+    nav.toc-float { display: block; position: fixed; top: 5rem; right: max(1rem, calc((100vw - 260px - 800px) / 2 - 220px)); width: 190px; max-height: calc(100vh - 7rem); overflow: auto; font-size: 0.78rem; }
+    nav.toc-float a { display: block; padding: 0.22rem 0.6rem; color: var(--ink-dim); text-decoration: none; border-left: 2px solid transparent; }
+    nav.toc-float a:hover { color: var(--ink); }
+    nav.toc-float a.on { color: var(--ink); border-left-color: var(--accent); }
+    nav.toc-float .tf-part { margin: 0.7rem 0 0.2rem 0.6rem; font-size: 0.68rem; font-weight: 700; color: var(--accent); }
+  }
   nav.toc li { font-size: 0.85rem; margin-bottom: 0.45rem; break-inside: avoid; }
   nav.toc a { color: var(--ink); text-decoration: none; }
   nav.toc a:hover { color: var(--accent); }
@@ -295,7 +311,7 @@
   footer a:hover { color: var(--ink); }
 
   @media (max-width: 560px) {
-    nav.toc ol { columns: 1; }
+    nav.toc .toc-groups { columns: 1; }
   }
 </style>
 
@@ -310,7 +326,7 @@
 <div class="app">
 <aside class="sidebar">
   <a class="brand" href="index.html">
-    <img class="logo-mark" src="images/app-icon.png" alt="" />
+    <img width="1024" height="1024" class="logo-mark" src="images/app-icon.png" alt="" />
     WakeStride
   </a>
   <nav class="side-nav">
@@ -328,31 +344,58 @@
     <div class="page-head">
       <div class="eyebrow">USER MANUAL</div>
       <h1>WakeStride 사용 설명서</h1>
-      <p>Windows 화면(v1.0.0) 기준입니다. 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
+      <p>v1.2.1 기준입니다(그림은 Windows 화면). 처음 설치부터 매일 쓰는 흐름까지 순서대로 안내합니다. macOS에서도 동일하게 쓸 수 있으며, 이 문서의 <kbd>Ctrl</kbd> 단축키는 macOS에서 <kbd>Cmd</kbd> 키로 그대로 동작합니다.</p>
       <div class="note-flag">현재 앱 화면을 기준으로 작성했습니다 · 기능이 바뀌면 이 문서도 함께 갱신됩니다</div>
     </div>
 
     <nav class="toc" aria-label="목차">
       <div class="toc-title">목차</div>
-      <ol>
-        <li><a href="#start">시작하기</a></li>
-        <li><a href="#overview">화면 구성</a></li>
-        <li><a href="#quick">빠른 입력</a></li>
-        <li><a href="#note">노트</a></li>
-        <li><a href="#calendar">캘린더</a></li>
-        <li><a href="#matrix">매트릭스</a></li>
-        <li><a href="#dashboard">대시보드</a></li>
-        <li><a href="#vault">비밀번호 관리</a></li>
-        <li><a href="#widget">데스크톱 위젯</a></li>
-        <li><a href="#layout">화면 배치</a></li>
-        <li><a href="#settings">설정</a></li>
-        <li><a href="#shortcuts">단축키</a></li>
-        <li><a href="#map">지도와 대기 화면</a></li>
-        <li><a href="#sync">여러 기기에서 쓰기</a></li>
-        <li><a href="#update">업데이트</a></li>
-      </ol>
+      <div class="toc-groups">
+      <div class="toc-group">
+        <div class="toc-part">처음 시작</div>
+        <ol>
+          <li value="1"><a href="#start">시작하기</a></li>
+          <li value="2"><a href="#overview">화면 구성</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">매일 쓰기</div>
+        <ol>
+          <li value="3"><a href="#quick">빠른 입력</a></li>
+          <li value="4"><a href="#note">노트</a></li>
+          <li value="5"><a href="#calendar">캘린더</a></li>
+          <li value="6"><a href="#matrix">매트릭스</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">돌아보기</div>
+        <ol>
+          <li value="7"><a href="#dashboard">대시보드</a></li>
+          <li value="8"><a href="#graph">그래프</a></li>
+          <li value="9"><a href="#map">지도와 대기 화면</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">보관과 환경</div>
+        <ol>
+          <li value="10"><a href="#vault">비밀번호 관리</a></li>
+          <li value="11"><a href="#widget">데스크톱 위젯</a></li>
+          <li value="12"><a href="#layout">화면 배치</a></li>
+          <li value="13"><a href="#settings">설정</a></li>
+          <li value="14"><a href="#sync">여러 기기에서 쓰기</a></li>
+          <li value="15"><a href="#update">업데이트</a></li>
+        </ol>
+      </div>
+      <div class="toc-group">
+        <div class="toc-part">부록</div>
+        <ol>
+          <li value="16"><a href="#shortcuts">단축키</a></li>
+        </ol>
+      </div>
+      </div>
     </nav>
 
+    <div class="part-head">처음 시작</div>
     <section class="doc" id="start">
       <h2><span class="num">01</span> 시작하기</h2>
       <p class="lead">설치부터 첫 화면까지.</p>
@@ -363,14 +406,14 @@
         <li>앱 언어를 선택합니다.</li>
         <li>노트를 저장할 <strong>폴더</strong>를 지정합니다. 이 컴퓨터에 새 폴더를 하나 만들어 고르면 됩니다(예: 문서 안의 WakeStride). "나중에 설정할게요"로 건너뛰어도 되고, 나중에 설정 &gt; 작업공간에서 지정할 수 있습니다.</li>
       </ol>
-      <div class="callout">여러 PC에서 이어서 쓰고 싶다면 <a href="#sync" style="color: var(--accent);">14. 여러 기기에서 쓰기</a>를 참고하세요.</div>
+      <div class="callout">여러 PC에서 이어서 쓰고 싶다면 <a href="#sync" style="color: var(--accent);">여러 기기에서 쓰기</a>를 참고하세요.</div>
     </section>
 
     <section class="doc" id="overview">
       <h2><span class="num">02</span> 화면 구성</h2>
       <p class="lead">왼쪽 사이드바로 화면을 바꾸고, 창 아래쪽 입력 바로 무엇이든 바로 적습니다.</p>
       <figure class="shot">
-        <img src="images/manual/matrix.png" alt="WakeStride 전체 화면 — 왼쪽 사이드바, 가운데 매트릭스, 아래쪽 빠른 입력 바" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/matrix.png" alt="WakeStride 전체 화면 — 왼쪽 사이드바, 가운데 매트릭스, 아래쪽 빠른 입력 바" loading="lazy" />
         <figcaption>왼쪽 사이드바 · 가운데 화면(매트릭스) · 아래쪽 빠른 입력 바</figcaption>
       </figure>
       <h3>사이드바</h3>
@@ -380,13 +423,14 @@
         <tr><td>캘린더</td><td>월간/주간 일정 보기</td><td><kbd>Ctrl+2</kbd></td></tr>
         <tr><td>매트릭스</td><td>중요도·긴급도 4분면(또는 체크리스트)으로 할일 정리</td><td><kbd>Ctrl+3</kbd></td></tr>
         <tr><td>대시보드</td><td>한 주·한 달 돌아보기와 프로젝트 진행</td><td><kbd>Ctrl+4</kbd></td></tr>
-        <tr><td>지도</td><td>세계 전체부터 시·군·구까지 보는 지도. 설정에서 켜면 나타납니다 — <a href="#map" style="color: var(--accent);">13. 지도와 대기 화면</a></td><td>—</td></tr>
-        <tr><td>비밀번호 관리</td><td>서버·사이트 접속 정보를 암호화해서 보관</td><td>—</td></tr>
+        <tr><td>그래프</td><td>노트·일정·할일·장소가 어떻게 이어져 있는지 별자리처럼 봅니다. 설정에서 켜면 나타납니다 — <a href="#graph" style="color: var(--accent);">그래프</a></td><td><kbd>Ctrl+6</kbd></td></tr>
+        <tr><td>지도</td><td>세계 전체부터 시·군·구까지 보는 지도. 설정에서 켜면 나타납니다 — <a href="#map" style="color: var(--accent);">지도와 대기 화면</a></td><td><kbd>Ctrl+7</kbd></td></tr>
+        <tr><td>비밀번호 관리</td><td>서버·사이트 접속 정보를 암호화해서 보관. 설정에서 켜면 나타납니다</td><td><kbd>Ctrl+8</kbd></td></tr>
       </table>
       <h3 id="projects">프로젝트</h3>
       <p>할일·일정과 노트 폴더를 프로젝트별로 나눠 관리합니다. 폴더를 처음 지정하면 첫 프로젝트가 만들어지고, 다른 곳에 있는 폴더도 <strong>설정 &gt; 프로젝트 &gt; 새 프로젝트</strong>로 추가할 수 있습니다.</p>
       <figure class="shot">
-        <img src="images/manual/projects.png" alt="사이드바 맨 위 버튼을 눌러 프로젝트를 고르는 모습" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/projects.png" alt="사이드바 맨 위 버튼을 눌러 프로젝트를 고르는 모습" loading="lazy" />
         <figcaption>사이드바 맨 위 버튼으로 볼 프로젝트를 고릅니다</figcaption>
       </figure>
       <ul>
@@ -396,7 +440,7 @@
         <li><strong>완료·보관</strong> — 끝난 프로젝트를 목록에서 접어 둡니다. 내용은 지워지지 않습니다.</li>
       </ul>
       <h3 id="workspace-vs-project">작업공간과 프로젝트는 어떻게 다른가요?</h3>
-      <p>둘 다 "나눠서 관리"하는 기능이지만 나누는 크기가 다릅니다. <strong>작업공간은 아예 다른 서랍</strong>이고, <strong>프로젝트는 한 서랍 안의 칸막이</strong>입니다.</p>
+      <p><strong>작업공간</strong>은 데이터베이스(DB)를 따로 하나 더 만들어 쓰는 것입니다. <strong>프로젝트</strong>는 한 DB 안에서 할일·일정과 노트 폴더를 나눠 보는 것입니다.</p>
       <table class="keys">
         <tr><th></th><th>작업공간</th><th>프로젝트</th></tr>
         <tr><td>무엇을 나누나</td><td>데이터 전체 — 할일·일정·그룹·프로젝트·비밀번호가 각자 따로 저장됩니다</td><td>한 작업공간 안의 할일·일정과 노트 폴더</td></tr>
@@ -407,15 +451,16 @@
       </table>
       <div class="callout">어느 쪽을 쓸지 모르겠다면 <strong>프로젝트</strong>부터 쓰세요. 작업공간은 나중에 합칠 수 없지만, 프로젝트는 언제든 떼어 내고 합칠 수 있습니다. 비밀번호 관리의 마스터 비밀번호와 기기 동기화의 짝도 작업공간마다 따로입니다.</div>
       <p>사이드바 아래쪽에는 작업공간 전환(작업공간이 2개 이상일 때)과 설정 버튼이 있습니다.</p>
-      <p>설정 &gt; 탭 메뉴에서 한 번에 한 화면만 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">10. 화면 배치</a> 참고.</p>
+      <p>설정 &gt; 탭 메뉴에서 한 번에 한 화면만 볼지, 여러 화면을 나눠서 볼지 고를 수 있습니다 — <a href="#layout" style="color: var(--accent);">화면 배치</a> 참고.</p>
       <h3>빠른 입력 바</h3>
       <p>어느 화면에 있든 창 맨 아래에 항상 있는 입력 칸입니다. <kbd>Ctrl+Q</kbd>를 누르거나 칸을 클릭하면 바로 입력할 수 있고, 할일·일정·노트 등록과 검색을 모두 여기서 합니다. WakeStride에서 가장 자주 쓰게 되는 기능이라 다음 장에서 자세히 설명합니다.</p>
       <figure class="shot">
-        <img src="images/manual/quick-bar.png" alt="창 아래쪽 빠른 입력 바" loading="lazy" />
+        <img width="1344" height="52" src="images/manual/quick-bar.png" alt="창 아래쪽 빠른 입력 바" loading="lazy" />
         <figcaption>빠른 입력 바 — 오른쪽의 <kbd>Ctrl+Q</kbd> 표시가 단축키입니다</figcaption>
       </figure>
     </section>
 
+    <div class="part-head">매일 쓰기</div>
     <section class="doc" id="quick">
       <h2><span class="num">03</span> 빠른 입력</h2>
       <p class="lead">업무 중에 떠오른 일을 마우스 없이 키보드 몇 번으로 기록합니다. 한 줄로 쓰면 날짜·시간·중요도·그룹을 알아서 읽어 할일 또는 일정으로 저장합니다.</p>
@@ -428,7 +473,7 @@
         <li><kbd>Enter</kbd>를 누르면 저장되고 입력 칸이 비워집니다.</li>
       </ol>
       <figure class="shot">
-        <img src="images/manual/quick-schedule.png" alt="빠른 입력 — 입력 칸 위의 종류 선택과 미리보기, 화면 가운데의 기존 항목 검색 결과" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/quick-schedule.png" alt="빠른 입력 — 입력 칸 위의 종류 선택과 미리보기, 화면 가운데의 기존 항목 검색 결과" loading="lazy" />
         <figcaption>입력하는 동안 아래쪽엔 저장될 내용 미리보기, 가운데엔 비슷한 기존 항목이 실시간으로 나타납니다.</figcaption>
       </figure>
       <p>입력 칸 위치와 가운데 결과 창의 크기는 결과가 몇 개든 바뀌지 않습니다. <kbd>Esc</kbd>를 누르거나 바깥을 클릭하면 닫히고, 쓰던 글은 남아 있어서 다시 <kbd>Ctrl+Q</kbd>를 누르면 이어 쓸 수 있습니다(전체 선택된 상태라 바로 새로 쳐도 됩니다).</p>
@@ -441,7 +486,7 @@
         <tr><td>반복</td><td><code>매일</code> · <code>매주</code> <code>매주 월수금</code> <code>화요일마다</code> · <code>평일</code> <code>매주말</code> · <code>매월 25일</code> <code>매달</code> · <code>매년 3월 5일</code> — 반복 일정으로 저장되고 미리보기에 <code>↻ 매주 월·수·금</code>처럼 표시됩니다. 몇째 주 반복(예: 매월 셋째 주 월요일)은 <kbd>Ctrl+Enter</kbd> 상세 입력 창에서 정합니다.</td></tr>
         <tr><td>중요도</td><td><code>!</code> 중요 · <code>!!</code> 긴급 · <code>!!!</code> 중요+긴급 (띄어서 따로 씁니다)</td></tr>
         <tr><td>그룹</td><td><code>#그룹이름</code> — 이름의 띄어쓰기는 빼고 씁니다(예: <code>#고객사온보딩</code>). <code>#</code>을 치면 자동완성 목록이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다.</td></tr>
-        <tr><td>노트</td><td><code>@노트이름</code> — <code>@</code>를 치면 노트 목록(폴더 함께 표시)이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다. <strong>맨 앞에 쓰면 그 노트에 글을 씁니다</strong>(아래 "노트에 바로 쓰기"). 제목 뒤에 쓰면 그 노트가 할일·일정에 연결됩니다(아래 "노트 연결하기").</td></tr>
+        <tr><td>노트</td><td><code>@노트이름</code> — <code>@</code>를 치면 노트 목록(폴더 함께 표시)이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다. <strong>맨 앞에 쓰면 그 노트에 글을 씁니다</strong>(아래 "노트와 함께 쓰기"). 제목 뒤에 쓰면 그 노트가 할일·일정에 연결됩니다.</td></tr>
         <tr><td>장소</td><td><code>/장소</code> — <code>/</code>를 치면 전에 쓴 장소가, 더 치면 지역 이름이 목록으로 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다. 이름의 띄어쓰기는 빼고 씁니다(예: <code>/부산중구</code>). 같은 이름이 여러 곳이거나 지도에 없는 장소는 글자만 저장됩니다.</td></tr>
         <tr><td>종류</td><td><code>@노트</code>로 시작하면 <strong>노트</strong>, 날짜나 시간이 있으면 <strong>일정</strong>, 둘 다 아니면 <strong>할일</strong>이 기본입니다. 맨 앞의 <code>@노트</code>로 정해진 노트는 뒤에 날짜를 써도 일정으로 바뀌지 않습니다. <kbd>Tab</kbd>을 누를 때마다 할일 → 일정 → 노트로 바뀌고, 한 번 고르면 그대로 유지됩니다.</td></tr>
       </table>
@@ -452,34 +497,31 @@
         <li>날짜·<code>!</code>·<code>#그룹</code>·<code>@노트</code>·<code>/장소</code>를 뺀 나머지가 제목이 됩니다. 저장 전에 미리보기로 꼭 확인하세요.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/quick-group.png" alt="#을 입력하면 뜨는 그룹 자동완성 목록" loading="lazy" />
+        <img width="1344" height="364" src="images/manual/quick-group.png" alt="#을 입력하면 뜨는 그룹 자동완성 목록" loading="lazy" />
         <figcaption><code>#테</code>까지 쳤을 때 — 그룹 자동완성과 "긴급" 표시</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/manual/quick-place.png" alt="/중구를 입력하면 뜨는 장소 목록 — 인천, 대전, 울산, 서울, 대구, 부산의 중구" loading="lazy" />
+        <img width="1344" height="390" src="images/manual/quick-place.png" alt="/중구를 입력하면 뜨는 장소 목록 — 대전, 울산, 서울, 대구, 부산의 중구 등" loading="lazy" />
         <figcaption><code>/중구</code>까지 쳤을 때 — 같은 이름이 여러 곳이면 목록에서 고릅니다</figcaption>
       </figure>
 
-      <h3>노트에 바로 쓰기 (맨 앞 <code>@</code>)</h3>
-      <p><code>@노트이름</code>으로 시작하고 뒤에 글을 쓰면, 노트 화면을 열지 않고도 그 노트에 메모를 남길 수 있습니다. <code>#그룹</code>은 <code>@</code> 앞에 써도 됩니다.</p>
+      <h3 id="quick-note">노트와 함께 쓰기 (<code>@</code>)</h3>
+      <p><code>@</code>를 <strong>맨 앞</strong>에 쓰면 그 노트에 글을 쓰고, <strong>제목 뒤</strong>에 쓰면 할일·일정에 노트를 연결합니다. <code>@</code>를 치면 노트 목록이 뜨고 <kbd>Tab</kbd>/<kbd>Enter</kbd>로 고릅니다.</p>
+      <table class="keys col1-wide">
+        <tr><th>이렇게 쓰면</th><th>이렇게 됩니다</th></tr>
+        <tr><td><code>@회의록 고객 요청 3건 정리</code></td><td>있는 노트 <strong>맨 끝에 새 줄로</strong> 붙고, 노트가 열려 커서가 끝에 놓입니다. <code>@회의록</code>만 쓰면 그 노트를 엽니다.</td></tr>
+        <tr><td><code>#사업계획 @구상.txt 첫 아이디어</code></td><td>없는 노트면 <code>사업계획</code> 그룹 폴더에 새로 만들고(뒤에 쓴 글이 첫 줄) 엽니다. <code>#그룹</code>이 없으면 노트 루트 폴더에 만듭니다.</td></tr>
+        <tr><td><code>내일 3시 회의 @주간보고</code></td><td>일정에 노트를 연결합니다. 노트를 고르면 그 노트가 든 폴더의 그룹이 <code>#그룹</code>으로 저절로 붙습니다.</td></tr>
+        <tr><td><code>주간 회의록</code> → <kbd>Tab</kbd>으로 <strong>노트</strong></td><td>새 노트를 만들어 엽니다. <code>#폴더</code>를 쓰면 그 폴더, 아니면 지금 열린 파일의 폴더, 그것도 없으면 노트 루트 폴더에 만듭니다.</td></tr>
+      </table>
       <ul>
-        <li><strong>있는 노트</strong> — <code>@회의록 고객 요청 3건 정리</code> → <kbd>Enter</kbd>. 글이 노트 <strong>맨 끝에 새 줄로</strong> 붙고, 노트 화면이 열려 커서가 끝에 놓입니다. 뒤에 글 없이 <code>@회의록</code>만 쓰면 그 노트를 열고 커서를 끝에 둡니다.</li>
-        <li><strong>없는 노트</strong> — <code>#사업계획 @구상.txt 첫 아이디어</code> → <kbd>Enter</kbd>. <code>사업계획</code> 그룹 폴더 안에 <code>구상.txt</code>가 만들어지고(뒤에 쓴 글이 첫 줄), 노트 화면이 열려 바로 이어 쓸 수 있습니다. <code>#그룹</code>이 없으면 노트 루트 폴더에 만듭니다.</li>
-        <li>이름에 <code>.txt</code>·<code>.md</code>를 붙이면 그 형식으로, 안 붙이면 설정의 기본 노트 형식으로 만듭니다.</li>
-        <li>그 노트가 노트 화면에 열려 있고 아직 저장하지 않은 수정이 있으면, 글은 화면 속 노트에만 붙고 저장은 직접 합니다. 쓰던 내용이 덮어써지지 않습니다.</li>
-        <li>미리보기에 <code>노트 끝에 추가</code>(있는 노트) 또는 <code>노트 열어 이어 쓰기</code>와 노트 이름이 표시됩니다.</li>
+        <li>이름에 <code>.txt</code>·<code>.md</code>를 붙이면 그 형식으로, 안 붙이면 설정의 기본 노트 형식으로 만듭니다. 같은 이름이 이미 있으면 <code>이름 (2)</code>로 만듭니다.</li>
+        <li><code>#그룹</code>을 먼저 쓰면 <code>@</code> 목록에 그 그룹 폴더(하위 폴더 포함) 안의 노트만 뜹니다.</li>
+        <li>그 노트가 열려 있고 저장하지 않은 수정이 있으면, 글은 화면 속 노트에만 붙고 저장은 직접 합니다. 쓰던 내용이 덮어써지지 않습니다.</li>
+        <li>연결한 노트는 수정 창과 프로젝트 보드에서 눌러 바로 열 수 있습니다. <kbd>Ctrl+Enter</kbd>로 상세 입력 창을 열어도 연결은 그대로 넘어갑니다.</li>
       </ul>
 
-      <h3>노트 연결하기 (제목 뒤 <code>@</code>)</h3>
-      <p>할일·일정을 적으면서 관련 노트를 바로 연결할 수 있습니다. 제목을 먼저 쓰고 <code>@</code>를 뒤에 붙이세요. 연결한 노트는 수정 창과 프로젝트 보드에서 눌러 바로 열 수 있습니다.</p>
-      <ul>
-        <li><strong><code>@</code>를 치면</strong> 모든 노트가 후보로 뜹니다. 노트를 고르면 그 노트가 들어 있는 폴더의 그룹이 <code>#그룹</code>으로 <strong>자동으로 붙습니다</strong>(폴더 그룹이 아직 없으면 새로 만듭니다). 예: <code>내일 3시 회의 @주간</code> → 고르면 <code>내일 3시 회의 @주간보고 #프로젝트A</code></li>
-        <li><strong><code>#그룹</code>을 먼저 쓰면</strong> <code>@</code>에는 그 그룹 폴더(하위 폴더 포함) 안의 노트만 뜹니다. 노트 폴더가 아닌 일반 그룹이면 노트가 뜨지 않습니다.</li>
-        <li>노트 루트 바로 아래에 있는 노트는 그룹 없이 노트만 연결됩니다.</li>
-        <li>미리보기에 <code>노트 주간보고</code>처럼 연결될 노트가 표시됩니다. <kbd>Ctrl+Enter</kbd>로 상세 입력 창을 열어도 연결은 그대로 넘어갑니다.</li>
-      </ul>
-
-      <h3>기존 항목 찾기와 수정</h3>
+      <h3>기존 항목 찾기·고치기·취소</h3>
       <p>입력하는 내용과 비슷한 기존 할일·일정·노트·설정이 화면 가운데에 바로 나타납니다. 같은 제목이라도 구분할 수 있게 각 줄에 다음 정보가 붙습니다.</p>
       <ul>
         <li>왼쪽: <strong>할일 / 일정 / 노트 / 설정</strong> 구분</li>
@@ -490,30 +532,9 @@
       <p><kbd>↓</kbd>/<kbd>↑</kbd>로 골라 <kbd>Enter</kbd>를 누르면(클릭해도 됨) 할일·일정은 <strong>수정 창</strong>이 바로 열리고, 노트는 노트 화면에서 열리며, 설정은 해당 탭으로 이동합니다. <code>#그룹</code>을 함께 쓰면 그 그룹의 항목만 보여줍니다.</p>
       <p><strong>바로 취소하기</strong> — 할일·일정 줄을 고른 채 <kbd>Ctrl+Delete</kbd>를 누르거나, 줄에 마우스를 올리면 나오는 <strong>할일 취소</strong>/<strong>일정 취소</strong> 버튼을 누릅니다. 사유를 한 줄 적을 수 있는 확인 창이 뜹니다(비워 둬도 됨). 반복 일정은 다음 회차를 기준으로 <strong>이 날짜만 취소</strong> / <strong>오늘부터 모든 날짜 취소</strong> 중에서 고릅니다. 이미 취소된 줄에서 다시 누르면 <strong>취소 되돌리기</strong>가 됩니다. 취소에 대한 자세한 내용은 <a href="#calendar-cancel" style="color: var(--accent);">일정·할일 취소하기</a>를 보세요.</p>
       <figure class="shot">
-        <img src="images/manual/quick-search.png" alt="'회의'로 검색 — 할일·일정·노트 결과에 종류, 그룹, 날짜가 함께 표시되고 일정 한 줄이 선택된 모습" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/quick-search.png" alt="'회의'로 검색 — 할일·일정·노트 결과에 종류, 그룹, 날짜가 함께 표시되고 일정 한 줄이 선택된 모습" loading="lazy" />
         <figcaption>"회의"로 찾은 결과 — <kbd>↓</kbd>로 일정을 고른 상태에서 <kbd>Enter</kbd>를 누르면 수정 창이 열립니다.</figcaption>
       </figure>
-
-      <h3>노트 바로 만들기</h3>
-      <p>제목을 쓰고 <kbd>Tab</kbd>으로 <strong>노트</strong>를 고른 뒤 <kbd>Enter</kbd>를 누르면 노트 파일이 만들어지고 곧바로 열려 이어서 쓸 수 있습니다. 저장 위치는 다음 순서로 정해집니다(미리보기에 위치가 표시됩니다).</p>
-      <ol class="steps">
-        <li><code>#폴더이름</code>을 쓴 경우 그 폴더</li>
-        <li>지금 노트 화면에 열려 있는 파일이 있으면 그 파일과 같은 폴더</li>
-        <li>그 밖에는 노트 루트 폴더</li>
-      </ol>
-      <p>같은 이름의 노트가 이미 있으면 덮어쓰지 않고 <code>이름 (2)</code>로 만듭니다.</p>
-
-      <h3>빠른 입력 키 정리</h3>
-      <table class="keys">
-        <tr><td><kbd>Ctrl+Q</kbd></td><td>입력 바로 이동</td></tr>
-        <tr><td><kbd>Enter</kbd></td><td>저장(기존 항목을 골라 둔 상태면 그 항목 열기)</td></tr>
-        <tr><td><kbd>Shift+Enter</kbd></td><td>저장하고 이어서 입력 — 여러 개를 연달아 적을 때</td></tr>
-        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트), 그룹·노트 자동완성 선택</td></tr>
-        <tr><td><kbd>Ctrl+Enter</kbd></td><td>입력한 내용을 채운 채 상세 입력 창 열기(반복·노트 연결·설명 등을 더 적을 때). 기존 항목을 골라 둔 상태면 그 항목의 수정 창</td></tr>
-        <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>기존 항목 선택</td></tr>
-        <tr><td><kbd>Ctrl+Delete</kbd></td><td>고른 할일·일정 취소(취소된 것이면 되돌리기)</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>자동완성 닫기 → 입력 바 닫기(쓰던 글은 유지)</td></tr>
-      </table>
 
       <h3>하루 업무 흐름 예시</h3>
       <table class="keys">
@@ -526,38 +547,29 @@
         <tr><td>지난 일 다시 찾기</td><td><code>견적</code> → <kbd>↓</kbd> → <kbd>Enter</kbd> → 수정 창에서 날짜 변경·완료 처리</td></tr>
       </table>
       <p>저장한 항목은 바로 매트릭스(할일은 중요도·긴급도 칸으로), 캘린더(일정), 대시보드 프로젝트 탭의 보드(그룹별)에 나타납니다.</p>
+      <p>빠른 입력 창의 키 전체는 <a href="#shortcuts" style="color: var(--accent);">단축키</a>에 있습니다.</p>
       <div class="callout">처음부터 그룹·반복·노트 연결까지 채우고 싶다면 <kbd>Ctrl+Shift+N</kbd>(할일) / <kbd>Ctrl+Shift+A</kbd>(일정)로 상세 입력 창을 바로 열 수 있습니다. 상세 입력 창을 포함한 모든 창은 <kbd>Esc</kbd>로 닫힙니다.</div>
     </section>
 
     <section class="doc" id="note">
       <h2><span class="num">04</span> 노트</h2>
       <p class="lead">왼쪽 파일 트리 + 오른쪽 편집기 구조입니다. 노트 폴더가 WakeStride 전체 구성의 중심입니다.</p>
-      <div class="callout">폴더는 만들어지는 순간 자동으로 매트릭스·캘린더의 <strong>그룹</strong>이 됩니다 — 노트 폴더 구조 그대로 일정/할일을 분류하고, 매트릭스의 색깔 태그·캘린더의 막대 색·대시보드의 프로젝트 보드가 모두 이 그룹을 기준으로 표시됩니다.</div>
-      <h3>파일·폴더 만들기</h3>
-      <p>빠른 입력 바에서 제목을 쓰고 <kbd>Tab</kbd>으로 <strong>노트</strong>를 골라도 바로 만들어집니다(<a href="#quick" style="color: var(--accent);">03. 빠른 입력</a> 참고).</p>
-      <p>트리 위쪽 <strong>파일</strong> / <strong>폴더</strong> 버튼이나 우클릭 메뉴의 "새 파일"/"새 폴더"를 누르면 트리 안에 바로 이름을 입력하는 칸이 생깁니다. <kbd>Enter</kbd>로 확정, <kbd>Esc</kbd>로 취소합니다. 같은 방식으로 이름 변경도 트리 안에서 바로 합니다. 파일이나 폴더를 클릭한 뒤 <kbd>F2</kbd>를 눌러도 이름을 바꿀 수 있습니다(파일은 확장자 앞까지만 선택됩니다).</p>
-      <h3>우클릭(길게 누르기) 메뉴</h3>
+      <p>파일·폴더 만들기, 이름 바꾸기, 끌어 옮기기, 지우기는 보통 파일 탐색기와 같습니다(트리 위쪽 버튼이나 우클릭). 키는 <a href="#shortcuts" style="color: var(--accent);">단축키</a>에 있습니다. 여기서는 WakeStride에만 있는 기능을 설명합니다.</p>
+      <h3>폴더 = 그룹</h3>
       <ul>
-        <li>새 파일 / 새 폴더</li>
-        <li><strong>새 그림</strong> — 빈 종이에 그려서 그 폴더에 그림 파일로 저장합니다.</li>
-        <li>탐색기에서 열기 <em>(Windows 데스크톱만)</em></li>
-        <li>이름 변경 (<kbd>F2</kbd>)</li>
-        <li>최상위로 이동 <em>(폴더 안에 있는 항목만)</em></li>
-        <li>그룹 색상 변경 / 색상 지우기 <em>(폴더만)</em></li>
-        <li><strong>프로젝트로 분리</strong> <em>(폴더만)</em> — 그 폴더와 안에 있는 노트·할일·일정을 따로 프로젝트로 나눕니다.</li>
-        <li><strong>일정 등록</strong> / <strong>할일 등록</strong> — 그 폴더(또는 파일의 상위 폴더)를 그룹으로 미리 선택한 채 일정·할일 등록 화면이 열립니다. 파일에서 실행하면 그 파일이 연결된 노트로도 자동 지정됩니다.</li>
-        <li>삭제</li>
+        <li>폴더를 만들면 그 폴더가 바로 할일·일정의 <strong>그룹</strong>이 됩니다. 매트릭스의 색 태그, 캘린더의 막대 색, 프로젝트 보드의 줄이 모두 이 그룹을 기준으로 나뉩니다.</li>
+        <li>폴더를 우클릭해 <strong>그룹 색상 변경</strong>으로 그 그룹의 색을 정합니다.</li>
+        <li>폴더나 파일을 우클릭해 <strong>일정 등록</strong> / <strong>할일 등록</strong>을 누르면 그 폴더가 그룹으로 고른 채 등록 화면이 열립니다. 파일에서 누르면 그 파일도 연결된 노트로 들어갑니다.</li>
+        <li>빠른 입력에서 <code>#폴더이름</code>으로 그룹을, <code>@노트</code>로 노트를 바로 고를 수 있습니다(<a href="#quick-note" style="color: var(--accent);">노트와 함께 쓰기</a>).</li>
       </ul>
+      <h3>프로젝트로 분리</h3>
+      <p>폴더를 우클릭해 <strong>프로젝트로 분리</strong>를 고르면 그 폴더의 그룹과 할일·일정이 새 프로젝트로 옮겨집니다. 폴더와 파일 위치는 그대로입니다. 되돌리려면 다시 우클릭해 <strong>원래 프로젝트로 합치기</strong>를 누릅니다.</p>
       <figure class="shot shot-narrow">
-        <img src="images/manual/note-context-menu.png" alt="노트 트리 우클릭 메뉴 — 새 파일/새 폴더/새 그림/이름 변경/일정 등록/할일 등록 등" loading="lazy" />
+        <img width="400" height="498" src="images/manual/note-context-menu.png" alt="노트 트리 우클릭 메뉴 — 새 파일/새 폴더/새 그림/이름 변경/그룹 색상 변경/프로젝트로 분리/일정 등록/할일 등록 등" loading="lazy" />
         <figcaption>폴더/파일 우클릭 메뉴</figcaption>
       </figure>
-      <h3>키보드로 트리 다루기</h3>
-      <p><kbd>Ctrl+\</kbd>를 누르면 트리가 펴지면서 트리로 이동합니다. 방향키로 움직이며 폴더를 펼치고, <kbd>Enter</kbd>로 파일을 엽니다. <kbd>Shift</kbd>+방향키로 여러 개를 선택하면 한 번에 열거나 지울 수 있습니다. <kbd>Esc</kbd>를 누르면 편집기로 돌아가고, <kbd>Ctrl+Shift+\</kbd>는 트리를 접습니다. 전체 키는 <a href="#shortcuts" style="color: var(--accent);">12. 단축키</a>에 있습니다.</p>
-      <p>마우스로도 <kbd>Shift</kbd>+클릭, <kbd>Ctrl</kbd>+클릭으로 여러 개를 선택해 한꺼번에 끌어 옮길 수 있습니다.</p>
       <h3>편집기</h3>
       <ul>
-        <li>여러 파일을 탭으로 동시에 열어둘 수 있습니다. <kbd>Ctrl+Tab</kbd>으로 다음 탭, <kbd>Ctrl+W</kbd>로 탭 닫기, <kbd>Ctrl+S</kbd>로 저장.</li>
         <li>마크다운(.md) 파일은 <strong>라이브</strong>(꾸며진 화면에서 바로 편집)로 열리고, 위쪽 <strong>라이브 | 소스</strong> 버튼이나 <kbd>Ctrl+E</kbd>로 <strong>소스</strong>(직접 문법 입력) 모드와 전환할 수 있습니다.</li>
         <li>라이브 모드의 코드 블록은 설정 &gt; 편집기의 배경(라이트/다크)에 맞춰 색이 바뀌고, 위쪽에 언어 이름이 표시됩니다(표시 방식은 같은 화면에서 고릅니다).</li>
         <li>입력을 멈추면 2초 뒤(또는 다른 화면으로 이동할 때) 저장하지 않은 모든 탭이 자동으로 백업되고, 저장하지 않고 앱을 껐다 켜도 마지막 작업 내용이 복구됩니다. 저장하지 않은 탭에는 "수정됨" 표시가 그대로 남아 있고, <kbd>Ctrl+S</kbd>를 눌러야 파일에 저장됩니다.</li>
@@ -565,7 +577,7 @@
         <li>PNG·JPG 같은 이미지 파일은 그림으로 보여줍니다. 글자(UTF-8) 파일이 아니면 원본이 깨지지 않도록 편집과 저장을 막습니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/note.png" alt="노트 화면 — 왼쪽 파일 트리와 오른쪽 마크다운 소스 편집기" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/note.png" alt="노트 화면 — 왼쪽 파일 트리와 오른쪽 라이브 모드로 연 회의록" loading="lazy" />
         <figcaption>파일 트리 + 편집기(라이브 모드). 위쪽 라이브/소스 버튼으로 보기 방식을 바꿉니다.</figcaption>
       </figure>
       <h3 id="drawing">그림 넣기</h3>
@@ -590,7 +602,7 @@
         <li><code>비교: A ↔ B</code> 이름의 새 탭이 열립니다. 왼쪽이 기준 파일, 오른쪽이 비교 대상입니다.</li>
       </ol>
       <figure class="shot shot-narrow">
-        <img src="images/manual/note-compare-menu.png" alt="비교 버튼 메뉴 — 붙여넣은 텍스트와 비교, 열린 탭과 비교" loading="lazy" />
+        <img width="236" height="120" src="images/manual/note-compare-menu.png" alt="비교 버튼 메뉴 — 붙여넣은 텍스트와 비교, 열린 탭과 비교" loading="lazy" />
         <figcaption>비교 버튼 메뉴</figcaption>
       </figure>
       <ul>
@@ -599,7 +611,7 @@
         <li>원본 탭을 고치면 비교 화면에도 바로 반영됩니다. 다 봤으면 비교 탭을 닫으면 되고, 원본 파일은 바뀌지 않습니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/note-compare.png" alt="문서 비교 화면 — 두 파일을 좌우로 놓고 바뀐 줄과 글자를 색으로 표시" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/note-compare.png" alt="문서 비교 화면 — 두 파일을 좌우로 놓고 바뀐 줄과 글자를 색으로 표시" loading="lazy" />
         <figcaption>문서 비교 — 왼쪽 기준 파일, 오른쪽 비교 대상</figcaption>
       </figure>
     </section>
@@ -617,11 +629,11 @@
         <li>칸에 다 들어가지 않는 일정이 있으면 날짜 옆에 <strong>+2</strong>처럼 남은 개수가 나옵니다. 마우스를 올리면 제목이 보이고, 누르면 그날 일정을 모두 볼 수 있습니다.</li>
         <li>공휴일은 날짜 아래 이름표로 자동 표시됩니다.</li>
         <li>마우스 휠을 굴리면 월이 앞뒤로 넘어갑니다.</li>
-        <li>키보드로는 방향키로 날짜를 고르고 <kbd>Enter</kbd>로 그날 일정 목록에 들어가거나 새 일정을 만듭니다. 달은 <kbd>PageUp</kbd>/<kbd>PageDown</kbd>으로 넘깁니다(주간 보기도 같은 방식). 전체 키는 <a href="#shortcuts" style="color: var(--accent);">12. 단축키</a>에 있습니다.</li>
+        <li>키보드로는 방향키로 날짜를 고르고 <kbd>Enter</kbd>로 그날 일정 목록에 들어가거나 새 일정을 만듭니다. 달은 <kbd>PageUp</kbd>/<kbd>PageDown</kbd>으로 넘깁니다(주간 보기도 같은 방식). 전체 키는 <a href="#shortcuts" style="color: var(--accent);">단축키</a>에 있습니다.</li>
         <li>창이 좁아지면(3분할·커스텀 레이아웃 등) 막대 대신 작은 점으로 자동 전환됩니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/calendar-month.png" alt="캘린더 월간 보기 — 날짜별 일정 막대와 오른쪽 하루 일정 패널" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/calendar-month.png" alt="캘린더 월간 보기 — 날짜별 일정 막대와 오른쪽 하루 일정 패널" loading="lazy" />
         <figcaption>월간 보기 — 선택한 날짜의 일정이 오른쪽 패널에 나타납니다.</figcaption>
       </figure>
       <h3>주간 보기</h3>
@@ -633,7 +645,7 @@
         <li>지금 시각이 빨간 선으로 표시되고, 화면을 열면 현재 시간대로 자동 스크롤됩니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/calendar-week.png" alt="캘린더 주간 보기 — 시간대별 그리드에 일정이 배치된 모습" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/calendar-week.png" alt="캘린더 주간 보기 — 시간대별 그리드에 일정이 배치된 모습" loading="lazy" />
         <figcaption>주간 보기 — 시간 단위로 일정을 확인합니다.</figcaption>
       </figure>
       <div class="callout"><strong>참고:</strong> 드래그하는 중에 <kbd>Esc</kbd>를 누르면 취소됩니다. 데스크톱 위젯 안의 캘린더에서는 드래그가 되지 않을 수 있습니다 — 그럴 때는 항목을 클릭해 수정 화면에서 날짜를 바꾸세요.</div>
@@ -674,7 +686,7 @@
       <h2><span class="num">06</span> 매트릭스</h2>
       <p class="lead">아이젠하워 매트릭스 — 중요도와 긴급도로 할일을 4칸에 나눠 봅니다.</p>
       <figure class="shot">
-        <img src="images/manual/matrix.png" alt="매트릭스 화면 — 4개 칸에 할일이 색깔 태그와 함께 정리된 모습" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/matrix.png" alt="매트릭스 화면 — 4개 칸에 할일이 색깔 태그와 함께 정리된 모습" loading="lazy" />
         <figcaption>중요도·긴급도 4분면. 제목 앞 색깔 태그가 소속 그룹을 나타냅니다.</figcaption>
       </figure>
       <ul>
@@ -694,11 +706,12 @@
         <li>마지막으로 고른 보기는 다음 실행 때도 그대로 유지됩니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/matrix-checklist.png" alt="매트릭스 체크리스트 보기 — 분면 색 블록이 붙은 한 줄 할일 목록" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/matrix-checklist.png" alt="매트릭스 체크리스트 보기 — 분면 색 블록이 붙은 한 줄 할일 목록" loading="lazy" />
         <figcaption>체크리스트 보기 — 중요&amp;긴급 → 긴급 → 중요 → 해당 없음 순서</figcaption>
       </figure>
     </section>
 
+    <div class="part-head">돌아보기</div>
     <section class="doc" id="dashboard">
       <h2><span class="num">07</span> 대시보드</h2>
       <p class="lead">돌아보기 탭(<kbd>R</kbd>)과 프로젝트 탭(<kbd>P</kbd>)으로 나뉩니다. 사이드바에서 고른 프로젝트만 보거나 <strong>전체</strong>를 함께 볼 수 있습니다.</p>
@@ -713,7 +726,7 @@
         <li><strong>회고 노트</strong> — 끝낸 일·미룬 일·못 끝낸 일이 자동으로 요약되고, <strong>느낀 점</strong>만 적어서 <strong>노트로 저장</strong>하면 노트 폴더(프로젝트를 골랐으면 그 프로젝트 폴더)의 <code>회고</code> 폴더에 주간·월간 노트로 남습니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/dashboard-review.png" alt="대시보드 돌아보기 — 앱 사용 잔디, 그룹 균형, 할일, 회고 노트" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/dashboard-review.png" alt="대시보드 돌아보기 — 앱 사용 잔디, 그룹 균형, 할일, 회고 노트" loading="lazy" />
         <figcaption>돌아보기 탭</figcaption>
       </figure>
       <h3>프로젝트</h3>
@@ -727,26 +740,99 @@
       <p><strong>보드</strong>는 맨 위 날짜 줄 하나에 그룹(노트 폴더)과 하위 그룹이 들여쓴 줄로 이어지고, 그 달의 일정·할일이 날짜 막대로 표시됩니다. 그룹 줄의 얇은 막대는 그 그룹의 일이 언제부터 언제까지인지 보여줘서, 접어 둬도 기간이 보입니다. 일정에 딸린 할일이 있으면 막대를 눌러 목록을 펼쳐볼 수 있고, 반복 일정은 하는 날마다 칸이 표시됩니다. 같은 그룹에서 이름이 같은 일정(또는 할일)은 따로 등록했어도 <strong>연차 ×4</strong>처럼 한 줄에 모이고, 이름을 누르면 날짜를 골라 열 수 있습니다. 날짜가 겹치는 것만 다음 줄에 나옵니다. <strong>월 / 전체 기간</strong>(<kbd>V</kbd>)으로 프로젝트 전체를 한 화면에 볼 수도 있습니다.</p>
       <p>할일·일정의 날짜를 뒤로 미뤘다면 수정 창의 날짜 아래에 <strong>날짜를 2번 미뤘습니다</strong>처럼 나오고, 누르면 언제 어느 날짜로 바꿨는지 볼 수 있습니다.</p>
       <figure class="shot">
-        <img src="images/manual/dashboard-projects.png" alt="대시보드 프로젝트 — 진행 상태, 계획과 실제 그래프, 프로젝트 보드" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/dashboard-projects.png" alt="대시보드 프로젝트 — 진행 상태, 계획과 실제 그래프, 프로젝트 보드" loading="lazy" />
         <figcaption>프로젝트 탭 — 마감일이 있는 프로젝트의 진행과 보드</figcaption>
       </figure>
     </section>
 
+    <section class="doc" id="graph">
+      <h2><span class="num">08</span> 그래프</h2>
+      <p class="lead">프로젝트·폴더·노트·일정·할일·장소가 어떻게 이어져 있는지 밤하늘의 별자리처럼 보여줍니다. 어디에 일이 몰려 있는지, 손 놓은 곳은 어디인지 한눈에 봅니다.</p>
+      <figure class="shot">
+        <img width="1400" height="880" src="images/manual/graph.png" alt="그래프 화면 — 어두운 배경에 프로젝트 4개가 별자리처럼 퍼져 있고, 위에 개수와 거르기 버튼, 아래에 시간 막대" loading="lazy" />
+        <figcaption>프로젝트마다 큰 별이 있고, 폴더·노트·일정·할일이 그 주위로 이어집니다</figcaption>
+      </figure>
+      <h3>그래프 켜기</h3>
+      <p>처음에는 꺼져 있습니다. <strong>설정 &gt; 탭 메뉴</strong>에서 그래프를 <strong>사용</strong>으로 바꾸면 사이드바에 그래프 아이콘이 생깁니다.</p>
+      <h3>보는 법</h3>
+      <ul>
+        <li>점 하나가 프로젝트·폴더·노트·일정·할일·장소 하나입니다. 선은 "안에 들어 있다", "연결돼 있다"는 뜻입니다.</li>
+        <li>마우스 휠로 확대하고 드래그로 움직입니다. 점에 마우스를 올리면 이름과 연결 개수가 나오고 이웃한 점만 밝아집니다.</li>
+        <li><strong>노트</strong>를 누르면 내용을 미리 보고(<strong>노트에서 열기</strong>로 이동), <strong>일정·할일</strong>을 누르면 수정 창이, <strong>장소</strong>를 누르면 작은 지도가 열립니다. 프로젝트·폴더를 누르면 그곳으로 확대합니다.</li>
+        <li>오른쪽 위 <strong>찾기</strong> 칸에 이름을 적고 <kbd>Enter</kbd>를 누르면 그 점으로 이동합니다. <strong>전체 보기</strong>는 모든 점이 화면에 들어오게 맞춥니다.</li>
+      </ul>
+      <h3>색과 거르기</h3>
+      <table class="keys">
+        <tr><th>버튼</th><th>내용</th></tr>
+        <tr><td>종류 칩</td><td>프로젝트·폴더·노트·일정·할일·장소를 하나씩 숨기거나 보입니다</td></tr>
+        <tr><td>색 &gt; 종류</td><td>종류마다 다른 색</td></tr>
+        <tr><td>색 &gt; 상태</td><td>기한 지남(빨강) · 이번 주(주황) · 여유(초록) · 끝남(회색) · 취소(연보라 점선 고리). 폴더·노트는 안에 든 일 중 가장 급한 것을 따라갑니다</td></tr>
+        <tr><td>색 &gt; 최근 활동</td><td>마지막으로 움직인 때(1주 안 · 1달 · 3달 · 반년+). 오래 손 놓은 곳이 어둡게 보입니다</td></tr>
+        <tr><td>연결 없는 노트</td><td>일정·할일이 하나도 걸리지 않은 노트만 밝게 보입니다</td></tr>
+        <tr><td>완료·지난 일정 숨기기</td><td>끝난 할일과 지난 일정을 뺍니다</td></tr>
+        <tr><td>3D</td><td>우주처럼 돌려 보는 3D 보기(실험 기능). 느린 PC에서는 끄세요</td></tr>
+      </table>
+      <h3>시간 따라 보기</h3>
+      <p>아래쪽 막대의 재생 버튼을 누르면 처음부터 지금까지 일이 생기고 끝나는 모습이 순서대로 재생됩니다. 막대를 끌어 특정 날짜의 모습을 보고, <strong>지금으로</strong>를 누르면 돌아옵니다. 최근 30일 동안 새로 생긴 일과 끝낸 할일 수, 제일 바빴던 곳도 함께 나옵니다.</p>
+    </section>
+
+    <section class="doc" id="map">
+      <h2><span class="num">09</span> 지도와 대기 화면</h2>
+      <p class="lead">세계 전체부터 시·군·구까지 보는 지도와, 안 쓸 때 띄워 두는 세계지도 시계입니다. 인터넷 없이 됩니다.</p>
+      <h3>지도 켜기</h3>
+      <p>처음에는 꺼져 있습니다. <strong>설정 &gt; 탭 메뉴</strong>에서 지도를 <strong>사용</strong>으로 바꾸면 사이드바에 지도 아이콘이 생깁니다.</p>
+      <figure class="shot">
+        <img width="1400" height="880" src="images/manual/map.png" alt="세계지도 — 왼쪽 위 검색 칸, 일본·우리나라의 일정·할일 핀, 오른쪽 확대·낮밤·불빛·도로·크게 보기 버튼" loading="lazy" />
+        <figcaption>세계 전체 보기 — 장소가 있는 일정·할일이 핀으로 보입니다</figcaption>
+      </figure>
+      <ul>
+        <li>마우스 휠로 확대하고 드래그로 움직입니다. 확대하면 나라에서 시·도, 시·군·구 순으로 나뉘어 보입니다.</li>
+        <li><kbd>Ctrl+F</kbd>로 지역을 찾습니다. "시부야", "Shibuya", "渋谷" 어느 쪽으로 적어도 되고, "부산 중구"처럼 위 지역과 함께 적어도 됩니다.</li>
+        <li>오른쪽 해·달 버튼은 지금의 낮과 밤을, 전구 버튼은 밤 지역의 도시 불빛을 켜고 끕니다.</li>
+        <li>확대하면 주요 도로(주황색은 고속도로)와 배 항로(파란 점선)가 보입니다. 전구 아래 도로 버튼으로 켜고 끕니다. 큰 도로만 있는 지도라 길 찾기용은 아닙니다.</li>
+      </ul>
+      <div class="callout">해외 시·군·구의 한글·일본어 이름 중 많은 수는 알려진 번역이 없어 발음대로 적은 것입니다. 실제로 쓰는 표기와 조금 다를 수 있습니다.</div>
+      <h3>대기 화면</h3>
+      <figure class="shot">
+        <img width="1400" height="880" src="images/manual/standby.png" alt="대기 화면 — 왼쪽 위 시계, 오른쪽 위 세계 시각, 낮밤과 도시 불빛이 보이는 세계지도" loading="lazy" />
+        <figcaption>마우스를 움직이면 아래쪽에 버튼이 나타났다가 사라집니다</figcaption>
+      </figure>
+      <ul>
+        <li><strong>크게 보기</strong>는 WakeStride 창 안에서, <strong>전체 화면</strong>은 모니터 전체로 엽니다. 지도 화면 오른쪽 버튼이나 설정 &gt; 탭 메뉴에서 열고, <kbd>Esc</kbd>를 누르면 원래 창으로 돌아옵니다.</li>
+        <li>지도를 고정하거나 돌릴 수 있고, 돌릴 때는 막대로 속도를 조절합니다. 낮·밤과 도시 불빛도 켜고 끌 수 있습니다.</li>
+        <li>설정 &gt; 탭 메뉴의 <strong>대기 화면</strong>에서 몇 분 동안 안 쓰면 자동으로 열리게 할 수 있습니다. 저절로 열렸을 때는 아무 키나 누르면 닫힙니다.</li>
+      </ul>
+      <h3>일정·할일에 장소 넣기</h3>
+      <p>일정이나 할일 등록 화면의 <strong>장소</strong> 칸에 적습니다. 지역 이름을 치면 나오는 목록에서 고를 수 있고, "본사 3층 회의실"처럼 마음대로 적어도 됩니다. 적은 장소는 캘린더와 매트릭스에 함께 나옵니다.</p>
+      <h3>지도에서 일정·할일 보기</h3>
+      <figure class="shot">
+        <img width="1400" height="880" src="images/manual/map-pins.png" alt="확대한 우리나라 지도 — 주요 도로, 일정·할일 핀과 묶음 개수, 오른쪽 일정·할일 목록" loading="lazy" />
+        <figcaption>확대한 지도 — 숫자가 있는 핀은 여러 개가 묶인 것입니다</figcaption>
+      </figure>
+      <ul>
+        <li>지도에 있는 지역으로 정한 장소는 <strong>핀</strong>으로 나옵니다. 가까운 핀은 하나로 묶여 개수가 나오고, 누르면 확대되며 나뉩니다.</li>
+        <li>오른쪽 목록에서 <strong>기간</strong>(처음에는 "앞으로")과 <strong>일정 / 할일</strong>을 골라 봅니다.</li>
+        <li>지역을 누르면 그곳의 일정·할일만 보이고, <strong>여기에 일정 추가</strong>로 장소가 채워진 등록 화면을 엽니다.</li>
+        <li>수정 창의 <strong>지도에서 보기</strong>를 누르면 그 장소로 지도가 열립니다.</li>
+      </ul>
+    </section>
+
+    <div class="part-head">보관과 환경</div>
     <section class="doc" id="vault">
-      <h2><span class="num">08</span> 비밀번호 관리</h2>
+      <h2><span class="num">10</span> 비밀번호 관리</h2>
       <p class="lead">서버·사이트 접속 정보(이름, URL, IP, 포트, ID, 비밀번호, 비고)를 한곳에 모아 관리합니다. 처음에는 꺼져 있고, <strong>설정 &gt; 탭 메뉴</strong>에서 <strong>사용</strong>으로 바꾸면 사이드바에 열쇠 아이콘이 생깁니다(이미 쓰던 사람은 켜져 있습니다).</p>
       <h3>마스터 비밀번호</h3>
       <ul>
         <li>처음 들어가면 <strong>마스터 비밀번호</strong>를 정합니다(6자 이상, 두 번 입력). 그다음부터는 이 탭에 들어올 때마다 마스터 비밀번호를 입력해야 열립니다.</li>
         <li>다른 화면으로 이동하면 자동으로 다시 잠깁니다. 오른쪽 위 자물쇠 버튼으로 바로 잠글 수도 있습니다.</li>
         <li>열쇠 버튼으로 마스터 비밀번호를 바꿀 수 있습니다(현재 비밀번호 확인 후 변경). 기기 동기화로 보관함을 맞추는 중이면 다른 PC도 다음부터 새 비밀번호로 열립니다.</li>
-        <li>마스터 비밀번호는 작업공간마다 따로 정합니다. 기기 동기화로 보관함을 맞추면 짝을 맺은 PC들이 같은 마스터 비밀번호를 씁니다(<a href="#sync-vault" style="color: var(--accent);">14. 여러 기기에서 쓰기</a>).</li>
+        <li>마스터 비밀번호는 작업공간마다 따로 정합니다. 기기 동기화로 보관함을 맞추면 짝을 맺은 PC들이 같은 마스터 비밀번호를 씁니다(<a href="#sync-vault" style="color: var(--accent);">여러 기기에서 쓰기</a>).</li>
       </ul>
       <figure class="shot shot-narrow">
-        <img src="images/manual/vault-lock.png" alt="비밀번호 관리 첫 화면 — 마스터 비밀번호를 정하는 창" loading="lazy" />
+        <img width="376" height="328" src="images/manual/vault-lock.png" alt="비밀번호 관리 첫 화면 — 마스터 비밀번호를 정하는 창" loading="lazy" />
         <figcaption>처음 들어갔을 때 — 마스터 비밀번호 정하기</figcaption>
       </figure>
-      <div class="callout">저장한 내용은 모두 마스터 비밀번호로 <strong>암호화</strong>되어 저장되므로, 누가 데이터 파일이나 백업 파일을 열어봐도 내용을 알 수 없습니다. 대신 <strong>마스터 비밀번호를 잊으면 저장한 내용을 복구할 방법이 없습니다.</strong> 아래의 엑셀 내보내기로 따로 백업해 두세요.<br />v0.9.3으로 올린 뒤 처음 열 때 보관함이 새 방식으로 한 번 바뀝니다. 비밀번호는 그대로이고, 바뀌기 전에 자동으로 백업합니다. 바뀐 보관함은 그 전 버전의 앱으로는 열 수 없습니다.</div>
+      <div class="callout">저장한 내용은 모두 마스터 비밀번호로 <strong>암호화</strong>되어 저장되므로, 누가 데이터 파일이나 백업 파일을 열어봐도 내용을 알 수 없습니다. 대신 <strong>마스터 비밀번호를 잊으면 저장한 내용을 복구할 방법이 없습니다.</strong> 아래의 엑셀 내보내기로 따로 백업해 두세요.</div>
       <h3>목록과 상세 화면</h3>
       <ul>
         <li>목록에서는 비밀번호가 항상 <code>●●●●●●●●</code>로 가려집니다(비밀번호 길이도 드러나지 않음).</li>
@@ -757,11 +843,11 @@
         <li>IP는 네트워크 설정 화면처럼 점이 미리 찍힌 네 칸으로 입력합니다. 숫자 세 자리를 치거나 점(<kbd>.</kbd>)을 누르면 다음 칸으로 넘어가고, 빈 칸에서 <kbd>Backspace</kbd>를 누르면 앞 칸으로 돌아갑니다. <code>10.0.1.21</code>처럼 IP 전체를 붙여넣으면 네 칸에 나뉘어 들어갑니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/manual/vault-list.png" alt="비밀번호 관리 목록 — 비밀번호가 가려진 표와 엑셀 메뉴" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/vault-list.png" alt="비밀번호 관리 목록 — 비밀번호가 가려진 표와 엑셀 메뉴" loading="lazy" />
         <figcaption>목록 화면 — 엑셀 버튼에 마우스를 올리면 메뉴가 열립니다</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/manual/vault-detail.png" alt="비밀번호 상세 화면 — 점이 찍힌 IP 입력 칸과 복사 버튼" loading="lazy" />
+        <img width="1400" height="880" src="images/manual/vault-detail.png" alt="비밀번호 상세 화면 — 점이 찍힌 IP 입력 칸과 복사 버튼" loading="lazy" />
         <figcaption>상세(수정) 화면</figcaption>
       </figure>
       <h3>엑셀로 등록·백업하기</h3>
@@ -775,7 +861,7 @@
     </section>
 
     <section class="doc" id="widget">
-      <h2><span class="num">09</span> 데스크톱 위젯</h2>
+      <h2><span class="num">11</span> 데스크톱 위젯</h2>
       <p class="lead">바탕화면 아이콘 사이에 실제로 붙는 위젯입니다. 항상 맨 뒤에 깔리고, 다른 창 위로 겹쳐 뜨지 않습니다.</p>
       <ul>
         <li>설정 &gt; 일반 &gt; 데스크톱 위젯에서 <strong>위젯 열기/닫기</strong>를 누릅니다.</li>
@@ -785,17 +871,17 @@
         <li>캘린더·매트릭스에서 일정/할일을 바꾸면 위젯에도 바로 반영됩니다. 설정 &gt; 외관의 테마(라이트/다크)와 포인트 컬러도 위젯에 바로 적용됩니다.</li>
       </ul>
       <figure class="shot">
-        <img src="images/widget-dark.png" alt="바탕화면에 붙어있는 WakeStride 위젯 — 캘린더와 매트릭스" loading="lazy" />
+        <img width="1109" height="1354" src="images/widget-dark.png" alt="바탕화면에 붙어있는 WakeStride 위젯 — 캘린더와 매트릭스" loading="lazy" />
         <figcaption>바탕화면 아이콘 사이에 자리 잡은 위젯 — 아래쪽이 빠른 입력 바</figcaption>
       </figure>
       <h3>위젯에서 바로 입력하기</h3>
-      <p>위젯 아래쪽에도 메인 창과 같은 <strong>빠른 입력 바</strong>가 있습니다. 칸을 클릭하거나, 위젯을 클릭해 둔 상태에서 <kbd>Ctrl+Q</kbd>를 누르고 한 줄로 적은 뒤 <kbd>Enter</kbd>로 저장합니다. 입력 규칙과 키는 <a href="#quick" style="color: var(--accent);">03. 빠른 입력</a>과 같습니다.</p>
+      <p>위젯 아래쪽에도 메인 창과 같은 <strong>빠른 입력 바</strong>가 있습니다. 칸을 클릭하거나, 위젯을 클릭해 둔 상태에서 <kbd>Ctrl+Q</kbd>를 누르고 한 줄로 적은 뒤 <kbd>Enter</kbd>로 저장합니다. 입력 규칙과 키는 <a href="#quick" style="color: var(--accent);">빠른 입력</a>과 같습니다.</p>
       <p>위젯에서 만든 노트나 검색 결과로 연 노트는 메인 창에서 열립니다.</p>
       <div class="callout">위젯 창에는 테두리나 닫기 버튼이 없습니다. 켜기·끄기와 위치 조절은 모두 설정 화면에서 합니다. (데스크톱 전용 기능입니다.)</div>
     </section>
 
     <section class="doc" id="layout">
-      <h2><span class="num">10</span> 화면 배치</h2>
+      <h2><span class="num">12</span> 화면 배치</h2>
       <p class="lead">설정 &gt; 탭 메뉴에서 <strong>커스텀 화면</strong>을 <strong>사용</strong>으로 바꾸고 고릅니다. 미사용이면 한 번에 한 화면만 보는 단일 화면입니다.</p>
       <ul>
         <li><strong>단일 화면</strong> — 한 번에 한 화면만 보여줍니다(기본값).</li>
@@ -806,47 +892,47 @@
     </section>
 
     <section class="doc" id="settings">
-      <h2><span class="num">11</span> 설정</h2>
+      <h2><span class="num">13</span> 설정</h2>
       <p class="lead">11개 탭으로 나뉩니다.</p>
       <figure class="shot">
-        <img src="images/manual/settings-general.png" alt="설정 화면 — 왼쪽에 탭 목록, 오른쪽에 일반 탭 내용" loading="lazy" />
+        <img width="768" height="722" src="images/manual/settings-general.png" alt="설정 화면 — 왼쪽에 탭 목록, 오른쪽에 일반 탭 내용" loading="lazy" />
         <figcaption>설정 &gt; 일반 탭</figcaption>
       </figure>
       <table class="keys">
         <tr><th>탭</th><th>내용</th></tr>
         <tr><td>일반</td><td>언어, 시작 화면, 새 노트 기본 확장자, 데스크톱 위젯 켜기/끄기·내용·불투명도·위치</td></tr>
-        <tr><td>탭 메뉴</td><td>지도·비밀번호 관리·커스텀 화면 사용/미사용과 딸린 설정(지도에 표시할 것, 대기 화면, 비밀번호 추가 항목 등)</td></tr>
+        <tr><td>탭 메뉴</td><td>그래프·지도·비밀번호 관리·커스텀 화면 사용/미사용과 딸린 설정(지도에 표시할 것, 대기 화면, 비밀번호 추가 항목 등)</td></tr>
         <tr><td>작업공간</td><td>작업공간 추가·전환·이름 바꾸기·삭제, 노트 저장 폴더, 폴더↔그룹 동기화 (<a href="#workspace-vs-project" style="color: var(--accent);">프로젝트와 다른 점</a>)</td></tr>
         <tr><td>프로젝트</td><td>프로젝트 만들기·수정·완료·보관·삭제, 이 PC의 노트 폴더 정하기</td></tr>
         <tr><td>외관</td><td>테마(라이트/다크), 포인트 컬러, 모서리 모양</td></tr>
         <tr><td>편집기</td><td>글꼴, 배경, 색상 테마, 마크다운 표시 스타일 전반</td></tr>
         <tr><td>단축키</td><td>전체 단축키 목록 확인(읽기 전용) — 빠른 입력 창의 키와 입력 규칙도 여기에 있습니다</td></tr>
         <tr><td>백업·휴지통</td><td>데이터 자동 백업, 백업 폴더, 되돌리기, 지운 할일·일정 되살리기</td></tr>
-        <tr><td>기기 동기화</td><td>서버 없이 내 PC끼리 맞추기 — 켜기, 짝 맺기, 노트 맞추는 방법 고르기 (<a href="#sync" style="color: var(--accent);">14. 여러 기기에서 쓰기</a>)</td></tr>
+        <tr><td>기기 동기화</td><td>서버 없이 내 PC끼리 맞추기 — 켜기, 짝 맺기, 노트 맞추는 방법 고르기 (<a href="#sync" style="color: var(--accent);">여러 기기에서 쓰기</a>)</td></tr>
         <tr><td>고급</td><td>할일/일정/그룹/전체 데이터 초기화(지우기 전에 자동으로 백업)</td></tr>
         <tr><td>정보</td><td>버전, 업데이트 확인, 기능 안내 다시 보기, 피드백, 오픈소스 라이선스</td></tr>
       </table>
       <figure class="shot">
-        <img src="images/manual/settings-tabs.png" alt="설정 탭 메뉴 — 지도와 비밀번호 관리를 사용으로 켠 모습, 아래로 지도에 표시할 것과 대기 화면 설정" loading="lazy" />
+        <img width="768" height="722" src="images/manual/settings-tabs.png" alt="설정 탭 메뉴 — 지도와 비밀번호 관리를 사용으로 켠 모습, 아래로 지도에 표시할 것과 대기 화면 설정" loading="lazy" />
         <figcaption>탭 메뉴 — 쓸 화면을 켜면 그 화면의 자세한 설정이 바로 아래에 나옵니다</figcaption>
       </figure>
       <div class="shot-row">
         <figure class="shot">
-          <img src="images/manual/settings-appearance.png" alt="설정 외관 탭 — 테마, 포인트 컬러, 모서리" loading="lazy" />
+          <img width="768" height="722" src="images/manual/settings-appearance.png" alt="설정 외관 탭 — 테마, 포인트 컬러, 모서리" loading="lazy" />
           <figcaption>외관 탭</figcaption>
         </figure>
         <figure class="shot">
-          <img src="images/manual/settings-shortcuts.png" alt="설정 단축키 탭 — 전역 단축키와 빠른 입력 창 키 목록" loading="lazy" />
+          <img width="768" height="722" src="images/manual/settings-shortcuts.png" alt="설정 단축키 탭 — 전역 단축키와 빠른 입력 창 키 목록" loading="lazy" />
           <figcaption>단축키 탭</figcaption>
         </figure>
       </div>
       <figure class="shot shot-narrow">
-        <img src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 저장 공간, 기능 안내" loading="lazy" />
+        <img width="768" height="722" src="images/manual/settings-about.png" alt="설정 정보 탭 — 버전, 업데이트 확인, 저장 공간, 기능 안내" loading="lazy" />
         <figcaption>정보 탭 — 버전과 저장 공간</figcaption>
       </figure>
       <h3 id="backup">백업과 되돌리기</h3>
       <figure class="shot">
-        <img src="images/manual/settings-backup.png" alt="설정 백업·휴지통 탭 — 자동 백업, 백업 폴더, 되돌리기 목록, 휴지통" loading="lazy" />
+        <img width="768" height="722" src="images/manual/settings-backup.png" alt="설정 백업·휴지통 탭 — 자동 백업, 백업 폴더, 되돌리기 목록, 휴지통" loading="lazy" />
         <figcaption>백업·휴지통 탭</figcaption>
       </figure>
       <ul>
@@ -860,8 +946,74 @@
       <p>지운 할일·일정을 원래 있던 곳으로 되살립니다. 원래 그룹이 없어졌으면 그룹 없이 돌아옵니다. 고급 탭의 초기화로 지운 것은 휴지통에 없으니 백업에서 되돌리세요.</p>
     </section>
 
+    <section class="doc" id="sync">
+      <h2><span class="num">14</span> 여러 기기에서 쓰기</h2>
+      <p class="lead">서버나 클라우드 없이, 같은 네트워크에 있는 내 PC끼리 직접 맞춥니다.</p>
+      <ol class="steps">
+        <li>두 PC 모두 <strong>설정 &gt; 기기 동기화</strong>에서 맨 위 <strong>기기 동기화</strong> 스위치를 켭니다. 처음 켤 때 방화벽 창(macOS는 들어오는 연결 허용 창)이 뜨면 <strong>허용</strong>을 누르세요.</li>
+        <li>짝 맺은 기기가 없으면 <strong>새 기기와 짝 맺기</strong> 칸이 바로 아래에 나옵니다(이미 짝이 있으면 <strong>+ 새 기기와 짝 맺기</strong>를 누릅니다). 한쪽 PC에서 <strong>① 코드 만들기</strong>를 누르면 12자 코드가 나옵니다(5분 동안 한 번만 쓸 수 있음).</li>
+        <li>다른 PC의 <strong>② 코드 입력</strong> 칸에 그 코드를 넣고 <strong>짝 맺기</strong>를 누릅니다. 자동으로 못 찾으면 <strong>자동으로 못 찾을 때: 상대 주소 직접 입력</strong>을 열고, 상대 화면의 <strong>이 PC 이름·주소</strong>에 보이는 주소를 적습니다.</li>
+        <li>할일·일정은 바로 합쳐집니다(그 전에 자동 백업). 노트는 비교 결과를 보고 <strong>양쪽 합치기</strong> / <strong>이 PC → 상대로 보내기</strong> / <strong>상대 → 이 PC로 가져오기</strong> 중에서 고릅니다. 고르기 전에는 노트를 건드리지 않고, 짝 맺은 기기 카드에 <strong>노트: 처음 한 번 맞추기 필요</strong>라고 나옵니다.</li>
+      </ol>
+      <figure class="shot">
+        <img width="768" height="705" src="images/manual/sync-pair.png" alt="새 기기와 짝 맺기 — 한쪽 PC에서 만든 코드와 다른 PC에서 입력하는 칸" loading="lazy" />
+        <figcaption>① 한쪽 PC에서 코드를 만들고, ② 다른 PC에 입력합니다</figcaption>
+      </figure>
+      <figure class="shot">
+        <img width="768" height="705" src="images/manual/sync-notes.png" alt="노트 옮기기 — 양쪽 합치기, 가져오기, 보내기 중에서 고르기" loading="lazy" />
+        <figcaption>처음 한 번, 노트를 어떻게 맞출지 고릅니다</figcaption>
+      </figure>
+      <p>그 뒤로는 두 PC가 함께 켜져 있으면 저장할 때마다 몇 초 안에 넘어갑니다. 바로 맞추고 싶으면 <strong>지금 동기화</strong>를 누릅니다.</p>
+      <figure class="shot">
+        <img width="768" height="705" src="images/manual/sync-paired.png" alt="짝 맺은 기기 카드 — 상태 점, 맞추는 것 표시, 지금 동기화 버튼" loading="lazy" />
+        <figcaption>짝 맺은 뒤 — 초록 점이면 맞춰진 상태입니다</figcaption>
+      </figure>
+      <ul>
+        <li><strong>맞추는 것</strong> — 켜면 할일, 일정, 노트(프로젝트 폴더의 파일), 그룹, 프로젝트를 항상 맞춥니다. 비밀번호 보관함은 따로 켰을 때만 맞춥니다(아래 참고).</li>
+        <li><strong>맞추지 않는 것</strong> — 설정, 저장하지 않은 노트</li>
+        <li><strong>양쪽에서 같은 것을 고치면</strong> — 할일·일정은 나중에 고친 것이 남습니다. 노트는 나중 것이 남고 다른 쪽은 "이름 (충돌 사본 …).md"로 남습니다.</li>
+        <li><strong>바뀌거나 지워진 노트</strong>는 프로젝트 폴더의 <code>.wakeup/sync-trash</code>에 30일 동안 보관됩니다.</li>
+        <li>맞추고 싶지 않은 노트는 <strong>맞출 것 &gt; 맞추지 않을 노트 고르기</strong>에서 PC마다 뺄 수 있습니다.</li>
+        <li>짝 맺은 기기 카드의 점은 상태를 나타냅니다. 초록은 맞춰짐, 회색은 연결 안 됨(상대 PC가 꺼져 있거나 다른 네트워크), 빨강은 문제 있음입니다.</li>
+        <li>짝은 <strong>작업공간끼리</strong> 맺습니다. 그 작업공간이 양쪽에 열려 있을 때만 맞춥니다.</li>
+        <li>두 PC의 버전이 다르면 맞추지 않고 업데이트하라고 알려 줍니다. 시계가 2분 넘게 달라도 맞추지 않습니다.</li>
+      </ul>
+      <h3 id="sync-vault">비밀번호 보관함 맞추기</h3>
+      <ul>
+        <li><strong>맞출 것</strong> 칸의 <strong>비밀번호 보관함</strong> 스위치를 켭니다. 처음에는 꺼져 있고, <strong>두 PC 모두</strong> 켜야 맞춥니다.</li>
+        <li>보관함은 잠긴(암호화된) 채로 주고받습니다. 그래서 보관함이 잠겨 있어도 맞춰지고, 마스터 비밀번호는 어디에도 보내지 않습니다.</li>
+        <li>한쪽 PC에만 보관함이 있으면 다른 PC가 그대로 받습니다. 받은 PC에서도 같은 마스터 비밀번호로 엽니다.</li>
+        <li>두 PC에 보관함이 따로 있으면 비밀번호 관리 화면 위에 <strong>하나로 합치기</strong>가 나옵니다. 상대 보관함의 마스터 비밀번호를 넣으면 양쪽 항목이 모두 남은 채 하나가 되고, 이 PC의 마스터 비밀번호도 그 비밀번호로 바뀝니다. 합치기 전에 자동으로 백업합니다.</li>
+        <li>항목을 양쪽에서 고치면 나중에 고친 것이 남습니다. 지운 항목은 상대 PC에서도 지워집니다(그 전에 자동 백업).</li>
+        <li>두 PC에서 동시에 마스터 비밀번호를 바꾸면 나중에 바꾼 비밀번호만 남습니다.</li>
+      </ul>
+      <div class="callout"><strong>데이터가 구글 드라이브 같은 클라우드 폴더에 있으면 기기 동기화가 켜지지 않습니다.</strong> 파일째로 바뀌는 클라우드와 함께 쓰면 데이터가 망가질 수 있어서입니다. 노트 저장 폴더는 PC 안의 보통 폴더로 정하세요. 주고받는 내용은 암호화되고, 인터넷을 거치지 않습니다. 짝을 끊어도 이미 주고받은 데이터는 두 기기에 남습니다.</div>
+    </section>
+
+    <section class="doc" id="update">
+      <h2><span class="num">15</span> 업데이트</h2>
+      <p>앱을 켤 때 새 버전이 있는지 확인하고, 있을 때만 오른쪽 아래에 알려 줍니다.</p>
+      <figure class="shot">
+        <img width="700" height="400" src="images/manual/update-notice.png" alt="새 버전 알림 — 바뀐 내용, 나중에, 지금 업데이트 버튼" loading="lazy" />
+      </figure>
+      <ul>
+        <li><strong>지금 업데이트</strong>를 누르면 새 버전을 받고 데이터를 백업한 다음, 앱이 잠깐 닫혔다가 저절로 다시 켜집니다. 저장하지 않은 노트도 그대로 남습니다.</li>
+        <li><strong>나중에</strong>를 누르면 그 버전은 더 알리지 않습니다. 설정 &gt; 정보에서 언제든 업데이트할 수 있습니다.</li>
+        <li>인터넷에 연결돼 있지 않으면 아무것도 뜨지 않습니다.</li>
+        <li>확인을 원하지 않으면 설정 &gt; 정보에서 <strong>켤 때 새 버전 확인</strong>을 끄세요. 끄더라도 <strong>업데이트 확인</strong> 버튼은 쓸 수 있습니다.</li>
+        <li>업데이트 직전의 데이터는 설정 &gt; 백업·휴지통 목록에 최근 5개까지 남습니다.</li>
+      </ul>
+      <p>자동으로 안 될 때는 직접 받아서 설치합니다.</p>
+      <ol>
+        <li>설정 &gt; 정보에서 지금 쓰는 버전을 확인합니다.</li>
+        <li><a href="download.html" style="color: var(--accent);">다운로드 페이지</a>에서 새 버전을 받습니다. 바뀐 내용은 <a href="release-notes.html" style="color: var(--accent);">릴리즈 노트</a>에 있습니다.</li>
+        <li>WakeStride를 닫고 그대로 설치합니다. macOS는 Applications 폴더에 끌어다 놓아 덮어씁니다. 지우고 다시 설치할 필요는 없고, 쓰던 노트와 할일은 남아 있습니다.</li>
+      </ol>
+    </section>
+
+    <div class="part-head">부록</div>
     <section class="doc" id="shortcuts">
-      <h2><span class="num">12</span> 단축키</h2>
+      <h2><span class="num">16</span> 단축키</h2>
       <div class="callout"><strong>macOS 안내:</strong> 아래 모든 <kbd>Ctrl</kbd> 조합은 macOS에서 <kbd>Cmd</kbd> 키로 동일하게 동작합니다(물리적 Ctrl 키도 그대로 함께 동작). 단, 빠른 입력 <kbd>Ctrl+Q</kbd>는 <kbd>Cmd+Q</kbd>가 앱 종료라서 macOS에서도 <kbd>Control+Q</kbd>로 누릅니다. 그 밖에 macOS에서 다른 키는 바꾸기 <kbd>⌥⌘F</kbd>, 다시 실행 <kbd>⇧⌘Z</kbd>, 단어 단위 이동 <kbd>⌥←/→</kbd>, 삭제 <kbd>⌘⌫</kbd>, 탭 이동 <kbd>⌃Tab</kbd>, 노트 트리에서 떨어진 항목 고르기 <kbd>⌘↑/↓</kbd> 후 <kbd>Space</kbd>, <kbd>PageUp</kbd> / <kbd>PageDown</kbd>은 <kbd>fn↑</kbd> / <kbd>fn↓</kbd>입니다.</div>
       <h3>전역</h3>
       <table class="keys">
@@ -877,15 +1029,20 @@
         <tr><td><kbd>Ctrl+3</kbd></td><td>매트릭스로 전환</td></tr>
         <tr><td><kbd>Ctrl+4</kbd></td><td>대시보드로 전환</td></tr>
         <tr><td><kbd>Ctrl+5</kbd></td><td>조합 보기로 전환(3분할·커스텀에서만)</td></tr>
+        <tr><td><kbd>Ctrl+6</kbd></td><td>그래프로 전환(탭 메뉴에서 켰을 때)</td></tr>
+        <tr><td><kbd>Ctrl+7</kbd></td><td>지도로 전환(탭 메뉴에서 켰을 때)</td></tr>
+        <tr><td><kbd>Ctrl+8</kbd></td><td>비밀번호 관리로 전환(탭 메뉴에서 켰을 때)</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>열려 있는 창 닫기(겹쳐 있으면 맨 위 창부터)</td></tr>
       </table>
       <h3>빠른 입력 창</h3>
       <table class="keys">
         <tr><td><kbd>Enter</kbd></td><td>저장(기존 항목을 골라 둔 상태면 그 항목 열기)</td></tr>
         <tr><td><kbd>Shift+Enter</kbd></td><td>저장하고 이어서 입력</td></tr>
-        <tr><td><kbd>Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트) / 그룹 자동완성 선택</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>종류 변경(할일 → 일정 → 노트) / 그룹·노트 자동완성 선택</td></tr>
         <tr><td><kbd>Ctrl+Enter</kbd></td><td>상세 입력 창으로 이어서(골라 둔 할일·일정은 수정 창)</td></tr>
         <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>기존 항목 선택</td></tr>
+        <tr><td><kbd>Ctrl+Delete</kbd></td><td>고른 할일·일정 취소(취소된 것이면 되돌리기)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>자동완성 닫기 → 입력 바 닫기(쓰던 글은 유지)</td></tr>
       </table>
       <h3>노트 화면</h3>
       <table class="keys">
@@ -978,113 +1135,36 @@
       <p style="font-size: 0.8rem;">이 표는 앱의 <strong>설정 &gt; 단축키</strong> 화면과 같습니다.</p>
     </section>
 
-    <section class="doc" id="map">
-      <h2><span class="num">13</span> 지도와 대기 화면</h2>
-      <p class="lead">세계 전체부터 시·군·구까지 보는 지도와, 안 쓸 때 띄워 두는 세계지도 시계입니다. 인터넷 없이 됩니다.</p>
-      <h3>지도 켜기</h3>
-      <p>처음에는 꺼져 있습니다. <strong>설정 &gt; 탭 메뉴</strong>에서 지도를 <strong>사용</strong>으로 바꾸면 사이드바에 지도 아이콘이 생깁니다.</p>
-      <figure class="shot">
-        <img src="images/manual/map.png" alt="세계지도에 지금의 낮과 밤, 도시 불빛을 켠 모습 — 왼쪽 위 검색 칸, 확대·낮밤·불빛·도로·크게 보기 버튼, 오른쪽 일정·할일 목록" loading="lazy" />
-        <figcaption>세계 전체 보기 — 낮과 밤, 도시 불빛을 켠 모습</figcaption>
-      </figure>
-      <ul>
-        <li>마우스 휠로 확대하고 드래그로 움직입니다. 확대하면 나라에서 시·도, 시·군·구 순으로 나뉘어 보입니다.</li>
-        <li><kbd>Ctrl+F</kbd>로 지역을 찾습니다. "시부야", "Shibuya", "渋谷" 어느 쪽으로 적어도 되고, "부산 중구"처럼 위 지역과 함께 적어도 됩니다.</li>
-        <li>오른쪽 해·달 버튼은 지금의 낮과 밤을, 전구 버튼은 밤 지역의 도시 불빛을 켜고 끕니다.</li>
-        <li>확대하면 주요 도로(주황색은 고속도로)와 배 항로(파란 점선)가 보입니다. 전구 아래 도로 버튼으로 켜고 끕니다. 큰 도로만 있는 지도라 길 찾기용은 아닙니다.</li>
-      </ul>
-      <div class="callout">해외 시·군·구의 한글·일본어 이름 중 많은 수는 알려진 번역이 없어 발음대로 적은 것입니다. 실제로 쓰는 표기와 조금 다를 수 있습니다.</div>
-      <h3>대기 화면</h3>
-      <figure class="shot">
-        <img src="images/manual/standby.png" alt="대기 화면 — 왼쪽 위 시계, 오른쪽 위 세계 시각, 낮밤과 도시 불빛이 보이는 세계지도" loading="lazy" />
-        <figcaption>마우스를 움직이면 아래쪽에 버튼이 나타났다가 사라집니다</figcaption>
-      </figure>
-      <ul>
-        <li><strong>크게 보기</strong>는 WakeStride 창 안에서, <strong>전체 화면</strong>은 모니터 전체로 엽니다. 지도 화면 오른쪽 버튼이나 설정 &gt; 탭 메뉴에서 열고, <kbd>Esc</kbd>를 누르면 원래 창으로 돌아옵니다.</li>
-        <li>지도를 고정하거나 돌릴 수 있고, 돌릴 때는 막대로 속도를 조절합니다. 낮·밤과 도시 불빛도 켜고 끌 수 있습니다.</li>
-        <li>설정 &gt; 탭 메뉴의 <strong>대기 화면</strong>에서 몇 분 동안 안 쓰면 자동으로 열리게 할 수 있습니다. 저절로 열렸을 때는 아무 키나 누르면 닫힙니다.</li>
-      </ul>
-      <h3>일정·할일에 장소 넣기</h3>
-      <p>일정이나 할일 등록 화면의 <strong>장소</strong> 칸에 적습니다. 지역 이름을 치면 나오는 목록에서 고를 수 있고, "본사 3층 회의실"처럼 마음대로 적어도 됩니다. 적은 장소는 캘린더와 매트릭스에 함께 나옵니다.</p>
-      <h3>지도에서 일정·할일 보기</h3>
-      <figure class="shot">
-        <img src="images/manual/map-pins.png" alt="확대한 우리나라 지도 — 주요 도로, 일정·할일 핀과 묶음 개수, 오른쪽 일정·할일 목록" loading="lazy" />
-        <figcaption>확대한 지도 — 숫자가 있는 핀은 여러 개가 묶인 것입니다</figcaption>
-      </figure>
-      <ul>
-        <li>지도에 있는 지역으로 정한 장소는 <strong>핀</strong>으로 나옵니다. 가까운 핀은 하나로 묶여 개수가 나오고, 누르면 확대되며 나뉩니다.</li>
-        <li>오른쪽 목록에서 <strong>기간</strong>(처음에는 "앞으로")과 <strong>일정 / 할일</strong>을 골라 봅니다.</li>
-        <li>지역을 누르면 그곳의 일정·할일만 보이고, <strong>여기에 일정 추가</strong>로 장소가 채워진 등록 화면을 엽니다.</li>
-        <li>수정 창의 <strong>지도에서 보기</strong>를 누르면 그 장소로 지도가 열립니다.</li>
-      </ul>
-    </section>
-
-    <section class="doc" id="sync">
-      <h2><span class="num">14</span> 여러 기기에서 쓰기</h2>
-      <p class="lead">서버나 클라우드 없이, 같은 네트워크에 있는 내 PC끼리 직접 맞춥니다. (v0.9.2부터)</p>
-      <ol class="steps">
-        <li>두 PC 모두 <strong>설정 &gt; 기기 동기화</strong>에서 맨 위 <strong>기기 동기화</strong> 스위치를 켭니다. 처음 켤 때 방화벽 창(macOS는 들어오는 연결 허용 창)이 뜨면 <strong>허용</strong>을 누르세요.</li>
-        <li>짝 맺은 기기가 없으면 <strong>새 기기와 짝 맺기</strong> 칸이 바로 아래에 나옵니다(이미 짝이 있으면 <strong>+ 새 기기와 짝 맺기</strong>를 누릅니다). 한쪽 PC에서 <strong>① 코드 만들기</strong>를 누르면 12자 코드가 나옵니다(5분 동안 한 번만 쓸 수 있음).</li>
-        <li>다른 PC의 <strong>② 코드 입력</strong> 칸에 그 코드를 넣고 <strong>짝 맺기</strong>를 누릅니다. 자동으로 못 찾으면 <strong>자동으로 못 찾을 때: 상대 주소 직접 입력</strong>을 열고, 상대 화면의 <strong>이 PC 이름·주소</strong>에 보이는 주소를 적습니다.</li>
-        <li>할일·일정은 바로 합쳐집니다(그 전에 자동 백업). 노트는 비교 결과를 보고 <strong>양쪽 합치기</strong> / <strong>이 PC → 상대로 보내기</strong> / <strong>상대 → 이 PC로 가져오기</strong> 중에서 고릅니다. 고르기 전에는 노트를 건드리지 않고, 짝 맺은 기기 카드에 <strong>노트: 처음 한 번 맞추기 필요</strong>라고 나옵니다.</li>
-      </ol>
-      <figure class="shot">
-        <img src="images/manual/sync-pair.png" alt="새 기기와 짝 맺기 — 한쪽 PC에서 만든 코드와 다른 PC에서 입력하는 칸" loading="lazy" />
-        <figcaption>① 한쪽 PC에서 코드를 만들고, ② 다른 PC에 입력합니다</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="images/manual/sync-notes.png" alt="노트 옮기기 — 양쪽 합치기, 가져오기, 보내기 중에서 고르기" loading="lazy" />
-        <figcaption>처음 한 번, 노트를 어떻게 맞출지 고릅니다</figcaption>
-      </figure>
-      <p>그 뒤로는 두 PC가 함께 켜져 있으면 저장할 때마다 몇 초 안에 넘어갑니다. 바로 맞추고 싶으면 <strong>지금 동기화</strong>를 누릅니다.</p>
-      <figure class="shot">
-        <img src="images/manual/sync-paired.png" alt="짝 맺은 기기 카드 — 상태 점, 맞추는 것 표시, 지금 동기화 버튼" loading="lazy" />
-        <figcaption>짝 맺은 뒤 — 초록 점이면 맞춰진 상태입니다</figcaption>
-      </figure>
-      <ul>
-        <li><strong>맞추는 것</strong> — 켜면 할일, 일정, 노트(프로젝트 폴더의 파일), 그룹, 프로젝트를 항상 맞춥니다. 비밀번호 보관함은 따로 켰을 때만 맞춥니다(아래 참고).</li>
-        <li><strong>맞추지 않는 것</strong> — 설정, 저장하지 않은 노트</li>
-        <li><strong>양쪽에서 같은 것을 고치면</strong> — 할일·일정은 나중에 고친 것이 남습니다. 노트는 나중 것이 남고 다른 쪽은 "이름 (충돌 사본 …).md"로 남습니다.</li>
-        <li><strong>바뀌거나 지워진 노트</strong>는 프로젝트 폴더의 <code>.wakeup/sync-trash</code>에 30일 동안 보관됩니다.</li>
-        <li>맞추고 싶지 않은 노트는 <strong>맞출 것 &gt; 맞추지 않을 노트 고르기</strong>에서 PC마다 뺄 수 있습니다.</li>
-        <li>짝 맺은 기기 카드의 점은 상태를 나타냅니다. 초록은 맞춰짐, 회색은 연결 안 됨(상대 PC가 꺼져 있거나 다른 네트워크), 빨강은 문제 있음입니다.</li>
-        <li>짝은 <strong>작업공간끼리</strong> 맺습니다. 그 작업공간이 양쪽에 열려 있을 때만 맞춥니다.</li>
-        <li>두 PC의 버전이 다르면 맞추지 않고 업데이트하라고 알려 줍니다. 시계가 2분 넘게 달라도 맞추지 않습니다.</li>
-      </ul>
-      <h3 id="sync-vault">비밀번호 보관함 맞추기 (v0.9.3부터)</h3>
-      <ul>
-        <li><strong>맞출 것</strong> 칸의 <strong>비밀번호 보관함</strong> 스위치를 켭니다. 처음에는 꺼져 있고, <strong>두 PC 모두</strong> 켜야 맞춥니다.</li>
-        <li>보관함은 잠긴(암호화된) 채로 주고받습니다. 그래서 보관함이 잠겨 있어도 맞춰지고, 마스터 비밀번호는 어디에도 보내지 않습니다.</li>
-        <li>한쪽 PC에만 보관함이 있으면 다른 PC가 그대로 받습니다. 받은 PC에서도 같은 마스터 비밀번호로 엽니다.</li>
-        <li>두 PC에 보관함이 따로 있으면 비밀번호 관리 화면 위에 <strong>하나로 합치기</strong>가 나옵니다. 상대 보관함의 마스터 비밀번호를 넣으면 양쪽 항목이 모두 남은 채 하나가 되고, 이 PC의 마스터 비밀번호도 그 비밀번호로 바뀝니다. 합치기 전에 자동으로 백업합니다.</li>
-        <li>항목을 양쪽에서 고치면 나중에 고친 것이 남습니다. 지운 항목은 상대 PC에서도 지워집니다(그 전에 자동 백업).</li>
-        <li>두 PC에서 동시에 마스터 비밀번호를 바꾸면 나중에 바꾼 비밀번호만 남습니다.</li>
-      </ul>
-      <div class="callout"><strong>데이터가 구글 드라이브 같은 클라우드 폴더에 있으면 기기 동기화가 켜지지 않습니다.</strong> 파일째로 바뀌는 클라우드와 함께 쓰면 데이터가 망가질 수 있어서입니다. 노트 저장 폴더는 PC 안의 보통 폴더로 정하세요. 주고받는 내용은 암호화되고, 인터넷을 거치지 않습니다. 짝을 끊어도 이미 주고받은 데이터는 두 기기에 남습니다.</div>
-    </section>
-
-    <section class="doc" id="update">
-      <h2><span class="num">15</span> 업데이트</h2>
-      <p>Windows v0.9.1, macOS v0.9.2부터는 앱을 켤 때 새 버전이 있는지 확인하고, 있을 때만 오른쪽 아래에 알려 줍니다.</p>
-      <figure class="shot">
-        <img src="images/manual/update-notice.png" alt="새 버전 알림 — 바뀐 내용, 나중에, 지금 업데이트 버튼" loading="lazy" />
-      </figure>
-      <ul>
-        <li><strong>지금 업데이트</strong>를 누르면 새 버전을 받고 데이터를 백업한 다음, 앱이 잠깐 닫혔다가 저절로 다시 켜집니다. 저장하지 않은 노트도 그대로 남습니다.</li>
-        <li><strong>나중에</strong>를 누르면 그 버전은 더 알리지 않습니다. 설정 &gt; 정보에서 언제든 업데이트할 수 있습니다.</li>
-        <li>인터넷에 연결돼 있지 않으면 아무것도 뜨지 않습니다.</li>
-        <li>확인을 원하지 않으면 설정 &gt; 정보에서 <strong>켤 때 새 버전 확인</strong>을 끄세요. 끄더라도 <strong>업데이트 확인</strong> 버튼은 쓸 수 있습니다.</li>
-        <li>업데이트 직전의 데이터는 설정 &gt; 백업·휴지통 목록에 최근 5개까지 남습니다.</li>
-      </ul>
-      <p>그 전 버전에서는 직접 받아서 설치합니다.</p>
-      <ol>
-        <li>설정 &gt; 정보에서 지금 쓰는 버전을 확인합니다.</li>
-        <li><a href="download.html" style="color: var(--accent);">다운로드 페이지</a>에서 새 버전을 받습니다. 바뀐 내용은 <a href="release-notes.html" style="color: var(--accent);">릴리즈 노트</a>에 있습니다.</li>
-        <li>WakeStride를 닫고 그대로 설치합니다. macOS는 Applications 폴더에 끌어다 놓아 덮어씁니다. 지우고 다시 설치할 필요는 없고, 쓰던 노트와 할일은 남아 있습니다.</li>
-      </ol>
-    </section>
-
   </div>
+    <nav class="toc-float" aria-label="목차">
+      <div class="tf-part">처음 시작</div>
+      <a href="#start">시작하기</a>
+      <a href="#overview">화면 구성</a>
+      <div class="tf-part">매일 쓰기</div>
+      <a href="#quick">빠른 입력</a>
+      <a href="#note">노트</a>
+      <a href="#calendar">캘린더</a>
+      <a href="#matrix">매트릭스</a>
+      <div class="tf-part">돌아보기</div>
+      <a href="#dashboard">대시보드</a>
+      <a href="#graph">그래프</a>
+      <a href="#map">지도와 대기 화면</a>
+      <div class="tf-part">보관과 환경</div>
+      <a href="#vault">비밀번호 관리</a>
+      <a href="#widget">데스크톱 위젯</a>
+      <a href="#layout">화면 배치</a>
+      <a href="#settings">설정</a>
+      <a href="#sync">여러 기기에서 쓰기</a>
+      <a href="#update">업데이트</a>
+      <div class="tf-part">부록</div>
+      <a href="#shortcuts">단축키</a>
+    </nav>
+<script>
+(function(){var ls=[].slice.call(document.querySelectorAll('nav.toc-float a'));if(!ls.length||!('IntersectionObserver' in window))return;
+var by={};ls.forEach(function(a){by[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.remove('on')});var a=by[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('section.doc').forEach(function(s){io.observe(s)});})();
+</script>
 </main>
 
 <footer>

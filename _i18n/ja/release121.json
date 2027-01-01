@@ -1,0 +1,7 @@
+{
+ "<span class=\"release-version\">v1.2.1</span> <span class=\"release-tag\">기능 추가</span> <span class=\"release-date\">2027-01-02</span>": "<span class=\"release-version\">v1.2.1</span> <span class=\"release-tag\">機能追加</span> <span class=\"release-date\">2027-01-02</span>",
+ "<b>앱 안에서 보는 사용 설명서</b> — <span class=\"dim\"><kbd>F1</kbd>(macOS는 <kbd>⌘?</kbd>), 사이드바의 물음표 버튼, 설정 &gt; 정보에서 엽니다. 인터넷 없이도 앱 언어로 보이고, 앱이 라이트 테마면 밝게 보입니다. macOS에서는 단축키가 ⌘로, 그림이 맥 화면으로 나옵니다.</span>": "<b>アプリ内で見る使い方ガイド</b> — <span class=\"dim\"><kbd>F1</kbd>(macOSは<kbd>⌘?</kbd>)、サイドバーのはてなボタン、設定 &gt; 情報から開きます。インターネットなしでもアプリの言語で表示され、ライトテーマなら明るく表示されます。macOSではショートカットが⌘表記、画像がMacの画面になります。</span>",
+ "<b>설명서 새로 정리</b> — <span class=\"dim\">처음 시작·매일 쓰기·돌아보기·보관과 환경 순서로 다시 묶고, 그래프 장과 최신 화면 그림을 넣었습니다.</span>": "<b>ガイドを整理し直し</b> — <span class=\"dim\">「はじめに・毎日使う・振り返る・保管と環境」の順にまとめ直し、グラフの章と最新の画面画像を加えました。</span>",
+ "<b>탭 단축키</b> — <span class=\"dim\"><kbd>Ctrl+6</kbd> 그래프, <kbd>Ctrl+7</kbd> 지도, <kbd>Ctrl+8</kbd> 비밀번호 관리(탭 메뉴에서 켰을 때).</span>": "<b>タブのショートカット</b> — <span class=\"dim\"><kbd>Ctrl+6</kbd> グラフ、<kbd>Ctrl+7</kbd> 地図、<kbd>Ctrl+8</kbd> パスワード管理(タブメニューでオンにしたとき)。</span>",
+ "Windows와 macOS 모두 나왔습니다.": "WindowsとmacOSの両方で公開しました。"
+}
